@@ -101,7 +101,9 @@ def dex_config(env, domain_name, domain, access_clause):
         # The login name, not a DN or GUID: a later move to another
         # provider can produce the same subject
         "idAttr": login_attr,
-        "emailAttr": "mail",
+        # Dex refuses an entry without mail, and NS8 users often have none.
+        # CryptPad does not use the email claim, so a synthetic one is fine.
+        "emailSuffix": domain_name,
         # NS8 OpenLDAP splits cn and sn badly, displayName is reliable
         "nameAttr": "displayName",
         "preferredUsernameAttr": login_attr,
