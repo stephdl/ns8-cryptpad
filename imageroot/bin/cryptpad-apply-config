@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+#
+# Write the CryptPad and Dex configuration from the module environment
+# and the NS8 user domain, then restart what changed. Idempotent: run by
+# configure-module, update-module, user-domain-changed and a timer.
+#
+
+import os
+import sys
+import json
+import agent
+from agent.ldapproxy import Ldapproxy
+from ldap3 import Server, Connection
+from ldap3.utils.conv import escape_filter_chars
+
+# Matches no user. Used when the access group cannot be resolved, so a
+# directory problem never opens access to the whole domain.
+DENY_ALL = "(uid=*)(!(uid=*))"
+
+# Keep this connector id: Dex puts it in the subject claim, and CryptPad
+# keys its SSO accounts on that claim
+CONNECTOR_ID = "ldap"
+
+
+def read_envfile(path):
+    try:
+        return agent.read_envfile(path)
+    except FileNotFoundError:
+        return {}
+
+
+def write_file(path, content, mode=0o644):
+    """Write content if it changed. Return True when the file changed."""
+    try:
+        with open(path) as fp:
+            if fp.read() == content:
+                return False
+    except FileNotFoundError:
+        pass
+    tmp = path + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+    with os.fdopen(fd, "w") as fp:
+        fp.write(content)
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+    return True
+
+
+def group_filter(domain, group):
+    """LDAP filter clause for members of group, None if it cannot be read."""
+    try:
+        conn = Connection(Server(domain["host"], port=int(domain["port"]), connect_timeout=5),
+            domain["bind_dn"], domain["bind_password"], auto_bind=True, receive_timeout=10)
+    except Exception as ex:
+        print(agent.SD_WARNING + f"Cannot bind to the user domain: {ex}", file=sys.stderr)
+        return None
+    egroup = escape_filter_chars(group)
+    if domain["schema"] == "ad":
+        conn.search(domain["base_dn"], f"(&(objectClass=group)(cn={egroup}))", attributes=["cn"])
+        if not conn.entries:
+            print(agent.SD_WARNING + f"Access group {group} not found", file=sys.stderr)
+            return DENY_ALL
+        # Matching rule in chain: nested group members are included
+        return f"(memberOf:1.2.840.113556.1.4.1941:={escape_filter_chars(conn.entries[0].entry_dn)})"
+    # NS8 OpenLDAP has no memberOf: list the members of the posixGroup
+    conn.search(domain["base_dn"], f"(&(objectClass=posixGroup)(cn={egroup}))", attributes=["memberUid"])
+    if not conn.entries:
+        print(agent.SD_WARNING + f"Access group {group} not found", file=sys.stderr)
+        return DENY_ALL
+    members = conn.entries[0].entry_attributes_as_dict.get("memberUid", [])
+    if not members:
+        return DENY_ALL
+    return "(|" + "".join(f"(uid={escape_filter_chars(m)})" for m in sorted(members)) + ")"
+
+
+def previous_group_clause(path):
+    """Keep the last group clause when the directory is unreachable."""
+    try:
+        with open(path) as fp:
+            return fp.read()
+    except FileNotFoundError:
+        return DENY_ALL
+
+
+def dex_config(env, domain_name, domain, access_clause):
+    host = env["TRAEFIK_HOST"]
+    rfc2307 = domain["schema"] == "rfc2307"
+    user_class = "(objectClass=posixAccount)" if rfc2307 else "(&(objectClass=user)(objectCategory=person))"
+    hidden = Ldapproxy().get_ldap_users_search_filter_clause(domain_name)
+    login_attr = "uid" if rfc2307 else "sAMAccountName"
+    user_search = {
+        "baseDN": domain["base_dn"],
+        "filter": f"(&{user_class}{hidden}{access_clause})",
+        "username": login_attr,
+        # The login name, not a DN or GUID: a later move to another
+        # provider can produce the same subject
+        "idAttr": login_attr,
+        "emailAttr": "mail",
+        # NS8 OpenLDAP splits cn and sn badly, displayName is reliable
+        "nameAttr": "displayName",
+        "preferredUsernameAttr": login_attr,
+    }
+    return {
+        "issuer": f"https://{host}/dex",
+        "storage": {"type": "sqlite3", "config": {"file": "/var/dex/dex.db"}},
+        "web": {"http": "0.0.0.0:5556"},
+        "logger": {"level": "info", "format": "text"},
+        "oauth2": {"skipApprovalScreen": True},
+        "enablePasswordDB": False,
+        "staticClients": [{
+            "id": "cryptpad",
+            "name": "CryptPad",
+            "secretEnv": "DEX_CLIENT_SECRET",
+            "redirectURIs": [f"https://{host}/ssoauth"],
+        }],
+        "connectors": [{
+            "type": "ldap",
+            "id": CONNECTOR_ID,
+            "name": domain_name,
+            "config": {
+                "host": f"accountprovider:{domain['port']}",
+                # ldapproxy listens on the node loopback only
+                "insecureNoSSL": True,
+                "bindDN": domain["bind_dn"],
+                "bindPW": "$DEX_LDAP_BINDPW",
+                "usernamePrompt": "Username",
+                "userSearch": user_search,
+            },
+        }],
+    }
+
+
+CRYPTPAD_CONFIG = """// Generated by cryptpad-apply-config, changes are overwritten
+module.exports = {{
+    httpUnsafeOrigin: {main},
+    httpSafeOrigin: {sandbox},
+    httpAddress: '0.0.0.0',
+    httpPort: 3000,
+    httpSafePort: 3001,
+    adminKeys: [],
+    filePath: './datastore/',
+    archivePath: './data/archive',
+    pinPath: './data/pins',
+    taskPath: './data/tasks',
+    blockPath: './block',
+    blobPath: './blob',
+    blobStagingPath: './data/blobstage',
+    decreePath: './data/decrees',
+    logPath: false,
+    logToStdout: true,
+    logLevel: 'info',
+    logFeedback: false,
+    verbose: false,
+    installMethod: 'ns8',
+}};
+"""
+
+# Same values as config/infra.example.js of the CryptPad image. The
+# entrypoint cannot copy it: the config directory is read-only for it.
+INFRA_CONFIG = """// Generated by cryptpad-apply-config, changes are overwritten
+module.exports = {
+    public: {
+        origin: "http://localhost:3000",
+        sandboxOrigin: "http://localhost:3001",
+        httpHost: "localhost",
+        httpPort: 3000,
+        httpSafePort: 3001,
+        externalWebsocketURL: undefined,
+        fileHost: undefined,
+    },
+    front: [
+        { host: "localhost", port: 3010 },
+        { host: "localhost", port: 3011 },
+    ],
+    core: [
+        { host: "localhost", port: 3020 },
+        { host: "localhost", port: 3021 },
+    ],
+    storage: [
+        { host: "localhost", port: 3030, wsPort: 3040 },
+        { host: "localhost", port: 3031, wsPort: 3041 },
+    ],
+};
+"""
+
+SSO_CONFIG = """// Generated by cryptpad-apply-config, changes are overwritten
+const Https = require('node:https');
+const OID = require('/cryptpad/lib/plugins/sso/node_modules/openid-client');
+
+// The server reaches Dex through the node Traefik. Without a Let's Encrypt
+// certificate Traefik serves a self-signed one: skip the check only then,
+// and only for the OpenID client.
+OID.custom.setHttpOptionsDefaults({{
+    agent: new Https.Agent({{ rejectUnauthorized: {verify} }}),
+    timeout: 10000,
+}});
+
+module.exports = {{
+    enabled: true,
+    // SSO only: the server keeps the key seed of each account, so a
+    // password reset in the user domain keeps the documents
+    enforced: true,
+    cpPassword: false,
+    forceCpPassword: false,
+    list: [{{
+        name: {name},
+        type: 'oidc',
+        url: {issuer},
+        client_id: 'cryptpad',
+        client_secret: process.env.CPAD_SSO_CLIENT_SECRET,
+        jwt_alg: 'RS256',
+        username_claim: 'name',
+        use_pkce: true,
+        use_nonce: true,
+    }}],
+}};
+"""
+
+
+def main():
+    env = os.environ
+    domain_name = env["USER_DOMAIN"]
+    host = env["TRAEFIK_HOST"]
+    os.makedirs("cryptpad", exist_ok=True)
+    os.makedirs("dex", exist_ok=True)
+
+    domain = Ldapproxy().get_domain(domain_name)
+    dex_path = "dex/config.yaml"
+    clause_path = "dex/access-clause"
+    dex_changed = False
+    dex_secret_changed = False
+
+    client_secret = read_envfile("secrets/oidc.env")["OIDC_CLIENT_SECRET"]
+
+    if domain:
+        group = env.get("ACCESS_GROUP", "")
+        if group:
+            access_clause = group_filter(domain, group)
+            if access_clause is None:
+                access_clause = previous_group_clause(clause_path)
+        else:
+            access_clause = ""
+        write_file(clause_path, access_clause)
+        dex_changed = write_file(dex_path, json.dumps(dex_config(env, domain_name, domain, access_clause), indent=2) + "\n")
+        bindpw = domain["bind_password"]
+    else:
+        # The domain was removed: nobody can sign in, data stays untouched
+        print(agent.SD_WARNING + f"User domain {domain_name} not found, sign-in is disabled", file=sys.stderr)
+        try:
+            with open(dex_path) as fp:
+                cfg = json.load(fp)
+            search = cfg["connectors"][0]["config"]["userSearch"]
+            search["filter"] = DENY_ALL
+            dex_changed = write_file(dex_path, json.dumps(cfg, indent=2) + "\n")
+        except (FileNotFoundError, KeyError, IndexError, ValueError):
+            pass
+        bindpw = read_envfile("secrets/dex.env").get("DEX_LDAP_BINDPW", "")
+
+    dex_secret_changed = write_file("secrets/dex.env",
+        f"DEX_CLIENT_SECRET={client_secret}\nDEX_LDAP_BINDPW={bindpw}\n", 0o600)
+
+    cp_changed = write_file("secrets/cryptpad.env", f"CPAD_SSO_CLIENT_SECRET={client_secret}\n", 0o600)
+    cp_changed |= write_file("cryptpad/config.js", CRYPTPAD_CONFIG.format(
+        main=json.dumps(f"https://{host}"), sandbox=json.dumps(f"https://{env['SANDBOX_HOST']}")))
+    cp_changed |= write_file("cryptpad/infra.js", INFRA_CONFIG)
+    cp_changed |= write_file("cryptpad/sso.js", SSO_CONFIG.format(
+        verify="true" if env.get("TRAEFIK_LETS_ENCRYPT") == "True" else "false",
+        name=json.dumps(domain_name), issuer=json.dumps(f"https://{host}/dex")))
+
+    # try-restart: configure-module starts the services itself afterwards
+    if dex_changed or dex_secret_changed:
+        agent.run_helper("systemctl", "--user", "try-restart", "dex-app.service").check_returncode()
+    if cp_changed:
+        agent.run_helper("systemctl", "--user", "try-restart", "cryptpad-app.service").check_returncode()
+
+
+main()

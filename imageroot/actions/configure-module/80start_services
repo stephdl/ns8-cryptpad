@@ -1,17 +1,13 @@
 #!/bin/bash
 
 #
-# Copyright (C) 2023 Nethesis S.r.l.
+# Copyright (C) 2026 Nethesis S.r.l.
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-set -e
 
-# Redirect any output to the journal (stderr)
+set -e
 exec 1>&2
 
-# If the control reaches this step, the service can be enabled and started
-
-touch smarthost.env
-
-systemctl --user enable kickstart.service
-systemctl --user restart kickstart.service
+systemctl --user enable cryptpad.service cryptpad-ldap-group.timer
+systemctl --user restart cryptpad.service
+systemctl --user start cryptpad-ldap-group.timer

@@ -1,1 +1,43 @@
-# Placeholder, see bug NethServer/dev#7058
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+import os
+import agent
+
+module_id = os.environ['MODULE_ID']
+lets_encrypt = os.environ['TRAEFIK_LETS_ENCRYPT'] == "True"
+
+# CryptPad needs HTTPS on both origins, so there is no http2https option
+routes = [
+    {
+        'instance': module_id,
+        'url': 'http://127.0.0.1:' + os.environ["CRYPTPAD_PORT"],
+        'host': os.environ["TRAEFIK_HOST"],
+    },
+    {
+        'instance': module_id + '-sandbox',
+        'url': 'http://127.0.0.1:' + os.environ["SANDBOX_PORT"],
+        'host': os.environ["SANDBOX_HOST"],
+    },
+    {
+        # Dex issuer is https://<host>/dex, Dex expects the prefix
+        'instance': module_id + '-dex',
+        'url': 'http://127.0.0.1:' + os.environ["DEX_PORT"],
+        'host': os.environ["TRAEFIK_HOST"],
+        'path': '/dex',
+        'strip_prefix': False,
+    },
+]
+
+for route in routes:
+    route.update({
+        'http2https': True,
+        'lets_encrypt': lets_encrypt,
+        'lets_encrypt_check': True,
+        'lets_encrypt_cleanup': True,
+    })
+    agent.set_route(route)

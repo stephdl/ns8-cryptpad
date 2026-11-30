@@ -1,36 +1,39 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "Get kickstart settings",
-    "$id": "http://nethserver.org/json-schema/task/input/kickstart/get-configuration",
-    "description": "Get kickstart settings",
+    "title": "Get CryptPad configuration",
+    "$id": "http://nethserver.org/json-schema/task/output/cryptpad/get-configuration",
+    "description": "Get CryptPad configuration",
     "examples": [
         {
-            "host": "kickstart.domain.org",
-            "http2https": true,
-            "lets_encrypt": true
+            "host": "cryptpad.example.org",
+            "sandbox_host": "cryptpad-sandbox.example.org",
+            "lets_encrypt": true,
+            "user_domain": "example.org",
+            "user_domains_list": ["example.org"],
+            "access_group": "",
+            "office": false,
+            "has_route": true
         }
     ],
     "type": "object",
     "required": [
         "host",
-        "http2https",
-        "lets_encrypt"
+        "sandbox_host",
+        "lets_encrypt",
+        "user_domain",
+        "user_domains_list",
+        "access_group",
+        "office",
+        "has_route"
     ],
     "properties": {
-        "host": {
-            "type": "string",
-            "description": "Host name for the application, like 'kickstart.domain.org'",
-            "format": "idn-hostname"
-        },
-        "lets_encrypt": {
-            "type": "boolean",
-            "title": "Let's Encrypt certificate",
-            "description": "Request a valid Let's Encrypt certificate."
-        },
-        "http2https": {
-            "type": "boolean",
-            "title": "HTTP to HTTPS redirection",
-            "description": "Redirect all the HTTP requests to HTTPS"
-        }
+        "host": {"type": "string"},
+        "sandbox_host": {"type": "string"},
+        "lets_encrypt": {"type": "boolean"},
+        "user_domain": {"type": "string"},
+        "user_domains_list": {"type": "array", "items": {"type": "string"}},
+        "access_group": {"type": "string"},
+        "office": {"type": "boolean"},
+        "has_route": {"type": "boolean"}
     }
 }

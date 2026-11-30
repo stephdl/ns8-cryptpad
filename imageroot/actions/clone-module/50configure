@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+import os
+import sys
+import json
+import agent
+from agent.ldapproxy import Ldapproxy
+
+request = json.load(sys.stdin)
+user_domain = os.environ.get("USER_DOMAIN", "")
+
+if not request.get("replace"):
+    # A copy keeps the host names of its source: they cannot be routed twice
+    if user_domain in Ldapproxy().get_domains_list():
+        agent.bind_user_domains([user_domain])
+    print(agent.SD_WARNING + "Cloned instance has no web route, set new host names in Settings", file=sys.stderr)
+    sys.exit(0)
+
+if user_domain not in Ldapproxy().get_domains_list():
+    print(agent.SD_WARNING + f"User domain {user_domain} not found on this node: choose a user domain in Settings", file=sys.stderr)
+    sys.exit(0)
+
+configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data={
+    "host": os.environ["TRAEFIK_HOST"],
+    "sandbox_host": os.environ["SANDBOX_HOST"],
+    "lets_encrypt": os.environ["TRAEFIK_LETS_ENCRYPT"] == "True",
+    "user_domain": user_domain,
+    "access_group": os.environ.get("ACCESS_GROUP", ""),
+    "office": os.environ.get("CRYPTPAD_OFFICE") == "yes",
+})
+agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")
