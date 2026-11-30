@@ -1,0 +1,32 @@
+#!/bin/bash
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+set -e
+
+# Some volumes are created owned by root, but CryptPad runs as uid 4001.
+# Only the volume root is changed: a recursive chown of the documents
+# would be slow at every start.
+for v in blob block data datastore customize office-dist office-conf; do
+    podman volume create --ignore "$v" >/dev/null
+    podman unshare chown 4001:4001 "$(podman volume inspect --format '{{.Mountpoint}}' "$v")"
+done
+
+# CryptPad accepts accounts with a local password even when SSO is
+# enforced: SSO enforcement only hides the form. The RESTRICT_REGISTRATION
+# decree makes the server refuse them, SSO accounts are still accepted.
+# Decrees are read from this file when the server starts.
+data=$(podman volume inspect --format '{{.Mountpoint}}' data)
+podman unshare sh -s "$data" <<'SH'
+set -e
+dir="$1/decrees"
+file="$dir/decree.ndjson"
+mkdir -p "$dir"
+if ! grep -qs '^\["RESTRICT_REGISTRATION",\[true\]' "$file"; then
+    printf '["RESTRICT_REGISTRATION",[true],"",%s]\n' "$(date +%s%3N)" >> "$file"
+fi
+chown -R 4001:4001 "$dir"
+SH
