@@ -1,171 +1,78 @@
-# ns8-kickstart
+# ns8-cryptpad
 
-This is a template module for [NethServer 8](https://github.com/NethServer/ns8-core).
-To start a new module from it:
+[CryptPad](https://cryptpad.org) for NethServer 8: an encrypted collaborative office suite with documents, sheets, kanban, forms and whiteboard.
 
-1. Click on [Use this template](https://github.com/NethServer/ns8-kickstart/generate).
-   Name your repo with `ns8-` prefix (e.g. `ns8-mymodule`). 
-   Do not end your module name with a number, like ~~`ns8-baaad2`~~!
+People sign in with their NS8 user domain account. When an administrator resets a password in the user domain, the user keeps all their documents.
 
-1. Clone the repository, enter the cloned directory and
-   [configure your GIT identity](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup#_your_identity)
+## How sign-in works
 
-1. Rename some references inside the repo:
-   ```
-   modulename=$(basename $(pwd) | sed 's/^ns8-//') &&
-   git mv imageroot/systemd/user/kickstart.service imageroot/systemd/user/${modulename}.service &&
-   git mv imageroot/systemd/user/kickstart-app.service imageroot/systemd/user/${modulename}-app.service && 
-   git mv tests/kickstart.robot tests/${modulename}.robot &&
-   sed -i "s/kickstart/${modulename}/g" $(find .github/ * -type f) &&
-   git commit -a -m "Repository initialization"
-   ```
+The module runs three containers in one rootless pod:
 
-1. Edit this `README.md` file, by replacing this section with your module
-   description
+- `cryptpad-app`: the official CryptPad image with the official [SSO plugin](https://github.com/cryptpad/sso) added.
+- `dex-app`: [Dex](https://dexidp.io), an OpenID Connect provider wired to the NS8 user domain through ldapproxy.
 
-1. Adjust `.github/workflows` to your needs. `clean-registry.yml` might
-   need the proper list of image names to work correctly. Unused workflows
-   can be disabled from the GitHub Actions interface.
+CryptPad is configured for SSO only (`enforced: true`, `cpPassword: false`). On the first sign-in the server creates a random key seed for the account and keeps it. The browser derives the account keys from that seed, not from the password. So a password change in the user domain does not change the keys, and the documents stay readable.
 
-1. Commit and push your local changes
+The other side of this choice: an administrator of the server can technically read the documents, because the seeds are stored on it. The data stays encrypted at rest, but it is not end-to-end encrypted against the server operator. Tell your users.
+
+Local CryptPad accounts and registration are disabled.
 
 ## Install
 
-Instantiate the module with:
-
-    add-module ghcr.io/nethserver/kickstart:latest 1
-
-The output of the command will return the instance name.
-Output example:
-
-    {"module_id": "kickstart1", "image_name": "kickstart", "image_url": "ghcr.io/nethserver/kickstart:latest"}
+```
+add-module ghcr.io/stephdl/cryptpad:latest 1
+```
 
 ## Configure
 
-Let's assume that the mattermost instance is named `kickstart1`.
-
-Launch `configure-module`, by setting the following parameters:
-- `host`: a fully qualified domain name for the application
-- `http2https`: enable or disable HTTP to HTTPS redirection (true/false)
-- `lets_encrypt`: enable or disable Let's Encrypt certificate (true/false)
-
-
-Example:
+CryptPad needs two host names, both pointing to the node: the main one, and a sandbox one that isolates the document content.
 
 ```
-api-cli run configure-module --agent module/kickstart1 --data - <<EOF
+api-cli run module/cryptpad1/configure-module --data - <<EOF
 {
-  "host": "kickstart.domain.com",
-  "http2https": true,
-  "lets_encrypt": false
+  "host": "cryptpad.example.org",
+  "sandbox_host": "cryptpad-sandbox.example.org",
+  "lets_encrypt": true,
+  "user_domain": "example.org",
+  "access_group": "",
+  "office": false
 }
 EOF
 ```
 
-The above command will:
-- start and configure the kickstart instance
-- configure a virtual host for trafik to access the instance
+- `host`: main host name. Dex is served on `https://<host>/dex`.
+- `sandbox_host`: second host name, must differ from `host`.
+- `lets_encrypt`: request Let's Encrypt certificates for both names. Without it, Traefik serves a self-signed certificate and the CryptPad server skips the certificate check when it calls Dex.
+- `user_domain`: the NS8 user domain used to sign in. Required.
+- `access_group`: optional. Only members of this group can sign in. An empty value lets every user of the domain in. Membership is refreshed every 15 minutes. If the group cannot be read, the last known members are kept. If the group does not exist, nobody can sign in.
+- `office`: download the Euro-Office editors (Word, Excel and PowerPoint formats). This accepts the Euro-Office and ONLYOFFICE licenses. The files are downloaded on the next start and kept in the `office-dist` volume.
 
-## Get the configuration
-You can retrieve the configuration with
+## Instance administrator
 
-```
-api-cli run get-configuration --agent module/kickstart1
-```
+CryptPad grants its admin panel to public keys listed in `adminKeys`. The key of a user exists only after their first sign-in, so the module does not set it. To make someone admin, the user copies their public key from their CryptPad settings page and an administrator adds it by hand to `/home/cryptpad1/.config/state/cryptpad/config.js`. This file is generated: the change is lost on the next configuration. A later version should handle it.
+
+## Backup
+
+The backup includes `state/secrets/oidc.env` and the volumes `blob`, `block`, `data` and `datastore`. The `data` volume holds the key seeds of the accounts: without it, nobody can open their documents again.
+
+Not backed up: `dex-data` (Dex sessions and signing keys, recreated at start), `customize` (rebuilt at each start), `office-dist` and `office-conf` (downloaded again).
+
+On restore, Let's Encrypt is turned off: enable it again in Settings. If the user domain does not exist on the target cluster, the module is not configured and asks for a user domain in Settings.
+
+## Clone
+
+A copy keeps the host names of its source and has no web route. Set new host names in Settings.
 
 ## Uninstall
 
-To uninstall the instance:
-
-    remove-module --no-preserve kickstart1
-
-## Smarthost setting discovery
-
-Some configuration settings, like the smarthost setup, are not part of the
-`configure-module` action input: they are discovered by looking at some
-Redis keys.  To ensure the module is always up-to-date with the
-centralized [smarthost
-setup](https://nethserver.github.io/ns8-core/core/smarthost/) every time
-kickstart starts, the command `bin/discover-smarthost` runs and refreshes
-the `state/smarthost.env` file with fresh values from Redis.
-
-Furthermore if smarthost setup is changed when kickstart is already
-running, the event handler `events/smarthost-changed/10reload_services`
-restarts the main module service.
-
-See also the `systemd/user/kickstart.service` file.
-
-This setting discovery is just an example to understand how the module is
-expected to work: it can be rewritten or discarded completely.
-
-## Debug
-
-some CLI are needed to debug
-
-- The module runs under an agent that initiate a lot of environment variables (in /home/kickstart1/.config/state), it could be nice to verify them
-on the root terminal
-
-    `runagent -m kickstart1 env`
-
-- you can become runagent for testing scripts and initiate all environment variables
-  
-    `runagent -m kickstart1`
-
- the path become : 
 ```
-    echo $PATH
-    /home/kickstart1/.config/bin:/usr/local/agent/pyenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/
+remove-module --no-preserve cryptpad1
 ```
 
-- if you want to debug a container or see environment inside
- `runagent -m kickstart1`
- ```
-podman ps
-CONTAINER ID  IMAGE                                      COMMAND               CREATED        STATUS        PORTS                    NAMES
-d292c6ff28e9  localhost/podman-pause:4.6.1-1702418000                          9 minutes ago  Up 9 minutes  127.0.0.1:20015->80/tcp  80b8de25945f-infra
-d8df02bf6f4a  docker.io/library/mariadb:10.11.5          --character-set-s...  9 minutes ago  Up 9 minutes  127.0.0.1:20015->80/tcp  mariadb-app
-9e58e5bd676f  docker.io/library/nginx:stable-alpine3.17  nginx -g daemon o...  9 minutes ago  Up 9 minutes  127.0.0.1:20015->80/tcp  kickstart-app
-```
-
-you can see what environment variable is inside the container
-```
-podman exec  kickstart-app env
-PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-TERM=xterm
-PKG_RELEASE=1
-MARIADB_DB_HOST=127.0.0.1
-MARIADB_DB_NAME=kickstart
-MARIADB_IMAGE=docker.io/mariadb:10.11.5
-MARIADB_DB_TYPE=mysql
-container=podman
-NGINX_VERSION=1.24.0
-NJS_VERSION=0.7.12
-MARIADB_DB_USER=kickstart
-MARIADB_DB_PASSWORD=kickstart
-MARIADB_DB_PORT=3306
-HOME=/root
-```
-
-you can run a shell inside the container
-
-```
-podman exec -ti   kickstart-app sh
-/ # 
-```
 ## Testing
 
-Test the module using the `test-module.sh` script:
+Test the module with the `test-module.sh` script:
 
-
-    ./test-module.sh <NODE_ADDR> ghcr.io/nethserver/kickstart:latest
-
-The tests are made using [Robot Framework](https://robotframework.org/)
-
-## UI translation
-
-Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
-
-To setup the translation process:
-
-- add [GitHub Weblate app](https://docs.weblate.org/en/latest/admin/continuous.html#github-setup) to your repository
-- add your repository to [hosted.weblate.org]((https://hosted.weblate.org) or ask a NethServer developer to add it to ns8 Weblate project
+```
+./test-module.sh <NODE_ADDR> ghcr.io/stephdl/cryptpad:latest
+```
