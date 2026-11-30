@@ -59,8 +59,7 @@
             "type": "array",
             "description": "Public signing keys of the CryptPad administrators, as shown in their CryptPad settings",
             "items": {
-                "type": "string",
-                "minLength": 44
+                "type": "string"
             }
         }
     }
