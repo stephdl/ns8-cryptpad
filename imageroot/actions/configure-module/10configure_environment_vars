@@ -19,8 +19,4 @@ agent.set_env("USER_DOMAIN", data["user_domain"])
 agent.set_env("ACCESS_GROUP", data["access_group"])
 agent.set_env("CRYPTPAD_OFFICE", "yes" if data["office"] else "no")
 
-# Units cannot split TCP_PORTS, give each port its own name
-main_port, sandbox_port, dex_port = os.environ["TCP_PORTS"].split(",")
-agent.set_env("CRYPTPAD_PORT", main_port)
-agent.set_env("SANDBOX_PORT", sandbox_port)
-agent.set_env("DEX_PORT", dex_port)
+agent.run_helper("runagent", "cryptpad-set-ports").check_returncode()

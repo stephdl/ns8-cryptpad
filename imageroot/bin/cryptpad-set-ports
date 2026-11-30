@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+# Units cannot split TCP_PORTS, give each port its own name. A clone or a
+# restore gets new ports but copies the old names: run this in every action
+# that may start the services.
+
+import os
+import agent
+
+main_port, sandbox_port, dex_port = os.environ["TCP_PORTS"].split(",")
+agent.set_env("CRYPTPAD_PORT", main_port)
+agent.set_env("SANDBOX_PORT", sandbox_port)
+agent.set_env("DEX_PORT", dex_port)
