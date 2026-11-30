@@ -18,6 +18,12 @@ Restart=always
 TimeoutStartSec=600
 TimeoutStopSec=70
 ExecStartPre=/bin/rm -f %t/cryptpad-app.pid %t/cryptpad-app.ctr-id
+# Some volumes are created owned by root, but CryptPad runs as uid 4001.
+# Only the volume root is changed: a recursive chown of the documents
+# would be slow at every start.
+ExecStartPre=/bin/sh -c 'for v in blob block data datastore customize office-dist office-conf; do \
+    podman volume create --ignore $$v >/dev/null && \
+    podman unshare chown 4001:4001 "$$(podman volume inspect --format "{{.Mountpoint}}" $$v)"; done'
 # Every VOLUME of the image gets a named volume: anonymous ones would leak
 # at each restart
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/cryptpad-app.pid \
