@@ -63,6 +63,8 @@ On restore, Let's Encrypt is turned off: enable it again in Settings. If the use
 
 A copy keeps the host names of its source and has no web route. Set new host names in Settings.
 
+A move keeps the host names. On restore and move, Let's Encrypt is turned off because the certificate may not exist on the target node: enable it again in Settings.
+
 ## Uninstall
 
 ```
