@@ -14,14 +14,17 @@ images=()
 repobase="${REPOBASE:-ghcr.io/stephdl}"
 # Configure the image name
 reponame="cryptpad"
-# renovate: datasource=docker depName=ghcr.io/dexidp/dex
 dex_image="ghcr.io/dexidp/dex:v2.46.1"
+cryptpad_image="docker.io/cryptpad/cryptpad:version-2026.10.1"
+# The plugin and CryptPad move together: see renovate.json
+# renovate: datasource=github-tags packageName=cryptpad/sso
+sso_version=1.0.0
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 
 # Show the CryptPad version in the About page: the module version does not tell it
-cryptpad_version=$(sed -n 's/^ARG CRYPTPAD_IMAGE=.*:version-//p' cryptpad-app/Containerfile)
+cryptpad_version="${cryptpad_image##*:version-}"
 metadata_file="ui/public/metadata.json"
 metadata_backup=$(mktemp)
 cleanup() {
@@ -37,6 +40,8 @@ jq --arg v "${cryptpad_version}" \
 # CryptPad image with the SSO plugin, see cryptpad-app/Containerfile
 buildah build --force-rm --layers --jobs "$(nproc)" \
     --tag "${repobase}/cryptpad-app" \
+    --build-arg "CRYPTPAD_IMAGE=${cryptpad_image}" \
+    --build-arg "SSO_VERSION=${sso_version}" \
     cryptpad-app
 images+=("${repobase}/cryptpad-app")
 

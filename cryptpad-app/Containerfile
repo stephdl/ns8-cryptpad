@@ -1,9 +1,8 @@
-# renovate: datasource=docker depName=docker.io/cryptpad/cryptpad
-ARG CRYPTPAD_IMAGE=docker.io/cryptpad/cryptpad:version-2026.10.1
+# Both versions are pinned in build-images.sh, where Renovate tracks them
+ARG CRYPTPAD_IMAGE
 FROM ${CRYPTPAD_IMAGE}
 
-# renovate: datasource=github-tags depName=cryptpad/sso
-ARG SSO_VERSION=1.0.0
+ARG SSO_VERSION
 
 # The server loads plugins from lib/plugins/<name>/index.js
 RUN git clone --depth 1 --branch "${SSO_VERSION}" https://github.com/cryptpad/sso.git lib/plugins/sso \

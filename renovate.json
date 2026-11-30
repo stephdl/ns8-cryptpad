@@ -3,22 +3,11 @@
   "extends": [
     "local>NethServer/.github:ns8-automerge"
   ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Images and plugin pinned in the CryptPad Containerfile",
-      "managerFilePatterns": [
-        "/^cryptpad-app/Containerfile$/"
-      ],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nARG \\w+=(?:\\S+:)?(?<currentValue>\\S+)"
-      ]
-    }
-  ],
   "packageRules": [
     {
       "description": "CryptPad tags look like version-2026.10.1",
       "matchPackageNames": [
+        "cryptpad/cryptpad",
         "docker.io/cryptpad/cryptpad"
       ],
       "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
@@ -26,6 +15,7 @@
     {
       "description": "CryptPad and its SSO plugin move together: review every update by hand",
       "matchPackageNames": [
+        "cryptpad/cryptpad",
         "docker.io/cryptpad/cryptpad",
         "cryptpad/sso"
       ],
