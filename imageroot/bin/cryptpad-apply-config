@@ -61,22 +61,28 @@ def group_filter(domain, group):
         print(agent.SD_WARNING + f"Cannot bind to the user domain: {ex}", file=sys.stderr)
         return None
     egroup = escape_filter_chars(group)
-    if domain["schema"] == "ad":
-        conn.search(domain["base_dn"], f"(&(objectClass=group)(cn={egroup}))", attributes=["cn"])
+    try:
+        if domain["schema"] == "ad":
+            conn.search(domain["base_dn"], f"(&(objectClass=group)(cn={egroup}))", attributes=["cn"])
+            if not conn.entries:
+                print(agent.SD_WARNING + f"Access group {group} not found", file=sys.stderr)
+                return DENY_ALL
+            # Matching rule in chain: nested group members are included
+            return f"(memberOf:1.2.840.113556.1.4.1941:={escape_filter_chars(conn.entries[0].entry_dn)})"
+        # NS8 OpenLDAP has no memberOf: list the members of the posixGroup
+        conn.search(domain["base_dn"], f"(&(objectClass=posixGroup)(cn={egroup}))", attributes=["memberUid"])
         if not conn.entries:
             print(agent.SD_WARNING + f"Access group {group} not found", file=sys.stderr)
             return DENY_ALL
-        # Matching rule in chain: nested group members are included
-        return f"(memberOf:1.2.840.113556.1.4.1941:={escape_filter_chars(conn.entries[0].entry_dn)})"
-    # NS8 OpenLDAP has no memberOf: list the members of the posixGroup
-    conn.search(domain["base_dn"], f"(&(objectClass=posixGroup)(cn={egroup}))", attributes=["memberUid"])
-    if not conn.entries:
-        print(agent.SD_WARNING + f"Access group {group} not found", file=sys.stderr)
-        return DENY_ALL
-    members = conn.entries[0].entry_attributes_as_dict.get("memberUid", [])
-    if not members:
-        return DENY_ALL
-    return "(|" + "".join(f"(uid={escape_filter_chars(m)})" for m in sorted(members)) + ")"
+        members = conn.entries[0].entry_attributes_as_dict.get("memberUid", [])
+        if not members:
+            return DENY_ALL
+        return "(|" + "".join(f"(uid={escape_filter_chars(m)})" for m in sorted(members)) + ")"
+    except Exception as ex:
+        print(agent.SD_WARNING + f"Cannot read the access group: {ex}", file=sys.stderr)
+        return None
+    finally:
+        conn.unbind()
 
 
 def previous_group_clause(path):
