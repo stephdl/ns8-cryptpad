@@ -145,7 +145,7 @@ module.exports = {{
     httpAddress: '0.0.0.0',
     httpPort: 3000,
     httpSafePort: 3001,
-    adminKeys: [],
+    adminKeys: {admin_keys},
     filePath: './datastore/',
     archivePath: './data/archive',
     pinPath: './data/pins',
@@ -269,6 +269,7 @@ def main():
 
     cp_changed = write_file("secrets/cryptpad.env", f"CPAD_SSO_CLIENT_SECRET={client_secret}\n", 0o600)
     cp_changed |= write_file("cryptpad/config.js", CRYPTPAD_CONFIG.format(
+        admin_keys=json.dumps(env.get("ADMIN_KEYS", "").split()),
         main=json.dumps(f"https://{host}"), sandbox=json.dumps(f"https://{env['SANDBOX_HOST']}")))
     cp_changed |= write_file("cryptpad/infra.js", INFRA_CONFIG)
     cp_changed |= write_file("cryptpad/sso.js", SSO_CONFIG.format(

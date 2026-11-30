@@ -36,5 +36,6 @@ configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='conf
     "user_domain": user_domain,
     "access_group": os.environ.get("ACCESS_GROUP", ""),
     "office": os.environ.get("CRYPTPAD_OFFICE") == "yes",
+    "admin_keys": os.environ.get("ADMIN_KEYS", "").split(),
 })
 agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")

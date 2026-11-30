@@ -35,7 +35,8 @@ api-cli run module/cryptpad1/configure-module --data - <<EOF
   "lets_encrypt": true,
   "user_domain": "example.org",
   "access_group": "",
-  "office": false
+  "office": false,
+  "admin_keys": []
 }
 EOF
 ```
@@ -45,11 +46,16 @@ EOF
 - `lets_encrypt`: request Let's Encrypt certificates for both names. Browsers need a trusted certificate on both names: CryptPad opens its websocket from a shared worker, and Chrome does not apply a certificate exception there, so with a self-signed certificate the drive stays on "Load drive". Without Let's Encrypt, upload a trusted certificate in TLS certificates. The CryptPad server itself skips the certificate check when it calls Dex, so only browsers are affected.
 - `user_domain`: the NS8 user domain used to sign in. Required.
 - `access_group`: optional. Only members of this group can sign in. An empty value lets every user of the domain in. Membership is refreshed every 15 minutes. If the group cannot be read, the last known members are kept. If the group does not exist, nobody can sign in.
+- `admin_keys`: optional list of CryptPad public signing keys that get the admin panel.
 - `office`: download the Euro-Office editors (Word, Excel and PowerPoint formats). This accepts the Euro-Office and ONLYOFFICE licenses. The files are downloaded on the next start and kept in the `office-dist` volume.
 
 ## Instance administrator
 
-CryptPad grants its admin panel to public keys listed in `adminKeys`. The key of a user exists only after their first sign-in, so the module does not set it. To make someone admin, the user copies their public key from their CryptPad settings page and an administrator adds it by hand to `/home/cryptpad1/.config/state/cryptpad/config.js`. This file is generated: the change is lost on the next configuration. A later version should handle it.
+CryptPad grants its admin panel to the public signing keys listed in `admin_keys`. A key exists only after the user's first sign-in. The user opens Settings in CryptPad, copies the public signing key, and an administrator pastes it in the module Settings, one per line. The full `[user@host/key=]` form and the bare 44 character key are both accepted. The keys are kept in the module environment and in the backup.
+
+## Registration
+
+Only accounts created through the user domain sign-in can exist. CryptPad's SSO enforcement only hides the password form, so the module also writes the `RESTRICT_REGISTRATION` decree: the server refuses accounts with a local password.
 
 ## Backup
 

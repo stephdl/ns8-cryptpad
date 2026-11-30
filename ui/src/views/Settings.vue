@@ -172,6 +172,27 @@
               />
             </template>
 
+            <!-- administrators -->
+            <h4 class="mg-bottom-md mg-top">
+              {{ $t("settings.administrators") }}
+            </h4>
+            <NsInlineNotification
+              kind="info"
+              :title="$t('settings.admin_keys_title')"
+              :description="$t('settings.admin_keys_description')"
+              :showCloseButton="false"
+            />
+            <cv-text-area
+              :label="$t('settings.admin_keys')"
+              v-model="adminKeys"
+              :placeholder="$t('settings.admin_keys_placeholder')"
+              :helper-text="$t('settings.admin_keys_helper')"
+              :invalid-message="$t(error.admin_keys)"
+              :disabled="stillLoading"
+              class="mg-bottom maxwidth"
+              ref="admin_keys"
+            />
+
             <!-- office editors -->
             <h4 class="mg-bottom-md mg-top">
               {{ $t("settings.office") }}
@@ -290,6 +311,7 @@ export default {
       userDomainComboKey: 0,
       accessGroupComboKey: 0,
       isOfficeEnabled: false,
+      adminKeys: "",
       loading: {
         getConfiguration: false,
         configureModule: false,
@@ -307,6 +329,7 @@ export default {
         user_domain: "",
         access_group: "",
         office: "",
+        admin_keys: "",
       },
     };
   },
@@ -474,6 +497,7 @@ export default {
         ? config.user_domain
         : "";
       this.isOfficeEnabled = config.office;
+      this.adminKeys = config.admin_keys.join("\n");
       // NsComboBox does not refresh its selection when options change
       this.userDomainComboKey++;
 
@@ -606,6 +630,10 @@ export default {
             user_domain: this.userDomain,
             access_group: this.accessGroup || "",
             office: this.isOfficeEnabled,
+            admin_keys: this.adminKeys
+              .split("\n")
+              .map((key) => key.trim())
+              .filter((key) => key),
           },
           extra: {
             title: this.$t("settings.instance_configuration", {

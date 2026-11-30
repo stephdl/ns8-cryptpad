@@ -68,7 +68,14 @@
     "domain_already_used_in_traefik": "Este nome de anfitrião já está em uso",
     "user_domain_not_found": "Este domínio de utilizadores não existe",
     "trusted_certificate_title": "É necessário um certificado de confiança",
-    "trusted_certificate_description": "Os navegadores não aceitam um certificado autoassinado para a ligação em segundo plano do CryptPad, mesmo após uma exceção de segurança: o drive fica em \"Load drive\". Peça certificados Let's Encrypt ou carregue um certificado para ambos os nomes de anfitrião em Certificados TLS."
+    "trusted_certificate_description": "Os navegadores não aceitam um certificado autoassinado para a ligação em segundo plano do CryptPad, mesmo após uma exceção de segurança: o drive fica em \"Load drive\". Peça certificados Let's Encrypt ou carregue um certificado para ambos os nomes de anfitrião em Certificados TLS.",
+    "administrators": "Administradores",
+    "admin_keys_title": "Como adicionar um administrador do CryptPad",
+    "admin_keys_description": "O utilizador inicia sessão uma vez no CryptPad, abre as Definições do CryptPad e copia a chave pública de assinatura. Cole-a aqui e guarde. Os administradores acedem ao painel de administração do CryptPad: quotas de armazenamento, mensagens para todos, suporte e estatísticas.",
+    "admin_keys": "Chaves públicas dos administradores",
+    "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",
+    "admin_keys_helper": "Uma chave por linha",
+    "invalid_admin_key": "Esta não é uma chave pública de assinatura do CryptPad"
   },
   "about": {
     "title": "Acerca de"

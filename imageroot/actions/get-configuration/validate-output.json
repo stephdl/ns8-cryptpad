@@ -9,10 +9,13 @@
             "sandbox_host": "cryptpad-sandbox.example.org",
             "lets_encrypt": true,
             "user_domain": "example.org",
-            "user_domains_list": ["example.org"],
+            "user_domains_list": [
+                "example.org"
+            ],
             "access_group": "",
             "office": false,
-            "has_route": true
+            "has_route": true,
+            "admin_keys": []
         }
     ],
     "type": "object",
@@ -24,16 +27,42 @@
         "user_domains_list",
         "access_group",
         "office",
-        "has_route"
+        "has_route",
+        "admin_keys"
     ],
     "properties": {
-        "host": {"type": "string"},
-        "sandbox_host": {"type": "string"},
-        "lets_encrypt": {"type": "boolean"},
-        "user_domain": {"type": "string"},
-        "user_domains_list": {"type": "array", "items": {"type": "string"}},
-        "access_group": {"type": "string"},
-        "office": {"type": "boolean"},
-        "has_route": {"type": "boolean"}
+        "host": {
+            "type": "string"
+        },
+        "sandbox_host": {
+            "type": "string"
+        },
+        "lets_encrypt": {
+            "type": "boolean"
+        },
+        "user_domain": {
+            "type": "string"
+        },
+        "user_domains_list": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "access_group": {
+            "type": "string"
+        },
+        "office": {
+            "type": "boolean"
+        },
+        "has_route": {
+            "type": "boolean"
+        },
+        "admin_keys": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
     }
 }

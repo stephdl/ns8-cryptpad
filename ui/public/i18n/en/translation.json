@@ -68,7 +68,14 @@
     "domain_already_used_in_traefik": "This host name is already used",
     "user_domain_not_found": "This user domain does not exist",
     "trusted_certificate_title": "A trusted certificate is required",
-    "trusted_certificate_description": "Browsers do not accept a self-signed certificate for the CryptPad background connection, even after a security exception: the drive stays on \"Load drive\". Request Let's Encrypt certificates, or upload a certificate for both host names in TLS certificates."
+    "trusted_certificate_description": "Browsers do not accept a self-signed certificate for the CryptPad background connection, even after a security exception: the drive stays on \"Load drive\". Request Let's Encrypt certificates, or upload a certificate for both host names in TLS certificates.",
+    "administrators": "Administrators",
+    "admin_keys_title": "How to add a CryptPad administrator",
+    "admin_keys_description": "The user signs in to CryptPad once, opens Settings in CryptPad and copies the public signing key. Paste it here and save. Administrators get the CryptPad admin panel: storage quotas, broadcast messages, support and statistics.",
+    "admin_keys": "Administrator public keys",
+    "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",
+    "admin_keys_helper": "One key per line",
+    "invalid_admin_key": "This is not a CryptPad public signing key"
   },
   "about": {
     "title": "About"

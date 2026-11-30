@@ -68,7 +68,14 @@
     "domain_already_used_in_traefik": "Ostalari-izen hau erabilita dago",
     "user_domain_not_found": "Erabiltzaile-domeinu hau ez da existitzen",
     "trusted_certificate_title": "Konfiantzazko ziurtagiria behar da",
-    "trusted_certificate_description": "Nabigatzaileek ez dute ziurtagiri autosinatua onartzen CryptPad-en atzeko planoko konexiorako, ezta segurtasun-salbuespen baten ondoren ere: drive-a \"Load drive\" egoeran geratzen da. Eskatu Let's Encrypt ziurtagiriak, edo kargatu bi ostalari-izenetarako ziurtagiri bat TLS ziurtagiriak atalean."
+    "trusted_certificate_description": "Nabigatzaileek ez dute ziurtagiri autosinatua onartzen CryptPad-en atzeko planoko konexiorako, ezta segurtasun-salbuespen baten ondoren ere: drive-a \"Load drive\" egoeran geratzen da. Eskatu Let's Encrypt ziurtagiriak, edo kargatu bi ostalari-izenetarako ziurtagiri bat TLS ziurtagiriak atalean.",
+    "administrators": "Administratzaileak",
+    "admin_keys_title": "Nola gehitu CryptPad administratzaile bat",
+    "admin_keys_description": "Erabiltzaileak behin hasten du saioa CryptPad-en, CryptPad-eko Ezarpenak irekitzen ditu eta sinadura-gako publikoa kopiatzen du. Itsatsi hemen eta gorde. Administratzaileek CryptPad-en administrazio-panela dute: biltegiratze-kuotak, denentzako mezuak, laguntza eta estatistikak.",
+    "admin_keys": "Administratzaileen gako publikoak",
+    "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",
+    "admin_keys_helper": "Gako bat lerro bakoitzeko",
+    "invalid_admin_key": "Hau ez da CryptPad sinadura-gako publiko bat"
   },
   "about": {
     "title": "Honi buruz"

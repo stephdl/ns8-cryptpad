@@ -10,7 +10,10 @@
             "lets_encrypt": true,
             "user_domain": "example.org",
             "access_group": "",
-            "office": false
+            "office": false,
+            "admin_keys": [
+                "[alice@cryptpad.example.org/Qe1b6c5WRQJ5L6vJr0mzHZ7l8TXw6UoQb1Gm2X1k2Zg=]"
+            ]
         }
     ],
     "type": "object",
@@ -51,6 +54,14 @@
         "office": {
             "type": "boolean",
             "description": "Download the Euro-Office editors and accept their license"
+        },
+        "admin_keys": {
+            "type": "array",
+            "description": "Public signing keys of the CryptPad administrators, as shown in their CryptPad settings",
+            "items": {
+                "type": "string",
+                "minLength": 44
+            }
         }
     }
 }

@@ -19,6 +19,7 @@ json.dump({
     "user_domains_list": sorted(Ldapproxy().get_domains_list()),
     "access_group": os.getenv("ACCESS_GROUP", ""),
     "office": os.getenv("CRYPTPAD_OFFICE") == "yes",
+    "admin_keys": os.getenv("ADMIN_KEYS", "").split(),
     # A clone keeps the host names of its source but has no route yet
     "has_route": bool(agent.get_route(os.environ["MODULE_ID"])),
 }, fp=sys.stdout)

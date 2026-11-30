@@ -8,6 +8,7 @@
 import os
 import sys
 import json
+import re
 import agent
 
 data = json.load(sys.stdin)
@@ -17,6 +18,9 @@ agent.set_env("SANDBOX_HOST", data["sandbox_host"])
 agent.set_env("TRAEFIK_LETS_ENCRYPT", data["lets_encrypt"])
 agent.set_env("USER_DOMAIN", data["user_domain"])
 agent.set_env("ACCESS_GROUP", data["access_group"])
+# Public keys, not secrets. Only the 44 characters CryptPad needs are kept.
+admin_keys = [re.search(r"[A-Za-z0-9+/-]{43}=", k).group(0) for k in data.get("admin_keys", [])]
+agent.set_env("ADMIN_KEYS", " ".join(dict.fromkeys(admin_keys)))
 agent.set_env("CRYPTPAD_OFFICE", "yes" if data["office"] else "no")
 
 agent.run_helper("runagent", "cryptpad-set-ports").check_returncode()
