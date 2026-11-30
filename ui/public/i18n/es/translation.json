@@ -66,7 +66,9 @@
     "no_route_title": "Esta instancia no tiene dirección web",
     "no_route_description": "Esta instancia es un clon y conserva los nombres de host de su origen. Indique nuevos nombres de host y guarde para que CryptPad sea accesible.",
     "domain_already_used_in_traefik": "Este nombre de host ya está en uso",
-    "user_domain_not_found": "Este dominio de usuarios no existe"
+    "user_domain_not_found": "Este dominio de usuarios no existe",
+    "trusted_certificate_title": "Se requiere un certificado de confianza",
+    "trusted_certificate_description": "Los navegadores no aceptan un certificado autofirmado para la conexión en segundo plano de CryptPad, ni siquiera tras una excepción de seguridad: el drive se queda en \"Load drive\". Solicite certificados Let's Encrypt o suba un certificado para ambos nombres de host en Certificados TLS."
   },
   "about": {
     "title": "Acerca de"

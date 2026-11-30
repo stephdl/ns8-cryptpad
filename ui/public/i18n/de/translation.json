@@ -66,7 +66,9 @@
     "no_route_title": "Diese Instanz hat keine Webadresse",
     "no_route_description": "Diese Instanz ist ein Klon und behält die Hostnamen ihrer Quelle. Legen Sie neue Hostnamen fest und speichern Sie, damit CryptPad erreichbar ist.",
     "domain_already_used_in_traefik": "Dieser Hostname wird bereits verwendet",
-    "user_domain_not_found": "Diese Benutzerdomäne existiert nicht"
+    "user_domain_not_found": "Diese Benutzerdomäne existiert nicht",
+    "trusted_certificate_title": "Ein vertrauenswürdiges Zertifikat ist erforderlich",
+    "trusted_certificate_description": "Browser akzeptieren für die Hintergrundverbindung von CryptPad kein selbstsigniertes Zertifikat, auch nicht nach einer Sicherheitsausnahme: Das Drive bleibt bei \"Load drive\" stehen. Fordern Sie Let's-Encrypt-Zertifikate an oder laden Sie unter TLS-Zertifikate ein Zertifikat für beide Hostnamen hoch."
   },
   "about": {
     "title": "Über"

@@ -66,7 +66,9 @@
     "no_route_title": "This instance has no web address",
     "no_route_description": "This instance is a clone and keeps the host names of its source. Set new host names and save to make CryptPad reachable.",
     "domain_already_used_in_traefik": "This host name is already used",
-    "user_domain_not_found": "This user domain does not exist"
+    "user_domain_not_found": "This user domain does not exist",
+    "trusted_certificate_title": "A trusted certificate is required",
+    "trusted_certificate_description": "Browsers do not accept a self-signed certificate for the CryptPad background connection, even after a security exception: the drive stays on \"Load drive\". Request Let's Encrypt certificates, or upload a certificate for both host names in TLS certificates."
   },
   "about": {
     "title": "About"

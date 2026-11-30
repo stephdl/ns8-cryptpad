@@ -66,7 +66,9 @@
     "no_route_title": "Instantzia honek ez du web helbiderik",
     "no_route_description": "Instantzia hau klon bat da, eta jatorriaren ostalari-izenak gordetzen ditu. Ezarri ostalari-izen berriak eta gorde CryptPad eskuragarri egiteko.",
     "domain_already_used_in_traefik": "Ostalari-izen hau erabilita dago",
-    "user_domain_not_found": "Erabiltzaile-domeinu hau ez da existitzen"
+    "user_domain_not_found": "Erabiltzaile-domeinu hau ez da existitzen",
+    "trusted_certificate_title": "Konfiantzazko ziurtagiria behar da",
+    "trusted_certificate_description": "Nabigatzaileek ez dute ziurtagiri autosinatua onartzen CryptPad-en atzeko planoko konexiorako, ezta segurtasun-salbuespen baten ondoren ere: drive-a \"Load drive\" egoeran geratzen da. Eskatu Let's Encrypt ziurtagiriak, edo kargatu bi ostalari-izenetarako ziurtagiri bat TLS ziurtagiriak atalean."
   },
   "about": {
     "title": "Honi buruz"

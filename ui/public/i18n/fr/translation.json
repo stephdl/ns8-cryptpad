@@ -66,7 +66,9 @@
     "no_route_title": "Cette instance n'a pas d'adresse web",
     "no_route_description": "Cette instance est un clone et garde les noms d'hôte de sa source. Indiquez de nouveaux noms d'hôte et enregistrez pour rendre CryptPad accessible.",
     "domain_already_used_in_traefik": "Ce nom d'hôte est déjà utilisé",
-    "user_domain_not_found": "Ce domaine utilisateur n'existe pas"
+    "user_domain_not_found": "Ce domaine utilisateur n'existe pas",
+    "trusted_certificate_title": "Un certificat de confiance est obligatoire",
+    "trusted_certificate_description": "Les navigateurs n'acceptent pas un certificat auto-signé pour la connexion en arrière-plan de CryptPad, même après une exception de sécurité : le drive reste sur « Load drive ». Demandez des certificats Let's Encrypt, ou importez un certificat pour les deux noms d'hôte dans Certificats TLS."
   },
   "about": {
     "title": "À propos"

@@ -85,6 +85,13 @@
               }}</template>
             </NsToggle>
             <NsInlineNotification
+              v-if="!isLetsEncryptEnabled"
+              kind="warning"
+              :title="$t('settings.trusted_certificate_title')"
+              :description="$t('settings.trusted_certificate_description')"
+              :showCloseButton="false"
+            />
+            <NsInlineNotification
               v-if="isLetsEncryptCurrentlyEnabled && !isLetsEncryptEnabled"
               kind="warning"
               :title="

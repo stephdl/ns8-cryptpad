@@ -42,7 +42,7 @@ EOF
 
 - `host`: main host name. Dex is served on `https://<host>/dex`.
 - `sandbox_host`: second host name, must differ from `host`.
-- `lets_encrypt`: request Let's Encrypt certificates for both names. Without it, Traefik serves a self-signed certificate and the CryptPad server skips the certificate check when it calls Dex.
+- `lets_encrypt`: request Let's Encrypt certificates for both names. Browsers need a trusted certificate on both names: CryptPad opens its websocket from a shared worker, and Chrome does not apply a certificate exception there, so with a self-signed certificate the drive stays on "Load drive". Without Let's Encrypt, upload a trusted certificate in TLS certificates. The CryptPad server itself skips the certificate check when it calls Dex, so only browsers are affected.
 - `user_domain`: the NS8 user domain used to sign in. Required.
 - `access_group`: optional. Only members of this group can sign in. An empty value lets every user of the domain in. Membership is refreshed every 15 minutes. If the group cannot be read, the last known members are kept. If the group does not exist, nobody can sign in.
 - `office`: download the Euro-Office editors (Word, Excel and PowerPoint formats). This accepts the Euro-Office and ONLYOFFICE licenses. The files are downloaded on the next start and kept in the `office-dist` volume.
