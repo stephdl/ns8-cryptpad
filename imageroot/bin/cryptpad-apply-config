@@ -21,7 +21,7 @@ from ldap3.utils.conv import escape_filter_chars
 
 # Matches no user. Used when the access group cannot be resolved, so a
 # directory problem never opens access to the whole domain.
-DENY_ALL = "(uid=*)(!(uid=*))"
+DENY_ALL = "(&(uid=*)(!(uid=*)))"
 
 # Keep this connector id: Dex puts it in the subject claim, and CryptPad
 # keys its SSO accounts on that claim
