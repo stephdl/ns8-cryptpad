@@ -124,6 +124,7 @@
                 :showCloseButton="false"
               />
               <NsComboBox
+                :key="userDomainComboKey"
                 v-model="userDomain"
                 :title="$t('settings.user_domain')"
                 :label="$t('settings.choose_user_domain')"
@@ -279,6 +280,7 @@ export default {
       userDomains: [],
       accessGroup: "",
       domainGroups: [],
+      userDomainComboKey: 0,
       accessGroupComboKey: 0,
       isOfficeEnabled: false,
       loading: {
@@ -465,6 +467,8 @@ export default {
         ? config.user_domain
         : "";
       this.isOfficeEnabled = config.office;
+      // NsComboBox does not refresh its selection when options change
+      this.userDomainComboKey++;
 
       this.loading.getConfiguration = false;
       this.focusElement("host");
