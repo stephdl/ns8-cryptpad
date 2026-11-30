@@ -10,23 +10,25 @@ import agent
 
 module_id = os.environ['MODULE_ID']
 lets_encrypt = os.environ['TRAEFIK_LETS_ENCRYPT'] == "True"
+# Read from TCP_PORTS each time: the core gives a clone or a restore new ports
+main_port, sandbox_port, dex_port = os.environ["TCP_PORTS"].split(",")
 
 # CryptPad needs HTTPS on both origins, so there is no http2https option
 routes = [
     {
         'instance': module_id,
-        'url': 'http://127.0.0.1:' + os.environ["CRYPTPAD_PORT"],
+        'url': 'http://127.0.0.1:' + main_port,
         'host': os.environ["TRAEFIK_HOST"],
     },
     {
         'instance': module_id + '-sandbox',
-        'url': 'http://127.0.0.1:' + os.environ["SANDBOX_PORT"],
+        'url': 'http://127.0.0.1:' + sandbox_port,
         'host': os.environ["SANDBOX_HOST"],
     },
     {
         # Dex issuer is https://<host>/dex, Dex expects the prefix
         'instance': module_id + '-dex',
-        'url': 'http://127.0.0.1:' + os.environ["DEX_PORT"],
+        'url': 'http://127.0.0.1:' + dex_port,
         'host': os.environ["TRAEFIK_HOST"],
         'path': '/dex',
         'strip_prefix': False,
