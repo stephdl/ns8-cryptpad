@@ -1,57 +1,102 @@
 {
-    "error": {
-        "403": "Eragiketa baimendu gabea",
-        "cannot_retrieve_installed_modules": "Ezin dira instalatutako moduluak berreskuratu",
-        "401": "Autentifikazio baliogabea",
-        "cannot_retrieve_module_info": "Ezin da moduluaren informazioa berreskuratu",
-        "generic_error": "Zerbait okertu da",
-        "error": "Errorea",
-        "network_timeout": "Sarearen denbora-muga",
-        "404": "Baliabidea ez da aurkitu",
-        "network_error": "Sare-errorea",
-        "validation_error": "Balioztatze-errorea"
-    },
-    "settings": {
-        "test_field": "Proba-eremua",
-        "configure_instance": "{instance} konfiguratu",
-        "save": "Gorde",
-        "title": "Ezarpenak"
-    },
-    "common": {
-        "required": "Beharrezkoa",
-        "work_in_progress": "Lanak martxan",
-        "processing": "Prozesatzen..."
-    },
-    "status": {
-        "created": "Sortuta",
-        "size": "Tamaina",
-        "name": "Izena",
-        "no_images": "Irudirik ez",
-        "app_volumes": "Aplikazioaren bolumena | Aplikazioen bolumenak",
-        "services": "Zerbitzua | Zerbitzuak",
-        "app_images": "Aplikazioaren irudia | Aplikazioen irudiak",
-        "no_services": "Zerbitzurik ez",
-        "app_instance": "Aplikazioaren instantzia",
-        "mount": "Muntatu",
-        "title": "Egoera",
-        "installation_node": "Instalazio-nodoa",
-        "node": "Nodoa",
-        "no_volumes": "Bolumenik ez"
-    },
-    "about": {
-        "title": "Honi buruz"
-    },
-    "action": {
-        "list-backup-repositories": "Babeskopien biltegiak ikusi",
-        "get-module-info": "Moduluaren informazioa berreskuratu",
-        "list-installed-modules": "Instalatutako moduluak ikusi",
-        "list-backups": "Babeskopiak ikusi",
-        "get-status": "Egoera berreskuratu",
-        "configure-module": "Modulua konfiguratu",
-        "get-configuration": "Konfigurazioa berreskuratu",
-        "get-name": "Izena berreskuratu"
-    },
-    "task": {
-        "cannot_create_task": "Ezin da zeregina {action} sortu"
-    }
+  "common": {
+    "required": "Derrigorrezkoa",
+    "work_in_progress": "Lanean",
+    "processing": "Prozesatzen...",
+    "loading": "Kargatzen..."
+  },
+  "status": {
+    "title": "Egoera",
+    "app_instance": "Aplikazioaren instantzia",
+    "services": "Zerbitzua | Zerbitzuak",
+    "app_images": "Aplikazioaren irudia | Aplikazioaren irudiak",
+    "app_volumes": "Aplikazioaren bolumena | Aplikazioaren bolumenak",
+    "installation_node": "Instalazio nodoa",
+    "node": "Nodoa",
+    "name": "Izena",
+    "size": "Tamaina",
+    "created": "Sortua",
+    "mount": "Muntatze puntua",
+    "no_services": "Zerbitzurik ez",
+    "no_images": "Irudirik ez",
+    "no_volumes": "Bolumenik ez",
+    "not_configured": "Konfiguratu gabe",
+    "open_webapp": "Ireki CryptPad",
+    "configure": "Konfiguratu",
+    "application": "Aplikazioa",
+    "restart_application": "Berrabiarazi aplikazioa",
+    "restart_module_warning": "Ziur {name} berrabiarazi nahi duzula? Zerbitzua une batez ez da erabilgarri egongo.",
+    "go_to_node_details": "Joan nodoaren xehetasunetara",
+    "failed_services": "Huts egin duten zerbitzuak",
+    "all_services_running": "Zerbitzu guztiak martxan daude",
+    "search_images": "Bilatu irudiak",
+    "search_volumes": "Bilatu bolumenak",
+    "webapp": "CryptPad web aplikazioa"
+  },
+  "settings": {
+    "title": "Ezarpenak",
+    "web_access": "Web sarbidea",
+    "two_hosts_title": "CryptPad-ek bi ostalari-izen behar ditu",
+    "two_hosts_description": "Erabiltzaileek ostalari-izen nagusian irekitzen dute CryptPad. Sandbox ostalari-izenak dokumentuen edukia isolatzen du, segurtasunagatik. Bi izenek nodo honetara seinalatu behar dute.",
+    "host": "Ostalari-izen nagusia",
+    "sandbox_host": "Sandbox ostalari-izena",
+    "sandbox_host_helper": "Ostalari-izen nagusiaren desberdina izan behar du",
+    "sandbox_host_must_differ": "Sandbox ostalari-izenak nagusiaren desberdina izan behar du",
+    "disabled": "Desgaituta",
+    "enabled": "Gaituta",
+    "authentication": "Autentifikazioa",
+    "no_user_domain_title": "Ez dago erabiltzaile-domeinurik",
+    "no_user_domain_description": "Erabiltzaileek erabiltzaile-domeinuko kontuarekin hasten dute saioa CryptPad-en. Sortu edo batu lehenik erabiltzaile-domeinu batera (OpenLDAP edo Active Directory).",
+    "go_to_domains": "Joan Domeinuak eta erabiltzaileak atalera",
+    "recovery_title": "Dokumentuek pasahitza berrezartzeari eusten diote",
+    "recovery_description": "Zerbitzari honek kontu bakoitzaren zifratze-gakoa gordetzen du. Erabiltzaile-domeinuan pasahitz bat berrezartzen duzunean, erabiltzaileak bere dokumentu guztiak gordetzen ditu. Ordainetan: zerbitzari honetako administratzaile batek dokumentuak irakur ditzake teknikoki.",
+    "user_domain": "Erabiltzaile-domeinua",
+    "choose_user_domain": "Aukeratu erabiltzaile-domeinu bat",
+    "access_group": "Sarbide-taldea (aukerakoa)",
+    "choose_access_group": "Domeinuko erabiltzaile guztiak",
+    "access_group_helper": "Talde honetako kideek bakarrik has dezakete saioa. Kideen aldaketak 15 minututan aplikatzen dira.",
+    "office": "Bulegoko dokumentuak",
+    "office_editors": "Bulegoko editoreak",
+    "office_editors_tooltip": "Word, Excel eta PowerPoint formatuetarako editoreak gehitzen ditu. Behin deskargatzen dira, eta nodo honetan gordetzen dira.",
+    "office_license_title": "Hirugarrenen lizentzia",
+    "office_license_description": "Gordetzean, Euro-Office eta ONLYOFFICE lizentziak onartzen dituzu. Gorde ondorengo lehen abioak ehunka MB deskargatzen ditu, eta minutu batzuk iraun ditzake.",
+    "save": "Gorde",
+    "instance_configuration": "Konfiguratu {instance}",
+    "configuring": "Konfiguratzen...",
+    "no_route_title": "Instantzia honek ez du web helbiderik",
+    "no_route_description": "Instantzia hau klon bat da, eta jatorriaren ostalari-izenak gordetzen ditu. Ezarri ostalari-izen berriak eta gorde CryptPad eskuragarri egiteko.",
+    "domain_already_used_in_traefik": "Ostalari-izen hau erabilita dago",
+    "user_domain_not_found": "Erabiltzaile-domeinu hau ez da existitzen"
+  },
+  "about": {
+    "title": "Honi buruz"
+  },
+  "task": {
+    "cannot_create_task": "Ezin da {action} ataza sortu"
+  },
+  "action": {
+    "get-status": "Lortu egoera",
+    "get-configuration": "Lortu konfigurazioa",
+    "configure-module": "Konfiguratu modulua",
+    "get-module-info": "Lortu moduluaren informazioa",
+    "get-name": "Lortu izena",
+    "list-backup-repositories": "Zerrendatu babeskopien biltegiak",
+    "list-backups": "Zerrendatu babeskopiak",
+    "list-installed-modules": "Zerrendatu instalatutako moduluak",
+    "list-domain-groups": "Zerrendatu domeinuko taldeak",
+    "restart-module": "Berrabiarazi modulua"
+  },
+  "error": {
+    "error": "Errorea",
+    "generic_error": "Zerbait gaizki joan da",
+    "validation_error": "Balidazio errorea",
+    "network_error": "Sareko errorea",
+    "network_timeout": "Sareko denbora-muga gainditu da",
+    "401": "Autentifikazio baliogabea",
+    "403": "Eragiketa ez dago baimenduta",
+    "404": "Ez da baliabidea aurkitu",
+    "cannot_retrieve_module_info": "Ezin da moduluaren informazioa lortu",
+    "cannot_retrieve_installed_modules": "Ezin dira instalatutako moduluak lortu",
+    "cannot_retrieve_configuration": "Ezin da konfigurazioa lortu"
+  }
 }

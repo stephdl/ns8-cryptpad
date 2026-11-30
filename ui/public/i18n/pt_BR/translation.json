@@ -1,35 +1,102 @@
 {
-    "common": {
-        "required": "Obrigatório",
-        "work_in_progress": "Em progresso",
-        "processing": "Procesando..."
-    },
-    "status": {
-        "services": "Serviço | Serviços",
-        "app_instance": "Instância do aplicativo",
-        "title": "Estado"
-    },
-    "error": {
-        "403": "Operation not authorized",
-        "401": "Invalid authentication",
-        "generic_error": "Something went wrong",
-        "error": "Error",
-        "network_timeout": "Network timeout",
-        "404": "Resource not found",
-        "network_error": "Network error",
-        "validation_error": "Validation error"
-    },
-    "about": {
-        "title": "About"
-    },
-    "action": {
-        "list-backup-repositories": "List backup repositories",
-        "list-backups": "List backups"
-    },
-    "task": {
-        "cannot_create_task": "Cannot create task {action}"
-    },
-    "settings": {
-        "title": "Settings"
-    }
+  "common": {
+    "required": "Obrigatório",
+    "work_in_progress": "Trabalho em andamento",
+    "processing": "Processando...",
+    "loading": "Carregando..."
+  },
+  "status": {
+    "title": "Estado",
+    "app_instance": "Instância da aplicação",
+    "services": "Serviço | Serviços",
+    "app_images": "Imagem da aplicação | Imagens da aplicação",
+    "app_volumes": "Volume da aplicação | Volumes da aplicação",
+    "installation_node": "Nó de instalação",
+    "node": "Nó",
+    "name": "Nome",
+    "size": "Tamanho",
+    "created": "Criado",
+    "mount": "Ponto de montagem",
+    "no_services": "Nenhum serviço",
+    "no_images": "Nenhuma imagem",
+    "no_volumes": "Nenhum volume",
+    "not_configured": "Não configurado",
+    "open_webapp": "Abrir CryptPad",
+    "configure": "Configurar",
+    "application": "Aplicação",
+    "restart_application": "Reiniciar a aplicação",
+    "restart_module_warning": "Tem a certeza de que quer reiniciar {name}? O serviço ficará indisponível durante alguns instantes.",
+    "go_to_node_details": "Ver os detalhes do nó",
+    "failed_services": "Serviços com falha",
+    "all_services_running": "Todos os serviços estão em execução",
+    "search_images": "Procurar imagens",
+    "search_volumes": "Procurar volumes",
+    "webapp": "Aplicativo web CryptPad"
+  },
+  "settings": {
+    "title": "Configurações",
+    "web_access": "Acesso web",
+    "two_hosts_title": "O CryptPad precisa de dois nomes de host",
+    "two_hosts_description": "Os usuários abrem o CryptPad no nome de host principal. O nome de host sandbox isola o conteúdo dos documentos por segurança. Os dois nomes devem apontar para este nó.",
+    "host": "Nome de host principal",
+    "sandbox_host": "Nome de host sandbox",
+    "sandbox_host_helper": "Deve ser diferente do nome de host principal",
+    "sandbox_host_must_differ": "O nome de host sandbox deve ser diferente do principal",
+    "disabled": "Desativado",
+    "enabled": "Ativado",
+    "authentication": "Autenticação",
+    "no_user_domain_title": "Nenhum domínio de usuários",
+    "no_user_domain_description": "Os usuários entram no CryptPad com a conta do domínio de usuários. Crie ou entre primeiro em um domínio de usuários (OpenLDAP ou Active Directory).",
+    "go_to_domains": "Ir para Domínios e usuários",
+    "recovery_title": "Os documentos sobrevivem à redefinição de senha",
+    "recovery_description": "Este servidor guarda a chave de criptografia de cada conta. Quando você redefine uma senha no domínio de usuários, o usuário mantém todos os documentos. A contrapartida: um administrador deste servidor pode tecnicamente ler os documentos.",
+    "user_domain": "Domínio de usuários",
+    "choose_user_domain": "Escolha um domínio de usuários",
+    "access_group": "Grupo de acesso (opcional)",
+    "choose_access_group": "Todos os usuários do domínio",
+    "access_group_helper": "Só os membros deste grupo podem entrar. As alterações de membros valem em até 15 minutos.",
+    "office": "Documentos de escritório",
+    "office_editors": "Editores de escritório",
+    "office_editors_tooltip": "Adiciona os editores para os formatos Word, Excel e PowerPoint. Eles são baixados uma vez e depois mantidos neste nó.",
+    "office_license_title": "Licença de terceiros",
+    "office_license_description": "Ao salvar, você aceita as licenças Euro-Office e ONLYOFFICE. A primeira inicialização depois de salvar baixa várias centenas de MB e pode levar alguns minutos.",
+    "save": "Salvar",
+    "instance_configuration": "Configurar {instance}",
+    "configuring": "Configurando...",
+    "no_route_title": "Esta instância não tem endereço web",
+    "no_route_description": "Esta instância é um clone e mantém os nomes de host da origem. Defina novos nomes de host e salve para tornar o CryptPad acessível.",
+    "domain_already_used_in_traefik": "Este nome de host já está em uso",
+    "user_domain_not_found": "Este domínio de usuários não existe"
+  },
+  "about": {
+    "title": "Sobre"
+  },
+  "task": {
+    "cannot_create_task": "Não é possível criar a tarefa {action}"
+  },
+  "action": {
+    "get-status": "Obter o estado",
+    "get-configuration": "Obter a configuração",
+    "configure-module": "Configurar o módulo",
+    "get-module-info": "Obter as informações do módulo",
+    "get-name": "Obter o nome",
+    "list-backup-repositories": "Listar os repositórios de backup",
+    "list-backups": "Listar os backups",
+    "list-installed-modules": "Listar os módulos instalados",
+    "list-domain-groups": "Listar os grupos do domínio",
+    "restart-module": "Reiniciar o módulo"
+  },
+  "error": {
+    "error": "Erro",
+    "generic_error": "Algo correu mal",
+    "validation_error": "Erro de validação",
+    "network_error": "Erro de rede",
+    "network_timeout": "Tempo limite da rede esgotado",
+    "401": "Autenticação inválida",
+    "403": "Operação não autorizada",
+    "404": "Recurso não encontrado",
+    "cannot_retrieve_module_info": "Não é possível obter as informações do módulo",
+    "cannot_retrieve_installed_modules": "Não é possível obter os módulos instalados",
+    "cannot_retrieve_configuration": "Não é possível obter a configuração"
+  }
 }
