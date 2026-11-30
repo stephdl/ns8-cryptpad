@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+# Early versions stored the ports under their own names. They are now read
+# from TCP_PORTS, and a clone would copy the stale values.
+
+import agent
+
+for name in ("CRYPTPAD_PORT", "SANDBOX_PORT", "DEX_PORT"):
+    agent.unset_env(name)
