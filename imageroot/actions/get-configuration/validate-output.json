@@ -14,6 +14,8 @@
             ],
             "access_group": "",
             "office": false,
+            "guest_creation": true,
+            "guest_access": true,
             "has_route": true,
             "admin_keys": []
         }
@@ -27,6 +29,8 @@
         "user_domains_list",
         "access_group",
         "office",
+        "guest_creation",
+        "guest_access",
         "has_route",
         "admin_keys"
     ],
@@ -53,6 +57,12 @@
             "type": "string"
         },
         "office": {
+            "type": "boolean"
+        },
+        "guest_creation": {
+            "type": "boolean"
+        },
+        "guest_access": {
             "type": "boolean"
         },
         "has_route": {

@@ -22,3 +22,5 @@ agent.set_env("ACCESS_GROUP", data["access_group"])
 admin_keys = [re.search(r"[A-Za-z0-9+/-]{43}=", k).group(0) for k in data.get("admin_keys", [])]
 agent.set_env("ADMIN_KEYS", " ".join(dict.fromkeys(admin_keys)))
 agent.set_env("CRYPTPAD_OFFICE", "yes" if data["office"] else "no")
+agent.set_env("CRYPTPAD_GUEST_CREATION", "yes" if data.get("guest_creation", True) else "no")
+agent.set_env("CRYPTPAD_GUEST_ACCESS", "yes" if data.get("guest_access", True) else "no")

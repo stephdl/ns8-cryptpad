@@ -222,6 +222,56 @@
               :showCloseButton="false"
             />
 
+            <cv-accordion class="maxwidth mg-bottom mg-top">
+              <cv-accordion-item>
+                <template slot="title">{{ $t("settings.advanced") }}</template>
+                <template slot="content">
+                  <NsToggle
+                    value="guest_access"
+                    :label="$t('settings.guest_access')"
+                    v-model="isGuestAccessEnabled"
+                    :disabled="stillLoading"
+                    class="mg-bottom"
+                  >
+                    <template #tooltip>
+                      {{ $t("settings.guest_access_tooltip") }}
+                    </template>
+                    <template slot="text-left">{{
+                      $t("settings.disabled")
+                    }}</template>
+                    <template slot="text-right">{{
+                      $t("settings.enabled")
+                    }}</template>
+                  </NsToggle>
+                  <!-- guests cannot create anything once every app asks to sign in -->
+                  <NsToggle
+                    value="guest_creation"
+                    :label="$t('settings.guest_creation')"
+                    v-model="isGuestCreationEnabled"
+                    :disabled="stillLoading || !isGuestAccessEnabled"
+                    class="mg-bottom"
+                  >
+                    <template #tooltip>
+                      {{ $t("settings.guest_creation_tooltip") }}
+                    </template>
+                    <template slot="text-left">{{
+                      $t("settings.disabled")
+                    }}</template>
+                    <template slot="text-right">{{
+                      $t("settings.enabled")
+                    }}</template>
+                  </NsToggle>
+                  <NsInlineNotification
+                    v-if="!isGuestAccessEnabled || !isGuestCreationEnabled"
+                    kind="info"
+                    :title="$t('settings.guest_limits_title')"
+                    :description="$t('settings.guest_limits_description')"
+                    :showCloseButton="false"
+                  />
+                </template>
+              </cv-accordion-item>
+            </cv-accordion>
+
             <NsInlineNotification
               v-if="error.configureModule"
               kind="error"
@@ -311,6 +361,8 @@ export default {
       userDomainComboKey: 0,
       accessGroupComboKey: 0,
       isOfficeEnabled: false,
+      isGuestCreationEnabled: true,
+      isGuestAccessEnabled: true,
       adminKeys: "",
       loading: {
         getConfiguration: false,
@@ -329,6 +381,8 @@ export default {
         user_domain: "",
         access_group: "",
         office: "",
+        guest_creation: "",
+        guest_access: "",
         admin_keys: "",
       },
     };
@@ -497,6 +551,8 @@ export default {
         ? config.user_domain
         : "";
       this.isOfficeEnabled = config.office;
+      this.isGuestCreationEnabled = config.guest_creation;
+      this.isGuestAccessEnabled = config.guest_access;
       this.adminKeys = config.admin_keys.join("\n");
       // NsComboBox does not refresh its selection when options change
       this.userDomainComboKey++;
@@ -630,6 +686,8 @@ export default {
             user_domain: this.userDomain,
             access_group: this.accessGroup || "",
             office: this.isOfficeEnabled,
+            guest_creation: this.isGuestCreationEnabled,
+            guest_access: this.isGuestAccessEnabled,
             admin_keys: this.adminKeys
               .split("\n")
               .map((key) => key.trim())

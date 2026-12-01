@@ -34,6 +34,7 @@ ExecStart=/usr/bin/podman run --conmon-pidfile %t/cryptpad-app.pid \
     --volume data:/cryptpad/data:Z \
     --volume datastore:/cryptpad/datastore:Z \
     --volume customize:/cryptpad/customize:Z \
+    --volume ./cryptpad/application_config.js:/cryptpad/customize/application_config.js:ro,Z \
     --volume office-dist:/cryptpad/www/common/onlyoffice/dist:Z \
     --volume office-conf:/cryptpad/onlyoffice-conf:Z \
     ${CRYPTPAD_APP_IMAGE}

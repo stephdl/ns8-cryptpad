@@ -48,6 +48,10 @@ EOF
 - `access_group`: optional. Only members of this group can sign in. An empty value lets every user of the domain in. Membership is refreshed every 15 minutes. If the group cannot be read, the last known members are kept. If the group does not exist, nobody can sign in.
 - `admin_keys`: optional list of CryptPad public signing keys that get the admin panel.
 - `office`: download the Euro-Office editors (Word, Excel and PowerPoint formats). This accepts the Euro-Office and ONLYOFFICE licenses. The files are downloaded on the next start and kept in the `office-dist` volume.
+- `guest_access`: optional, `true` by default. When `false`, every app asks to sign in, even when opened from a shared link. Documents can no longer be shared with people outside the user domain.
+- `guest_creation`: optional, `true` by default. When `false`, people who are not signed in cannot create documents or keep them in their browser drive. They can still open and edit documents shared with them.
+
+CryptPad applies `guest_access` and `guest_creation` in the browser only. A modified client can still store data on the server. The module writes them in `/cryptpad/customize/application_config.js`.
 
 ## Instance administrator
 
