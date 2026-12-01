@@ -1,0 +1,112 @@
+# Architecture
+
+This page is for developers and for administrators who debug the module.
+
+## Network
+
+The module asks for three TCP ports, read from `TCP_PORTS` each time: a clone or a restore
+gets new ones. Traefik publishes three routes:
+
+| Route | Host | Target |
+| --- | --- | --- |
+| `<module_id>` | main host | CryptPad main port |
+| `<module_id>-sandbox` | sandbox host | CryptPad sandbox port |
+| `<module_id>-dex` | main host, path `/dex` | Dex |
+
+All routes redirect HTTP to HTTPS. CryptPad needs HTTPS on both origins.
+
+## Components
+
+One rootless pod runs two containers, plus the pod infra container:
+
+- `cryptpad-app`: the official CryptPad image with the official
+  [SSO plugin](https://github.com/cryptpad/sso) added, see `cryptpad-app/Containerfile`.
+- `dex-app`: [Dex](https://dexidp.io), an OpenID Connect provider wired to the NS8 user domain
+  through ldapproxy.
+
+### Systemd units
+
+| Unit | Role |
+| --- | --- |
+| `cryptpad.service` | The pod. |
+| `cryptpad-app.service` | CryptPad. Prepares the volumes and the `RESTRICT_REGISTRATION` decree before start. |
+| `dex-app.service` | Dex. |
+| `cryptpad-ldap-group.timer` | Runs `cryptpad-apply-config` every 15 minutes to refresh the access group. |
+
+`configure-module` enables and restarts the pod and both containers by name.
+
+## Sign-in
+
+CryptPad is set to SSO only (`enforced: true`, `cpPassword: false`). On the first sign-in the
+server creates a random key seed for the account and keeps it in the `data` volume. The browser
+derives the account keys from that seed, not from the password. A password change in the user
+domain does not change the keys.
+
+CryptPad keys an SSO account on the `sub` claim of Dex. The claim holds the connector id, which
+is fixed to `ldap`. Changing it would orphan every account.
+
+SSO enforcement only hides the password form. The module also writes the
+`RESTRICT_REGISTRATION` decree, so the server refuses accounts with a local password.
+
+Dex reads users through ldapproxy. The login attribute is `uid` for OpenLDAP and
+`sAMAccountName` for Samba. The name comes from `displayName`, which Dex then requires. Dex
+also requires an email: the module builds one from the login and the domain name, because
+CryptPad does not use it. The access group becomes an LDAP filter on the members.
+
+## Configuration files
+
+`bin/cryptpad-apply-config` writes every generated file. It runs from `configure-module`, the
+`user-domain-changed` event, the access group timer and the module update. It rewrites a file
+only when its content changes, and restarts only the container whose files changed.
+
+| File | Content |
+| --- | --- |
+| `dex/config.yaml` | Issuer, LDAP connector, access group filter. |
+| `cryptpad/config.js`, `cryptpad/infra.js` | Origins, paths, admin keys. |
+| `cryptpad/sso.js` | SSO plugin settings. Skips the TLS check toward Dex when Let's Encrypt is off. |
+| `cryptpad/application_config.js` | Guest options, mounted on `/cryptpad/customize/application_config.js`. |
+| `secrets/dex.env`, `secrets/cryptpad.env` | OIDC client secret and LDAP bind password. |
+
+`create-module` generates the OIDC client secret once in `secrets/oidc.env`, mode 0600. It is
+never regenerated: Dex and CryptPad must agree on it.
+
+## Let's Encrypt state
+
+`TRAEFIK_LETS_ENCRYPT` is written only after `set_route` succeeds for every route, so it is
+`True` only when both certificates exist. `get-configuration` also checks that both Traefik
+routes have `lets_encrypt` set on the configured host. The module has `routeadm` on Traefik,
+not `certadm`, so it cannot call `get-certificate`.
+
+Restore, clone and move set `TRAEFIK_LETS_ENCRYPT` to `False` before anything else, and call
+`configure-module` with `lets_encrypt: false`.
+
+## Backup and restore
+
+`etc/state-include.conf` includes `state/secrets/oidc.env` and the volumes `blob`, `block`,
+`data` and `datastore`.
+
+Not backed up: `dex-data` (Dex sessions and signing keys, recreated at start), `customize`
+(rebuilt at each start), `office-dist` and `office-conf` (downloaded again).
+
+`restore-module/06copyenv` copies the settings from the backup environment.
+`restore-module/50configure` runs `configure-module` when the user domain exists on the target
+cluster, and stops with a warning otherwise.
+
+## Actions
+
+| Action | Role |
+| --- | --- |
+| `configure-module` | Validate, write the environment, set the routes, bind the user domain, write the files, start the services. |
+| `get-configuration` | Read the settings back, with the real Let's Encrypt state. |
+| `create-module` | Generate the OIDC client secret. |
+| `clone-module`, `restore-module` | Copy the settings, turn Let's Encrypt off, configure when the user domain exists. |
+| `destroy-module` | Release the user domain binding. |
+
+The Settings page lists the groups of a user domain with the cluster action
+`list-domain-groups`.
+
+## Versions
+
+`build-images.sh` pins CryptPad, the SSO plugin, Dex, Node.js and Corepack. Renovate reads
+them. CryptPad and the SSO plugin move together, so their updates are not merged
+automatically.

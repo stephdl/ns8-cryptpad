@@ -1,19 +1,30 @@
 {
-  "name": "kickstart",
+  "name": "CryptPad",
+  "upstream_name": "CryptPad version set automatically",
   "description": {
-    "en": "My kickstart module"
+    "en": "Encrypted collaborative office suite: documents, sheets, kanban, forms and whiteboard, with domain user login and password reset that keeps the documents.",
+    "fr": "Suite bureautique collaborative chiffrée : documents, tableurs, kanban, formulaires et tableau blanc, avec connexion des utilisateurs du domaine et réinitialisation du mot de passe sans perte de documents.",
+    "it": "Suite d'ufficio collaborativa cifrata: documenti, fogli, kanban, moduli e lavagna, con accesso degli utenti del dominio e reset della password senza perdita dei documenti.",
+    "de": "Verschlüsselte kollaborative Office-Suite: Dokumente, Tabellen, Kanban, Formulare und Whiteboard, mit Anmeldung der Domainbenutzer und Passwort-Reset ohne Datenverlust.",
+    "es": "Suite ofimática colaborativa cifrada: documentos, hojas, kanban, formularios y pizarra, con inicio de sesión de usuarios del dominio y restablecimiento de contraseña sin perder documentos.",
+    "pt": "Suite de escritório colaborativa cifrada: documentos, folhas, kanban, formulários e quadro branco, com início de sessão dos utilizadores do domínio e reposição da palavra-passe sem perda de documentos.",
+    "pt_BR": "Suíte de escritório colaborativa criptografada: documentos, planilhas, kanban, formulários e quadro branco, com login dos usuários do domínio e redefinição de senha sem perda de documentos.",
+    "eu": "Lankidetzako bulego-suite zifratua: dokumentuak, kalkulu-orriak, kanbana, inprimakiak eta arbela, domeinuko erabiltzaileen saio hasierarekin eta dokumenturik galdu gabeko pasahitz berrezartzearekin."
   },
-  "categories": [],
+  "categories": [
+    "collaboration",
+    "office"
+  ],
   "authors": [
     {
-      "name": "Name Surname",
-      "email": "author@yourmail.org"
+      "name": "Stephane de Labrusse",
+      "email": "stephdl@de-labrusse.fr"
     }
   ],
   "docs": {
-    "documentation_url": "https://docs.kickstart.com/",
-    "bug_url": "https://github.com/NethServer/dev",
-    "code_url": "https://github.com/author/ns8-kickstart"
+    "documentation_url": "https://github.com/stephdl/ns8-cryptpad#readme",
+    "bug_url": "https://github.com/stephdl/dev/issues",
+    "code_url": "https://github.com/stephdl/ns8-cryptpad"
   },
-  "source": "ghcr.io/nethserver/kickstart"
+  "source": "ghcr.io/stephdl/cryptpad"
 }

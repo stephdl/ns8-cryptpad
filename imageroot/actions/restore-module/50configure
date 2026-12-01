@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+import os
+import sys
+import json
+import agent
+from agent.ldapproxy import Ldapproxy
+
+request = json.load(sys.stdin)
+renv = request['environment']
+
+user_domain = renv.get("USER_DOMAIN", "")
+if user_domain not in Ldapproxy().get_domains_list():
+    # Nobody could sign in. Keep the data and let the admin pick a domain.
+    print(agent.SD_WARNING + f"User domain {user_domain} not found on this cluster: choose a user domain in Settings", file=sys.stderr)
+    sys.exit(0)
+
+configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data={
+    "host": renv["TRAEFIK_HOST"],
+    "sandbox_host": renv["SANDBOX_HOST"],
+    # The certificate is requested again only if the admin wants it
+    "lets_encrypt": False,
+    "user_domain": user_domain,
+    "access_group": renv.get("ACCESS_GROUP", ""),
+    "office": renv.get("CRYPTPAD_OFFICE") == "yes",
+    "guest_creation": renv.get("CRYPTPAD_GUEST_CREATION") == "yes",
+    "guest_access": renv.get("CRYPTPAD_GUEST_ACCESS") == "yes",
+    "admin_keys": renv.get("ADMIN_KEYS", "").split(),
+})
+agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")

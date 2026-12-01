@@ -1,26 +1,43 @@
 #!/usr/bin/env python3
 
 #
-# Copyright (C) 2022 Nethesis S.r.l.
+# Copyright (C) 2026 Nethesis S.r.l.
 # SPDX-License-Identifier: GPL-3.0-or-later
-#
-
-#
-# Read configuration
 #
 
 import os
 import sys
 import json
 import agent
+from agent.ldapproxy import Ldapproxy
 
-# Prepare return variable
-config = {}
+module_id = os.environ["MODULE_ID"]
+main_route = agent.get_route(module_id)
+sandbox_route = agent.get_route(module_id + "-sandbox")
 
-# Read current configuration from the environment file
-config["host"] = os.getenv("TRAEFIK_HOST","")
-config["http2https"] = os.getenv("TRAEFIK_HTTP2HTTPS") == "True"
-config["lets_encrypt"] = agent.get_route(os.environ['MODULE_ID']).get('lets_encrypt', False)
+# The environment keeps the request even when Let's Encrypt failed for one
+# host. Traefik saves lets_encrypt on a route only once the certificate is
+# obtained, so trust the routes instead.
+# A failed host change leaves the old host on the route, so compare it too.
+def has_certificate(route, host):
+    return route.get("lets_encrypt") is True and route.get("host") == host
 
-# Dump the configuration to stdout
-json.dump(config, fp=sys.stdout)
+
+lets_encrypt = (os.getenv("TRAEFIK_LETS_ENCRYPT") == "True"
+                and has_certificate(main_route, os.getenv("TRAEFIK_HOST", ""))
+                and has_certificate(sandbox_route, os.getenv("SANDBOX_HOST", "")))
+
+json.dump({
+    "host": os.getenv("TRAEFIK_HOST", ""),
+    "sandbox_host": os.getenv("SANDBOX_HOST", ""),
+    "lets_encrypt": lets_encrypt,
+    "user_domain": os.getenv("USER_DOMAIN", ""),
+    "user_domains_list": sorted(Ldapproxy().get_domains_list()),
+    "access_group": os.getenv("ACCESS_GROUP", ""),
+    "office": os.getenv("CRYPTPAD_OFFICE") == "yes",
+    "guest_creation": os.getenv("CRYPTPAD_GUEST_CREATION") == "yes",
+    "guest_access": os.getenv("CRYPTPAD_GUEST_ACCESS") == "yes",
+    "admin_keys": os.getenv("ADMIN_KEYS", "").split(),
+    # A clone keeps the host names of its source but has no route yet
+    "has_route": bool(main_route),
+}, fp=sys.stdout)

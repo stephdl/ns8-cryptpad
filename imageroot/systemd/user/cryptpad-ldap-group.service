@@ -1,0 +1,14 @@
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+[Unit]
+Description=Refresh the CryptPad access group members from the NS8 user domain
+Requisite=dex-app.service
+After=dex-app.service
+
+[Service]
+Type=oneshot
+SyslogIdentifier=%N
+ExecStart=runagent cryptpad-apply-config

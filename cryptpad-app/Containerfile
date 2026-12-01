@@ -1,0 +1,12 @@
+# Both versions are pinned in build-images.sh, where Renovate tracks them
+ARG CRYPTPAD_IMAGE
+FROM ${CRYPTPAD_IMAGE}
+
+ARG SSO_VERSION
+
+# The server loads plugins from lib/plugins/<name>/index.js
+RUN git clone --depth 1 --branch "${SSO_VERSION}" https://github.com/cryptpad/sso.git lib/plugins/sso \
+    && cd lib/plugins/sso \
+    && npm ci --omit=dev \
+    && rm -rf .git \
+    && npm cache clean --force

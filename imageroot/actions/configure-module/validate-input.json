@@ -1,35 +1,78 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "Configure kickstart",
-    "$id": "http://nethserver.org/json-schema/task/input/kickstart/configure-module",
-    "description": "Configure kickstart",
+    "title": "Configure CryptPad",
+    "$id": "http://nethserver.org/json-schema/task/input/cryptpad/configure-module",
+    "description": "Configure CryptPad",
     "examples": [
         {
-            "host": "kickstart.domain.org",
-            "http2https": true,
-            "lets_encrypt": true
+            "host": "cryptpad.example.org",
+            "sandbox_host": "cryptpad-sandbox.example.org",
+            "lets_encrypt": true,
+            "user_domain": "example.org",
+            "access_group": "",
+            "office": false,
+            "guest_creation": true,
+            "guest_access": true,
+            "admin_keys": [
+                "[alice@cryptpad.example.org/Qe1b6c5WRQJ5L6vJr0mzHZ7l8TXw6UoQb1Gm2X1k2Zg=]"
+            ]
         }
     ],
     "type": "object",
     "required": [
-        "host"
+        "host",
+        "sandbox_host",
+        "lets_encrypt",
+        "user_domain",
+        "access_group",
+        "office",
+        "guest_creation",
+        "guest_access"
     ],
     "properties": {
         "host": {
             "type": "string",
-            "description": "Host name for the application, like 'kickstart.domain.org'",
+            "description": "Main host name, used by people to reach CryptPad",
+            "format": "hostname",
+            "pattern": "\\."
+        },
+        "sandbox_host": {
+            "type": "string",
+            "description": "Second host name, used by CryptPad to isolate the document content",
             "format": "hostname",
             "pattern": "\\."
         },
         "lets_encrypt": {
             "type": "boolean",
-            "title": "Let's Encrypt certificate",
-            "description": "Request a valid Let's Encrypt certificate."
+            "description": "Request Let's Encrypt certificates for both host names"
         },
-        "http2https": {
+        "user_domain": {
+            "type": "string",
+            "description": "NS8 user domain used to sign in",
+            "minLength": 1
+        },
+        "access_group": {
+            "type": "string",
+            "description": "Only members of this group can sign in. Empty means every user of the domain"
+        },
+        "office": {
             "type": "boolean",
-            "title": "HTTP to HTTPS redirection",
-            "description": "Redirect all the HTTP requests to HTTPS"
+            "description": "Download the Euro-Office editors and accept their license"
+        },
+        "guest_creation": {
+            "type": "boolean",
+            "description": "People who are not signed in can create documents"
+        },
+        "guest_access": {
+            "type": "boolean",
+            "description": "People who are not signed in can open shared documents"
+        },
+        "admin_keys": {
+            "type": "array",
+            "description": "Public signing keys of the CryptPad administrators, as shown in their CryptPad settings",
+            "items": {
+                "type": "string"
+            }
         }
     }
 }

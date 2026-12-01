@@ -2,5 +2,24 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>NethServer/.github:ns8-automerge"
+  ],
+  "packageRules": [
+    {
+      "description": "CryptPad tags look like version-2026.10.1",
+      "matchPackageNames": [
+        "cryptpad/cryptpad",
+        "docker.io/cryptpad/cryptpad"
+      ],
+      "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "CryptPad and its SSO plugin move together: review every update by hand",
+      "matchPackageNames": [
+        "cryptpad/cryptpad",
+        "docker.io/cryptpad/cryptpad",
+        "cryptpad/sso"
+      ],
+      "automerge": false
+    }
   ]
 }

@@ -1,0 +1,151 @@
+# Admin guide
+
+This guide is for the NS8 administrator who installs and runs CryptPad.
+
+## Install
+
+```sh
+add-module ghcr.io/stephdl/cryptpad:latest 1
+```
+
+The module needs a user domain on the cluster, OpenLDAP or Samba. Create one first in
+**Domains and users**.
+
+## Before the first configuration
+
+CryptPad needs two host names, both pointing to the node:
+
+- the main host, for example `cryptpad.example.org`. People open this one.
+- the sandbox host, for example `cryptpad-sandbox.example.org`. CryptPad loads the editors
+  from it in isolated frames. People never type it.
+
+The two names must differ. A subdomain is enough. CryptPad refuses to run without a separate
+sandbox: an editor that is broken into must not reach the keys of the main page.
+
+Create both DNS records before you save with Let's Encrypt, and wait until a public resolver
+answers:
+
+```sh
+dig +short cryptpad-sandbox.example.org @8.8.8.8
+```
+
+If you save before the record exists, public resolvers cache the `NXDOMAIN` answer for up to
+30 minutes. Let's Encrypt also blocks the name for an hour after 5 failed requests. When that
+happens, wait, or pick a new host name that nobody has looked up yet.
+
+## Settings
+
+| Field | Meaning |
+| --- | --- |
+| Main host name | Where people open CryptPad. Dex is served on `https://<host>/dex`. |
+| Sandbox host name | Second host name, must differ from the main one. |
+| Let's Encrypt | Request a certificate for both names. The toggle shows on only when both certificates exist. |
+| User domain | The NS8 user domain used to sign in. Required. |
+| Access group | Optional. Only members of this group can sign in. Empty lets every user of the domain in. |
+| Office editors | Download the Euro-Office editors. This accepts the Euro-Office and ONLYOFFICE licenses. |
+| Administrator public keys | CryptPad accounts that get the admin panel, one key per line. |
+| Advanced, Guest access | People who are not signed in can open shared documents. |
+| Advanced, Guests can create documents | People who are not signed in can create documents. |
+
+Browsers need a trusted certificate on both names. CryptPad opens its websocket from a shared
+worker, and Chrome does not apply a certificate exception there: with a self-signed
+certificate, the drive stays on "Load drive". Without Let's Encrypt, upload a trusted
+certificate in **TLS certificates**.
+
+The office editors are downloaded on the next start and kept in the `office-dist` volume.
+This takes several hundred MB and a few minutes.
+
+The access group is read again every 15 minutes, and when the user domain changes. If the
+group cannot be read, the last known members are kept. If the group does not exist, nobody can
+sign in.
+
+Each save restarts CryptPad. People connected at that moment see it reconnect.
+
+## Guests
+
+By default, anyone who can reach the main host can create documents without signing in.
+CryptPad stores them on the server, encrypted, and keeps the key in the link and in the
+browser. A document that no account keeps is deleted after 90 days without activity.
+
+Two options in **Advanced** limit this:
+
+- **Guests can create documents** off: people who are not signed in cannot create documents
+  or keep them in their browser drive. They can still open and edit documents shared with
+  them.
+- **Guest access** off: every app asks to sign in, even from a shared link. Documents cannot
+  be shared with people outside the user domain anymore. This also covers the first option.
+
+CryptPad applies both options in the browser. They hide the features from normal use. A
+modified client can still store data on the server. People must reload CryptPad to see the
+change.
+
+The CryptPad admin panel does not have these options. The module writes them in
+`/cryptpad/customize/application_config.js`.
+
+## CryptPad administrators
+
+The CryptPad admin panel sets the storage limit, closes the crowdfunding button, reads the
+instance statistics and handles support tickets. It is reached from the account menu.
+
+A user gets it when their public signing key is in the module Settings:
+
+1. The user signs in once. The key exists only after the first sign-in.
+2. The user opens **Settings** in CryptPad and copies the public signing key.
+3. You paste it in **Administrator public keys** in the module Settings, one key per line.
+
+The full `[user@host/key=]` form and the bare 44 character key are both accepted.
+
+The storage limit is 50 MB per account by default. Change it in the CryptPad admin panel, for
+everyone or for one account. CryptPad keeps it in its own data, which is in the backup.
+
+## Backup, restore, clone and move
+
+The module backup holds the documents, the files, the accounts and their key seeds, and the
+OIDC secret. Without the `data` volume, nobody can open their documents again.
+
+### Restore
+
+Let's Encrypt is turned off on restore: the DNS may not point to the new node yet. Turn it on
+again in Settings once both names resolve to the node.
+
+If the user domain of the backup does not exist on the target cluster, the module is restored
+but not configured. Pick a user domain in Settings. The guest options and the administrator
+keys of the backup are kept.
+
+### Clone and move
+
+A clone keeps the host names of its source and has no web route. Set new host names in
+Settings.
+
+A move keeps the host names. Let's Encrypt is turned off, because the certificate does not
+exist on the target node yet. Turn it on again in Settings.
+
+## Uninstall
+
+```sh
+remove-module --no-preserve cryptpad1
+```
+
+This deletes the documents. Take a backup first if you may need them.
+
+## Troubleshooting
+
+**The editor frame shows "this page may be temporarily unavailable".** The sandbox host has no
+trusted certificate. Check that Let's Encrypt shows on in Settings. If it shows off, the
+request failed for one of the names: look at the task error, fix the DNS, and save once.
+
+**Dex shows "Internal Server Error" after the password.** Read the Dex log:
+
+```sh
+runagent -m cryptpad1 podman logs --since 15m dex-app
+```
+
+`missing following required attribute(s): ["displayName"]` means the account has no display
+name. Set one in the user domain, or use another account. `Invalid credentials` is a wrong
+password.
+
+**Nobody can sign in.** Check the access group in Settings. A group that does not exist lets
+nobody in. A removed user domain also blocks every sign-in: pick a new one in Settings.
+
+**Let's Encrypt fails with `NXDOMAIN` although the record exists.** Public resolvers still
+cache the old answer. Wait 30 minutes after the last failed save, then save once.

@@ -1,0 +1,48 @@
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+[Unit]
+Description=Podman cryptpad-app.service
+BindsTo=cryptpad.service
+After=cryptpad.service dex-app.service
+
+[Service]
+Environment=PODMAN_SYSTEMD_UNIT=%n
+EnvironmentFile=%S/state/environment
+WorkingDirectory=%S/state
+Restart=always
+# The entrypoint rebuilds the static files, and can download the office
+# editors, before the server listens
+TimeoutStartSec=600
+TimeoutStopSec=70
+ExecStartPre=/bin/rm -f %t/cryptpad-app.pid %t/cryptpad-app.ctr-id
+ExecStartPre=runagent cryptpad-prepare-volumes
+# Every VOLUME of the image gets a named volume: anonymous ones would leak
+# at each restart
+ExecStart=/usr/bin/podman run --conmon-pidfile %t/cryptpad-app.pid \
+    --cidfile %t/cryptpad-app.ctr-id --cgroups=no-conmon \
+    --pod-id-file %t/cryptpad.pod-id --replace -d --name cryptpad-app \
+    --env-file=./secrets/cryptpad.env \
+    --env=CPAD_MAIN_DOMAIN=https://${TRAEFIK_HOST} \
+    --env=CPAD_SANDBOX_DOMAIN=https://${SANDBOX_HOST} \
+    --env=CPAD_INSTALL_OFFICE=${CRYPTPAD_OFFICE} \
+    --volume ./cryptpad:/cryptpad/config:Z \
+    --volume blob:/cryptpad/blob:Z \
+    --volume block:/cryptpad/block:Z \
+    --volume data:/cryptpad/data:Z \
+    --volume datastore:/cryptpad/datastore:Z \
+    --volume customize:/cryptpad/customize:Z \
+    --volume ./cryptpad/application_config.js:/cryptpad/customize/application_config.js:ro,Z \
+    --volume office-dist:/cryptpad/www/common/onlyoffice/dist:Z \
+    --volume office-conf:/cryptpad/onlyoffice-conf:Z \
+    ${CRYPTPAD_APP_IMAGE}
+ExecStop=/usr/bin/podman stop --ignore --cidfile %t/cryptpad-app.ctr-id -t 10
+ExecStopPost=/usr/bin/podman rm --ignore -f --cidfile %t/cryptpad-app.ctr-id
+SyslogIdentifier=%u
+PIDFile=%t/cryptpad-app.pid
+Type=forking
+
+[Install]
+WantedBy=default.target
