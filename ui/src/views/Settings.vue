@@ -157,7 +157,11 @@
                 :autoFilter="true"
                 :autoHighlight="true"
                 :invalid-message="$t(error.access_group)"
-                :helper-text="$t('settings.access_group_helper')"
+                :helper-text="
+                  accessGroup
+                    ? $t('settings.access_group_helper')
+                    : $t('settings.access_group_helper_none')
+                "
                 :disabled="
                   stillLoading || loading.listDomainGroups || !userDomain
                 "
