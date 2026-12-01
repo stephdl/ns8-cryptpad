@@ -9,8 +9,8 @@ Check if cryptpad is removed correctly
     Should Be Equal As Integers    ${rc}  0
 
 Check if the routes are removed
-    ${traefik} =    Execute Command    redis-cli hget node/1/default_instance/traefik
-    ${routes} =    Run task    module/${traefik.strip()}/list-routes    {}
+    ${traefik} =    Execute Command    redis-cli get node/1/default_instance/traefik
+    ${routes} =    Run task    module/${traefik.strip()}/list-routes    {"expand_list":false}
     Should Not Contain    ${routes}    ${module_id}
     Should Not Contain    ${routes}    ${module_id}-sandbox
     Should Not Contain    ${routes}    ${module_id}-dex

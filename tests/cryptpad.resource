@@ -27,7 +27,7 @@ Containers are running
 
 URL answers
     [Arguments]    ${url}    ${code}=200
-    ${out} =    Execute Command    ${CURL} -o /dev/null -w '%%{http_code}' ${url}
+    ${out} =    Execute Command    ${CURL} -o /dev/null -w '\%{http_code}' ${url}
     Should Be Equal    ${out}    ${code}
 
 CryptPad answers on both hosts
