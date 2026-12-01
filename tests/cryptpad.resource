@@ -1,0 +1,68 @@
+*** Settings ***
+Library    SSHLibrary
+Resource    api.resource
+Resource    ldap_providers.resource
+
+*** Variables ***
+# Nothing resolves these names: curl runs on the node and sends them to
+# Traefik on 127.0.0.1, which serves a self-signed certificate.
+${TEST_HOST}    cryptpad.ns8-ci.test
+${SANDBOX_HOST}    cryptpad-sandbox.ns8-ci.test
+${CURL}    curl -s -k --max-time 20 --resolve ${TEST_HOST}:443:127.0.0.1 --resolve ${SANDBOX_HOST}:443:127.0.0.1
+
+*** Keywords ***
+Configure cryptpad
+    [Arguments]    ${access_group}=    ${guest_creation}=true    ${guest_access}=true
+    Run task    module/${module_id}/configure-module
+    ...    {"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"${user_domain}","access_group":"${access_group}","office":false,"guest_creation":${guest_creation},"guest_access":${guest_access}}
+
+Get configuration
+    ${config} =    Run task    module/${module_id}/get-configuration    {}
+    RETURN    ${config}
+
+Containers are running
+    ${out} =    Execute Command    runagent -m ${module_id} podman ps --format '{{.Names}} {{.Status}}'
+    Should Match Regexp    ${out}    (?m)^cryptpad-app Up
+    Should Match Regexp    ${out}    (?m)^dex-app Up
+
+URL answers
+    [Arguments]    ${url}    ${code}=200
+    ${out} =    Execute Command    ${CURL} -o /dev/null -w '%%{http_code}' ${url}
+    Should Be Equal    ${out}    ${code}
+
+CryptPad answers on both hosts
+    URL answers    https://${TEST_HOST}/
+    URL answers    https://${SANDBOX_HOST}/
+    URL answers    https://${TEST_HOST}/dex/.well-known/openid-configuration
+
+Dex login
+    [Documentation]    Return where Dex sends the browser after the password: the CryptPad callback with a code, or nothing on refusal.
+    [Arguments]    ${user}    ${pass}=${password}
+    Put File    ${CURDIR}/dex-login.sh    /tmp/dex-login.sh    mode=0700
+    ${out} =    Execute Command    /tmp/dex-login.sh ${TEST_HOST} ${user} '${pass}'
+    RETURN    ${out}
+
+Dex login should succeed
+    [Arguments]    ${user}
+    ${out} =    Dex login    ${user}
+    Should Start With    ${out}    https://${TEST_HOST}/ssoauth?code=
+
+Dex login should fail
+    [Arguments]    ${user}    ${pass}=${password}
+    ${out} =    Dex login    ${user}    ${pass}
+    Should Not Contain    ${out}    /ssoauth?code=
+
+App config is served
+    ${out} =    Execute Command    ${CURL} -f https://${TEST_HOST}/customize/application_config.js
+    Should Contain    ${out}    AppConfig
+    RETURN    ${out}
+
+Served app config
+    # configure-module restarts CryptPad, Traefik answers Bad Gateway meanwhile
+    ${out} =    Wait Until Keyword Succeeds    180 seconds    5 seconds    App config is served
+    RETURN    ${out}
+
+Volume path
+    [Arguments]    ${volume}
+    ${out} =    Execute Command    runagent -m ${module_id} podman volume inspect --format '{{.Mountpoint}}' ${volume}
+    RETURN    ${out.strip()}
