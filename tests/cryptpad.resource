@@ -67,7 +67,10 @@ Served app config
 
 Volume path
     [Arguments]    ${volume}
+    # A volume on an additional disk keeps its data at the device path
+    ${device} =    Execute Command    runagent -m ${module_id} podman volume inspect --format '{{index .Options "device"}}' ${volume}
     ${out} =    Execute Command    runagent -m ${module_id} podman volume inspect --format '{{.Mountpoint}}' ${volume}
+    IF    $device.strip()    RETURN    ${device.strip()}
     RETURN    ${out.strip()}
 
 Module environment
