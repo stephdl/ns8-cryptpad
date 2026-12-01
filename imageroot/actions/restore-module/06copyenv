@@ -19,6 +19,8 @@ for evar in [
         "ACCESS_GROUP",
         "CRYPTPAD_OFFICE",
         "ADMIN_KEYS",
+        "CRYPTPAD_GUEST_CREATION",
+        "CRYPTPAD_GUEST_ACCESS",
     ]:
     agent.set_env(evar, original_environment.get(evar, ""))
 

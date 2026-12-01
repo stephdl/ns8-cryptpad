@@ -8,6 +8,6 @@
 set -e
 exec 1>&2
 
-systemctl --user enable cryptpad.service cryptpad-ldap-group.timer
-systemctl --user restart cryptpad.service
+systemctl --user enable cryptpad.service dex-app.service cryptpad-app.service cryptpad-ldap-group.timer
+systemctl --user restart cryptpad.service dex-app.service cryptpad-app.service
 systemctl --user start cryptpad-ldap-group.timer

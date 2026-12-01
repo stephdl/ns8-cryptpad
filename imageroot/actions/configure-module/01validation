@@ -20,7 +20,7 @@ module_id = os.environ['MODULE_ID']
 def fail(field, value, error):
     agent.set_status('validation-failed')
     json.dump([{'field': field, 'parameter': field, 'value': value, 'error': error}], fp=sys.stdout)
-    sys.exit(2)
+    sys.exit(3)
 
 if data["host"] == data["sandbox_host"]:
     fail("sandbox_host", data["sandbox_host"], "sandbox_host_must_differ")
