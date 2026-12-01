@@ -19,8 +19,8 @@ ExecStart=/usr/bin/podman run --conmon-pidfile %t/dex-app.pid \
     --cidfile %t/dex-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/cryptpad.pod-id --replace -d --name dex-app \
     --env-file=./secrets/dex.env \
-    --volume ./dex/config.yaml:/etc/dex/config.yaml:ro,Z \
-    --volume dex-data:/var/dex:Z \
+    --volume ./dex/config.yaml:/etc/dex/config.yaml:ro,z \
+    --volume dex-data:/var/dex:z \
     ${DEX_IMAGE} dex serve /etc/dex/config.yaml
 ExecStop=/usr/bin/podman stop --ignore --cidfile %t/dex-app.ctr-id -t 10
 ExecStopPost=/usr/bin/podman rm --ignore -f --cidfile %t/dex-app.ctr-id

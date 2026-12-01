@@ -28,15 +28,15 @@ ExecStart=/usr/bin/podman run --conmon-pidfile %t/cryptpad-app.pid \
     --env=CPAD_MAIN_DOMAIN=https://${TRAEFIK_HOST} \
     --env=CPAD_SANDBOX_DOMAIN=https://${SANDBOX_HOST} \
     --env=CPAD_INSTALL_OFFICE=${CRYPTPAD_OFFICE} \
-    --volume ./cryptpad:/cryptpad/config:Z \
-    --volume blob:/cryptpad/blob:Z \
-    --volume block:/cryptpad/block:Z \
-    --volume data:/cryptpad/data:Z \
-    --volume datastore:/cryptpad/datastore:Z \
-    --volume customize:/cryptpad/customize:Z \
-    --volume ./cryptpad/application_config.js:/cryptpad/customize/application_config.js:ro,Z \
-    --volume office-dist:/cryptpad/www/common/onlyoffice/dist:Z \
-    --volume office-conf:/cryptpad/onlyoffice-conf:Z \
+    --volume ./cryptpad:/cryptpad/config:z \
+    --volume blob:/cryptpad/blob:z \
+    --volume block:/cryptpad/block:z \
+    --volume data:/cryptpad/data:z \
+    --volume datastore:/cryptpad/datastore:z \
+    --volume customize:/cryptpad/customize:z \
+    --volume ./cryptpad/application_config.js:/cryptpad/customize/application_config.js:ro,z \
+    --volume office-dist:/cryptpad/www/common/onlyoffice/dist:z \
+    --volume office-conf:/cryptpad/onlyoffice-conf:z \
     ${CRYPTPAD_APP_IMAGE}
 ExecStop=/usr/bin/podman stop --ignore --cidfile %t/cryptpad-app.ctr-id -t 10
 ExecStopPost=/usr/bin/podman rm --ignore -f --cidfile %t/cryptpad-app.ctr-id
