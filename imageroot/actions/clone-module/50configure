@@ -13,6 +13,9 @@ from agent.ldapproxy import Ldapproxy
 
 request = json.load(sys.stdin)
 user_domain = os.environ.get("USER_DOMAIN", "")
+# The copied environment says True, but no certificate exists here yet and
+# the early exits below skip configure-module
+agent.set_env("TRAEFIK_LETS_ENCRYPT", False)
 
 if not request.get("replace"):
     # A copy keeps the host names of its source: they cannot be routed twice

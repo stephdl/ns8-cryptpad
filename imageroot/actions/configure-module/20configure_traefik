@@ -6,10 +6,14 @@
 #
 
 import os
+import sys
+import json
 import agent
 
+data = json.load(sys.stdin)
+
 module_id = os.environ['MODULE_ID']
-lets_encrypt = os.environ['TRAEFIK_LETS_ENCRYPT'] == "True"
+lets_encrypt = data["lets_encrypt"]
 # Read from TCP_PORTS each time: the core gives a clone or a restore new ports
 main_port, sandbox_port, dex_port = os.environ["TCP_PORTS"].split(",")
 
@@ -43,3 +47,7 @@ for route in routes:
         'lets_encrypt_cleanup': True,
     })
     agent.set_route(route)
+
+# set_route exits when a certificate request fails, so this is reached only
+# when Let's Encrypt works for both hosts. The SSO TLS check relies on it.
+agent.set_env("TRAEFIK_LETS_ENCRYPT", lets_encrypt)

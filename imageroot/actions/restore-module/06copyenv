@@ -15,12 +15,15 @@ original_environment = request['environment']
 for evar in [
         "TRAEFIK_HOST",
         "SANDBOX_HOST",
-        "TRAEFIK_LETS_ENCRYPT",
         "USER_DOMAIN",
         "ACCESS_GROUP",
         "CRYPTPAD_OFFICE",
         "ADMIN_KEYS",
     ]:
     agent.set_env(evar, original_environment.get(evar, ""))
+
+# 50configure may stop before configure-module when the user domain is
+# missing, and the DNS may not point to this node yet
+agent.set_env("TRAEFIK_LETS_ENCRYPT", False)
 
 agent.dump_env()
