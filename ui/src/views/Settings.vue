@@ -29,18 +29,14 @@
         />
       </cv-column>
     </cv-row>
-    <cv-row>
-      <cv-column>
-        <cv-tile light>
-          <cv-form @submit.prevent="configureModule">
-            <!-- web access -->
-            <h4 class="mg-bottom-md">{{ $t("settings.web_access") }}</h4>
-            <NsInlineNotification
-              kind="info"
-              :title="$t('settings.two_hosts_title')"
-              :description="$t('settings.two_hosts_description')"
-              :showCloseButton="false"
-            />
+    <cv-form @submit.prevent="configureModule">
+      <cv-row>
+        <cv-column>
+          <cv-tile light>
+            <h4 class="mg-bottom-sm">{{ $t("settings.web_access") }}</h4>
+            <p class="section-description">
+              {{ $t("settings.two_hosts_description") }}
+            </p>
             <NsTextInput
               :label="$t('settings.host')"
               placeholder="cryptpad.example.org"
@@ -65,7 +61,6 @@
               :label="core.$t('apps_lets_encrypt.request_https_certificate')"
               v-model="isLetsEncryptEnabled"
               :disabled="stillLoading"
-              class="mg-bottom"
             >
               <template #tooltip>
                 <div class="mg-bottom-sm">
@@ -90,6 +85,7 @@
               :title="$t('settings.trusted_certificate_title')"
               :description="$t('settings.trusted_certificate_description')"
               :showCloseButton="false"
+              class="maxwidth"
             />
             <NsInlineNotification
               v-if="isLetsEncryptCurrentlyEnabled && !isLetsEncryptEnabled"
@@ -108,12 +104,15 @@
                 )
               "
               :showCloseButton="false"
+              class="maxwidth"
             />
-
-            <!-- authentication -->
-            <h4 class="mg-bottom-md mg-top">
-              {{ $t("settings.authentication") }}
-            </h4>
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <cv-tile light>
+            <h4 class="mg-bottom-md">{{ $t("settings.authentication") }}</h4>
             <NsInlineNotification
               v-if="!loading.getConfiguration && !userDomainOptions.length"
               kind="warning"
@@ -122,14 +121,9 @@
               :actionLabel="$t('settings.go_to_domains')"
               @action="goToDomains"
               :showCloseButton="false"
+              class="maxwidth"
             />
             <template v-else>
-              <NsInlineNotification
-                kind="info"
-                :title="$t('settings.recovery_title')"
-                :description="$t('settings.recovery_description')"
-                :showCloseButton="false"
-              />
               <NsComboBox
                 :key="userDomainComboKey"
                 v-model="userDomain"
@@ -142,7 +136,14 @@
                 :disabled="stillLoading"
                 class="mg-bottom maxwidth"
                 ref="user_domain"
-              />
+              >
+                <template #tooltip>
+                  <div class="mg-bottom-sm">
+                    <strong>{{ $t("settings.recovery_title") }}</strong>
+                  </div>
+                  <div>{{ $t("settings.recovery_description") }}</div>
+                </template>
+              </NsComboBox>
               <NsComboBox
                 :key="accessGroupComboKey"
                 v-model="accessGroup"
@@ -169,19 +170,61 @@
                 :title="$t('action.list-domain-groups')"
                 :description="error.listDomainGroups"
                 :showCloseButton="false"
+                class="maxwidth"
               />
             </template>
-
-            <!-- administrators -->
-            <h4 class="mg-bottom-md mg-top">
-              {{ $t("settings.administrators") }}
-            </h4>
+            <NsToggle
+              value="guest_access"
+              :label="$t('settings.guest_access')"
+              v-model="isGuestAccessEnabled"
+              :disabled="stillLoading"
+              class="mg-bottom"
+            >
+              <template #tooltip>
+                {{ $t("settings.guest_access_tooltip") }}
+              </template>
+              <template slot="text-left">{{
+                $t("settings.disabled")
+              }}</template>
+              <template slot="text-right">{{
+                $t("settings.enabled")
+              }}</template>
+            </NsToggle>
+            <!-- guests cannot create anything once every app asks to sign in -->
+            <NsToggle
+              value="guest_creation"
+              :label="$t('settings.guest_creation')"
+              v-model="isGuestCreationEnabled"
+              :disabled="stillLoading || !isGuestAccessEnabled"
+            >
+              <template #tooltip>
+                {{ $t("settings.guest_creation_tooltip") }}
+              </template>
+              <template slot="text-left">{{
+                $t("settings.disabled")
+              }}</template>
+              <template slot="text-right">{{
+                $t("settings.enabled")
+              }}</template>
+            </NsToggle>
             <NsInlineNotification
+              v-if="!isGuestAccessEnabled || !isGuestCreationEnabled"
               kind="info"
-              :title="$t('settings.admin_keys_title')"
-              :description="$t('settings.admin_keys_description')"
+              :title="$t('settings.guest_limits_title')"
+              :description="$t('settings.guest_limits_description')"
               :showCloseButton="false"
+              class="maxwidth"
             />
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <cv-tile light>
+            <h4 class="mg-bottom-sm">{{ $t("settings.administrators") }}</h4>
+            <p class="section-description">
+              {{ $t("settings.admin_keys_description") }}
+            </p>
             <cv-text-area
               :label="$t('settings.admin_keys')"
               v-model="adminKeys"
@@ -189,20 +232,21 @@
               :helper-text="$t('settings.admin_keys_helper')"
               :invalid-message="$t(error.admin_keys)"
               :disabled="stillLoading"
-              class="mg-bottom maxwidth"
+              class="maxwidth"
               ref="admin_keys"
             />
-
-            <!-- office editors -->
-            <h4 class="mg-bottom-md mg-top">
-              {{ $t("settings.office") }}
-            </h4>
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <cv-tile light>
+            <h4 class="mg-bottom-md">{{ $t("settings.office") }}</h4>
             <NsToggle
               value="office"
               :label="$t('settings.office_editors')"
               v-model="isOfficeEnabled"
               :disabled="stillLoading"
-              class="mg-bottom"
             >
               <template #tooltip>
                 {{ $t("settings.office_editors_tooltip") }}
@@ -220,100 +264,54 @@
               :title="$t('settings.office_license_title')"
               :description="$t('settings.office_license_description')"
               :showCloseButton="false"
+              class="maxwidth"
             />
-
-            <cv-accordion class="maxwidth mg-bottom mg-top">
-              <cv-accordion-item>
-                <template slot="title">{{ $t("settings.advanced") }}</template>
-                <template slot="content">
-                  <NsToggle
-                    value="guest_access"
-                    :label="$t('settings.guest_access')"
-                    v-model="isGuestAccessEnabled"
-                    :disabled="stillLoading"
-                    class="mg-bottom"
-                  >
-                    <template #tooltip>
-                      {{ $t("settings.guest_access_tooltip") }}
-                    </template>
-                    <template slot="text-left">{{
-                      $t("settings.disabled")
-                    }}</template>
-                    <template slot="text-right">{{
-                      $t("settings.enabled")
-                    }}</template>
-                  </NsToggle>
-                  <!-- guests cannot create anything once every app asks to sign in -->
-                  <NsToggle
-                    value="guest_creation"
-                    :label="$t('settings.guest_creation')"
-                    v-model="isGuestCreationEnabled"
-                    :disabled="stillLoading || !isGuestAccessEnabled"
-                    class="mg-bottom"
-                  >
-                    <template #tooltip>
-                      {{ $t("settings.guest_creation_tooltip") }}
-                    </template>
-                    <template slot="text-left">{{
-                      $t("settings.disabled")
-                    }}</template>
-                    <template slot="text-right">{{
-                      $t("settings.enabled")
-                    }}</template>
-                  </NsToggle>
-                  <NsInlineNotification
-                    v-if="!isGuestAccessEnabled || !isGuestCreationEnabled"
-                    kind="info"
-                    :title="$t('settings.guest_limits_title')"
-                    :description="$t('settings.guest_limits_description')"
-                    :showCloseButton="false"
-                  />
-                </template>
-              </cv-accordion-item>
-            </cv-accordion>
-
-            <NsInlineNotification
-              v-if="error.configureModule"
-              kind="error"
-              :title="$t('action.configure-module')"
-              :description="error.configureModule"
-              :showCloseButton="false"
-            />
-            <NsInlineNotification
-              v-if="error.getStatus"
-              kind="error"
-              :title="$t('action.get-status')"
-              :description="error.getStatus"
-              :showCloseButton="false"
-            />
-            <NsInlineNotification
-              v-if="validationErrorDetails.length"
-              kind="error"
-              :title="core.$t('apps_lets_encrypt.cannot_obtain_certificate')"
-              :showCloseButton="false"
-            >
-              <template #description>
-                <div class="flex flex-col gap-2">
-                  <div
-                    v-for="(detail, index) in validationErrorDetails"
-                    :key="index"
-                  >
-                    {{ detail }}
-                  </div>
+          </cv-tile>
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <NsInlineNotification
+            v-if="error.configureModule"
+            kind="error"
+            :title="$t('action.configure-module')"
+            :description="error.configureModule"
+            :showCloseButton="false"
+          />
+          <NsInlineNotification
+            v-if="error.getStatus"
+            kind="error"
+            :title="$t('action.get-status')"
+            :description="error.getStatus"
+            :showCloseButton="false"
+          />
+          <NsInlineNotification
+            v-if="validationErrorDetails.length"
+            kind="error"
+            :title="core.$t('apps_lets_encrypt.cannot_obtain_certificate')"
+            :showCloseButton="false"
+          >
+            <template #description>
+              <div class="flex flex-col gap-2">
+                <div
+                  v-for="(detail, index) in validationErrorDetails"
+                  :key="index"
+                >
+                  {{ detail }}
                 </div>
-              </template>
-            </NsInlineNotification>
-            <NsButton
-              kind="primary"
-              :icon="Save20"
-              :loading="loading.configureModule"
-              :disabled="stillLoading || !userDomainOptions.length"
-              >{{ $t("settings.save") }}</NsButton
-            >
-          </cv-form>
-        </cv-tile>
-      </cv-column>
-    </cv-row>
+              </div>
+            </template>
+          </NsInlineNotification>
+          <NsButton
+            kind="primary"
+            :icon="Save20"
+            :loading="loading.configureModule"
+            :disabled="stillLoading || !userDomainOptions.length"
+            >{{ $t("settings.save") }}</NsButton
+          >
+        </cv-column>
+      </cv-row>
+    </cv-form>
   </cv-grid>
 </template>
 
@@ -733,8 +731,14 @@ export default {
   margin-bottom: $spacing-05;
 }
 
-.mg-top {
-  margin-top: $spacing-07;
+.mg-bottom-sm {
+  margin-bottom: $spacing-03;
+}
+
+.section-description {
+  max-width: 38rem;
+  margin-bottom: $spacing-06;
+  color: $text-02;
 }
 
 .maxwidth {
