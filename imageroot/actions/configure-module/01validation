@@ -27,9 +27,12 @@ if data["host"] == data["sandbox_host"]:
 
 # A host already routed to this instance is not a conflict. A clone keeps
 # the source host names but has no route, so the check applies to it.
+# On restore and move with replace, the old instance still holds the routes
+# until the core removes it after this action.
 for field, instance in (("host", module_id), ("sandbox_host", module_id + "-sandbox")):
     host = data[field]
-    if agent.get_route(instance).get('host') != host and agent.http_route_in_use(domain=host):
+    if (not data.get("replace") and agent.get_route(instance).get('host') != host
+            and agent.http_route_in_use(domain=host)):
         fail(field, host, "domain_already_used_in_traefik")
 
 # A key is valid alone or inside the [user@host/key] form CryptPad shows
