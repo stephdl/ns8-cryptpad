@@ -25,13 +25,19 @@ dialog lets you choose a disk for three volumes:
 Without `data`, nobody can open their documents again. Put it on a disk as reliable as the
 others. The other volumes stay on the default disk, they are small.
 
-The choice is made at install only. To move an instance to another disk, install a new one on
-that disk and restore the backup into it.
-
 From the command line, give the mount point of the disk for each volume:
 
 ```sh
 api-cli run cluster/add-module --data '{"image":"ghcr.io/stephdl/cryptpad:latest","node":1,"volumes":{"datastore":"/srv/pool0","blob":"/srv/pool0","data":"/srv/pool0"}}'
+```
+
+The choice is made when the instance is created. An instance installed before this option
+keeps `data` on the default disk. To move an instance to another disk, move it in the
+software center and pick the disk: the core copies the volumes with rsync. From the command
+line, a move is a clone that replaces the source:
+
+```sh
+api-cli run cluster/clone-module --data '{"module":"cryptpad1","node":1,"replace":true,"volumes":{"datastore":"/srv/pool0","blob":"/srv/pool0","data":"/srv/pool0"}}'
 ```
 
 ## Before the first configuration
