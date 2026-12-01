@@ -11,6 +11,29 @@ add-module ghcr.io/stephdl/cryptpad:latest 1
 The module needs a user domain on the cluster, OpenLDAP or Samba. Create one first in
 **Domains and users**.
 
+### Additional disk
+
+The documents can live on an additional disk of the node. When the node has one, the install
+dialog lets you choose a disk for three volumes:
+
+| Volume | Content |
+| --- | --- |
+| `datastore` | The encrypted documents. It holds most of the data. |
+| `blob` | The uploaded files. |
+| `data` | The key seeds of the accounts, the pins, the decrees, and the archive of deleted documents. |
+
+Without `data`, nobody can open their documents again. Put it on a disk as reliable as the
+others. The other volumes stay on the default disk, they are small.
+
+The choice is made at install only. To move an instance to another disk, install a new one on
+that disk and restore the backup into it.
+
+From the command line, give the mount point of the disk for each volume:
+
+```sh
+api-cli run cluster/add-module --data '{"image":"ghcr.io/stephdl/cryptpad:latest","node":1,"volumes":{"datastore":"/srv/pool0","blob":"/srv/pool0","data":"/srv/pool0"}}'
+```
+
 ## Before the first configuration
 
 CryptPad needs two host names, both pointing to the node:

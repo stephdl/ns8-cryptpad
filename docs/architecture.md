@@ -85,6 +85,9 @@ Restore, clone and move set `TRAEFIK_LETS_ENCRYPT` to `False` before anything el
 `etc/state-include.conf` includes `state/secrets/oidc.env` and the volumes `blob`, `block`,
 `data` and `datastore`.
 
+The `org.nethserver.volumes` label lists `blob`, `data` and `datastore`, so the core can place
+them on an additional disk at install.
+
 Not backed up: `dex-data` (Dex sessions and signing keys, recreated at start), `customize`
 (rebuilt at each start), `office-dist` and `office-conf` (downloaded again).
 

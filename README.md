@@ -37,6 +37,9 @@ key material. The sandbox one serves the editors in isolated frames.
 add-module ghcr.io/stephdl/cryptpad:latest 1
 ```
 
+The documents can go on an additional disk of the node, chosen at install: see the
+[Admin guide](docs/admin-guide.md#additional-disk).
+
 The command prints the instance name, for example `cryptpad1`. Create a DNS record for both
 host names first, then fill in the Settings page, or:
 

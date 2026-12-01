@@ -72,7 +72,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.20.1" \
     --label="org.nethserver.images=${repobase}/cryptpad-app:${IMAGETAG:-latest} ${dex_image}" \
-    --label="org.nethserver.volumes=blob datastore" \
+    --label="org.nethserver.volumes=blob data datastore" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
