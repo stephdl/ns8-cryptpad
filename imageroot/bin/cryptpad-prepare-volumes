@@ -10,16 +10,28 @@ set -e
 # Some volumes are created owned by root, but CryptPad runs as uid 4001.
 # Only the volume root is changed: a recursive chown of the documents
 # would be slow at every start.
+# A volume placed on an additional disk is a bind mount: its Mountpoint is an
+# empty directory, the data is at the device path.
+volume_path() {
+    local device
+    device=$(podman volume inspect --format '{{index .Options "device"}}' "$1")
+    if [[ -n "$device" ]]; then
+        echo "$device"
+    else
+        podman volume inspect --format '{{.Mountpoint}}' "$1"
+    fi
+}
+
 for v in blob block data datastore customize office-dist office-conf; do
     podman volume create --ignore "$v" >/dev/null
-    podman unshare chown 4001:4001 "$(podman volume inspect --format '{{.Mountpoint}}' "$v")"
+    podman unshare chown 4001:4001 "$(volume_path "$v")"
 done
 
 # CryptPad accepts accounts with a local password even when SSO is
 # enforced: SSO enforcement only hides the form. The RESTRICT_REGISTRATION
 # decree makes the server refuse them, SSO accounts are still accepted.
 # Decrees are read from this file when the server starts.
-data=$(podman volume inspect --format '{{.Mountpoint}}' data)
+data=$(volume_path data)
 podman unshare sh -s "$data" <<'SH'
 set -e
 dir="$1/decrees"
