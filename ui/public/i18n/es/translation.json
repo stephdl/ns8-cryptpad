@@ -36,7 +36,6 @@
   "settings": {
     "title": "Configuración",
     "web_access": "Acceso web",
-    "two_hosts_title": "CryptPad necesita dos nombres de host",
     "two_hosts_description": "Los usuarios abren CryptPad en el nombre de host principal. El nombre de host sandbox aísla el contenido de los documentos por seguridad. Ambos nombres deben apuntar a este nodo.",
     "host": "Nombre de host principal",
     "sandbox_host": "Nombre de host sandbox",
@@ -61,7 +60,6 @@
     "office_editors_tooltip": "Añade los editores para los formatos Word, Excel y PowerPoint. Se descargan una vez y se guardan en este nodo.",
     "office_license_title": "Licencia de terceros",
     "office_license_description": "Al guardar, acepta las licencias de Euro-Office y ONLYOFFICE. El primer inicio tras guardar descarga varios cientos de MB y puede tardar unos minutos.",
-    "advanced": "Avanzado",
     "guest_access": "Acceso de invitados",
     "guest_access_tooltip": "Las personas que no han iniciado sesión pueden abrir los documentos compartidos con ellas por enlace. Si se desactiva, cada aplicación pide iniciar sesión: los documentos ya no se pueden compartir fuera del dominio de usuarios.",
     "guest_creation": "Los invitados pueden crear documentos",
@@ -78,7 +76,6 @@
     "trusted_certificate_title": "Se requiere un certificado de confianza",
     "trusted_certificate_description": "Los navegadores no aceptan un certificado autofirmado para la conexión en segundo plano de CryptPad, ni siquiera tras una excepción de seguridad: el drive se queda en \"Load drive\". Solicite certificados Let's Encrypt o suba un certificado para ambos nombres de host en Certificados TLS.",
     "administrators": "Administradores",
-    "admin_keys_title": "Cómo añadir un administrador de CryptPad",
     "admin_keys_description": "El usuario inicia sesión una vez en CryptPad, abre los Ajustes de CryptPad y copia la clave pública de firma. Péguela aquí y guarde. Los administradores acceden al panel de administración de CryptPad: cuotas de almacenamiento, mensajes a todos, soporte y estadísticas.",
     "admin_keys": "Claves públicas de los administradores",
     "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",

@@ -36,7 +36,6 @@
   "settings": {
     "title": "Configurações",
     "web_access": "Acesso web",
-    "two_hosts_title": "O CryptPad precisa de dois nomes de host",
     "two_hosts_description": "Os usuários abrem o CryptPad no nome de host principal. O nome de host sandbox isola o conteúdo dos documentos por segurança. Os dois nomes devem apontar para este nó.",
     "host": "Nome de host principal",
     "sandbox_host": "Nome de host sandbox",
@@ -61,7 +60,6 @@
     "office_editors_tooltip": "Adiciona os editores para os formatos Word, Excel e PowerPoint. Eles são baixados uma vez e depois mantidos neste nó.",
     "office_license_title": "Licença de terceiros",
     "office_license_description": "Ao salvar, você aceita as licenças Euro-Office e ONLYOFFICE. A primeira inicialização depois de salvar baixa várias centenas de MB e pode levar alguns minutos.",
-    "advanced": "Avançado",
     "guest_access": "Acesso de convidados",
     "guest_access_tooltip": "Pessoas sem login podem abrir os documentos compartilhados com elas por link. Se desativado, cada aplicativo pede login: os documentos não podem mais ser compartilhados fora do domínio de usuários.",
     "guest_creation": "Convidados podem criar documentos",
@@ -78,7 +76,6 @@
     "trusted_certificate_title": "É necessário um certificado confiável",
     "trusted_certificate_description": "Os navegadores não aceitam um certificado autoassinado para a conexão em segundo plano do CryptPad, mesmo após uma exceção de segurança: o drive fica em \"Load drive\". Solicite certificados Let's Encrypt ou envie um certificado para os dois nomes de host em Certificados TLS.",
     "administrators": "Administradores",
-    "admin_keys_title": "Como adicionar um administrador do CryptPad",
     "admin_keys_description": "O usuário entra uma vez no CryptPad, abre as Configurações do CryptPad e copia a chave pública de assinatura. Cole-a aqui e salve. Os administradores acessam o painel de administração do CryptPad: cotas de armazenamento, mensagens para todos, suporte e estatísticas.",
     "admin_keys": "Chaves públicas dos administradores",
     "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",

@@ -157,11 +157,7 @@
                 :autoFilter="true"
                 :autoHighlight="true"
                 :invalid-message="$t(error.access_group)"
-                :helper-text="
-                  accessGroup
-                    ? $t('settings.access_group_helper')
-                    : $t('settings.access_group_helper_none')
-                "
+                :helper-text="accessGroupHelper"
                 :disabled="
                   stillLoading || loading.listDomainGroups || !userDomain
                 "
@@ -176,49 +172,49 @@
                 :showCloseButton="false"
                 class="maxwidth"
               />
+              <NsToggle
+                value="guest_access"
+                :label="$t('settings.guest_access')"
+                v-model="isGuestAccessEnabled"
+                :disabled="stillLoading"
+                class="mg-bottom"
+              >
+                <template #tooltip>
+                  {{ $t("settings.guest_access_tooltip") }}
+                </template>
+                <template slot="text-left">{{
+                  $t("settings.disabled")
+                }}</template>
+                <template slot="text-right">{{
+                  $t("settings.enabled")
+                }}</template>
+              </NsToggle>
+              <!-- guests cannot create anything once every app asks to sign in -->
+              <NsToggle
+                value="guest_creation"
+                :label="$t('settings.guest_creation')"
+                v-model="isGuestCreationEnabled"
+                :disabled="stillLoading || !isGuestAccessEnabled"
+              >
+                <template #tooltip>
+                  {{ $t("settings.guest_creation_tooltip") }}
+                </template>
+                <template slot="text-left">{{
+                  $t("settings.disabled")
+                }}</template>
+                <template slot="text-right">{{
+                  $t("settings.enabled")
+                }}</template>
+              </NsToggle>
+              <NsInlineNotification
+                v-if="!isGuestAccessEnabled || !isGuestCreationEnabled"
+                kind="info"
+                :title="$t('settings.guest_limits_title')"
+                :description="$t('settings.guest_limits_description')"
+                :showCloseButton="false"
+                class="maxwidth"
+              />
             </template>
-            <NsToggle
-              value="guest_access"
-              :label="$t('settings.guest_access')"
-              v-model="isGuestAccessEnabled"
-              :disabled="stillLoading"
-              class="mg-bottom"
-            >
-              <template #tooltip>
-                {{ $t("settings.guest_access_tooltip") }}
-              </template>
-              <template slot="text-left">{{
-                $t("settings.disabled")
-              }}</template>
-              <template slot="text-right">{{
-                $t("settings.enabled")
-              }}</template>
-            </NsToggle>
-            <!-- guests cannot create anything once every app asks to sign in -->
-            <NsToggle
-              value="guest_creation"
-              :label="$t('settings.guest_creation')"
-              v-model="isGuestCreationEnabled"
-              :disabled="stillLoading || !isGuestAccessEnabled"
-            >
-              <template #tooltip>
-                {{ $t("settings.guest_creation_tooltip") }}
-              </template>
-              <template slot="text-left">{{
-                $t("settings.disabled")
-              }}</template>
-              <template slot="text-right">{{
-                $t("settings.enabled")
-              }}</template>
-            </NsToggle>
-            <NsInlineNotification
-              v-if="!isGuestAccessEnabled || !isGuestCreationEnabled"
-              kind="info"
-              :title="$t('settings.guest_limits_title')"
-              :description="$t('settings.guest_limits_description')"
-              :showCloseButton="false"
-              class="maxwidth"
-            />
           </cv-tile>
         </cv-column>
       </cv-row>
@@ -391,6 +387,15 @@ export default {
   },
   computed: {
     ...mapState(["instanceName", "core", "appName"]),
+    accessGroupHelper() {
+      // "every user can sign in" would contradict an empty, failed group list
+      if (!this.userDomain || this.error.listDomainGroups) {
+        return "";
+      }
+      return this.accessGroup
+        ? this.$t("settings.access_group_helper")
+        : this.$t("settings.access_group_helper_none");
+    },
     stillLoading() {
       return (
         this.loading.getConfiguration ||

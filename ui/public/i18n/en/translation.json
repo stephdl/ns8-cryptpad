@@ -36,7 +36,6 @@
   "settings": {
     "title": "Settings",
     "web_access": "Web access",
-    "two_hosts_title": "CryptPad needs two host names",
     "two_hosts_description": "People open CryptPad on the main host name. The sandbox host name isolates the document content for security. Both names must point to this node.",
     "host": "Main host name",
     "sandbox_host": "Sandbox host name",
@@ -61,7 +60,6 @@
     "office_editors_tooltip": "Adds the editors for Word, Excel and PowerPoint formats. They are downloaded once, then kept on this node.",
     "office_license_title": "Third-party license",
     "office_license_description": "By saving, you accept the Euro-Office and ONLYOFFICE licenses. The first start after saving downloads several hundred MB and can take a few minutes.",
-    "advanced": "Advanced",
     "guest_access": "Guest access",
     "guest_access_tooltip": "People who are not signed in can open documents shared with them by link. When disabled, every app asks to sign in, so documents cannot be shared with people outside the user domain.",
     "guest_creation": "Guests can create documents",
@@ -78,7 +76,6 @@
     "trusted_certificate_title": "A trusted certificate is required",
     "trusted_certificate_description": "Browsers do not accept a self-signed certificate for the CryptPad background connection, even after a security exception: the drive stays on \"Load drive\". Request Let's Encrypt certificates, or upload a certificate for both host names in TLS certificates.",
     "administrators": "Administrators",
-    "admin_keys_title": "How to add a CryptPad administrator",
     "admin_keys_description": "The user signs in to CryptPad once, opens Settings in CryptPad and copies the public signing key. Paste it here and save. Administrators get the CryptPad admin panel: storage quotas, broadcast messages, support and statistics.",
     "admin_keys": "Administrator public keys",
     "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",

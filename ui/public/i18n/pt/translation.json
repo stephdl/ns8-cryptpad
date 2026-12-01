@@ -36,7 +36,6 @@
   "settings": {
     "title": "Definições",
     "web_access": "Acesso web",
-    "two_hosts_title": "O CryptPad precisa de dois nomes de anfitrião",
     "two_hosts_description": "Os utilizadores abrem o CryptPad no nome de anfitrião principal. O nome de anfitrião sandbox isola o conteúdo dos documentos por segurança. Ambos os nomes devem apontar para este nó.",
     "host": "Nome de anfitrião principal",
     "sandbox_host": "Nome de anfitrião sandbox",
@@ -61,7 +60,6 @@
     "office_editors_tooltip": "Adiciona os editores para os formatos Word, Excel e PowerPoint. São transferidos uma vez e depois guardados neste nó.",
     "office_license_title": "Licença de terceiros",
     "office_license_description": "Ao guardar, aceita as licenças Euro-Office e ONLYOFFICE. O primeiro arranque depois de guardar transfere várias centenas de MB e pode demorar alguns minutos.",
-    "advanced": "Avançado",
     "guest_access": "Acesso de convidados",
     "guest_access_tooltip": "As pessoas sem sessão iniciada podem abrir os documentos partilhados com elas por ligação. Se desativado, cada aplicação pede para iniciar sessão: os documentos deixam de poder ser partilhados fora do domínio de utilizadores.",
     "guest_creation": "Os convidados podem criar documentos",
@@ -78,7 +76,6 @@
     "trusted_certificate_title": "É necessário um certificado de confiança",
     "trusted_certificate_description": "Os navegadores não aceitam um certificado autoassinado para a ligação em segundo plano do CryptPad, mesmo após uma exceção de segurança: o drive fica em \"Load drive\". Peça certificados Let's Encrypt ou carregue um certificado para ambos os nomes de anfitrião em Certificados TLS.",
     "administrators": "Administradores",
-    "admin_keys_title": "Como adicionar um administrador do CryptPad",
     "admin_keys_description": "O utilizador inicia sessão uma vez no CryptPad, abre as Definições do CryptPad e copia a chave pública de assinatura. Cole-a aqui e guarde. Os administradores acedem ao painel de administração do CryptPad: quotas de armazenamento, mensagens para todos, suporte e estatísticas.",
     "admin_keys": "Chaves públicas dos administradores",
     "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",

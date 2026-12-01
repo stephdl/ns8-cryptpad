@@ -36,7 +36,6 @@
   "settings": {
     "title": "Ezarpenak",
     "web_access": "Web sarbidea",
-    "two_hosts_title": "CryptPad-ek bi ostalari-izen behar ditu",
     "two_hosts_description": "Erabiltzaileek ostalari-izen nagusian irekitzen dute CryptPad. Sandbox ostalari-izenak dokumentuen edukia isolatzen du, segurtasunagatik. Bi izenek nodo honetara seinalatu behar dute.",
     "host": "Ostalari-izen nagusia",
     "sandbox_host": "Sandbox ostalari-izena",
@@ -61,7 +60,6 @@
     "office_editors_tooltip": "Word, Excel eta PowerPoint formatuetarako editoreak gehitzen ditu. Behin deskargatzen dira, eta nodo honetan gordetzen dira.",
     "office_license_title": "Hirugarrenen lizentzia",
     "office_license_description": "Gordetzean, Euro-Office eta ONLYOFFICE lizentziak onartzen dituzu. Gorde ondorengo lehen abioak ehunka MB deskargatzen ditu, eta minutu batzuk iraun ditzake.",
-    "advanced": "Aurreratua",
     "guest_access": "Gonbidatuen sarbidea",
     "guest_access_tooltip": "Saioa hasi ez duten pertsonek estekaz partekatutako dokumentuak ireki ditzakete. Desgaituta badago, aplikazio guztiek saioa hasteko eskatzen dute: dokumentuak ezin dira erabiltzaile-domeinutik kanpo partekatu.",
     "guest_creation": "Gonbidatuek dokumentuak sor ditzakete",
@@ -78,7 +76,6 @@
     "trusted_certificate_title": "Konfiantzazko ziurtagiria behar da",
     "trusted_certificate_description": "Nabigatzaileek ez dute ziurtagiri autosinatua onartzen CryptPad-en atzeko planoko konexiorako, ezta segurtasun-salbuespen baten ondoren ere: drive-a \"Load drive\" egoeran geratzen da. Eskatu Let's Encrypt ziurtagiriak, edo kargatu bi ostalari-izenetarako ziurtagiri bat TLS ziurtagiriak atalean.",
     "administrators": "Administratzaileak",
-    "admin_keys_title": "Nola gehitu CryptPad administratzaile bat",
     "admin_keys_description": "Erabiltzaileak behin hasten du saioa CryptPad-en, CryptPad-eko Ezarpenak irekitzen ditu eta sinadura-gako publikoa kopiatzen du. Itsatsi hemen eta gorde. Administratzaileek CryptPad-en administrazio-panela dute: biltegiratze-kuotak, denentzako mezuak, laguntza eta estatistikak.",
     "admin_keys": "Administratzaileen gako publikoak",
     "admin_keys_placeholder": "[user@cryptpad.example.org/abc...=]",
