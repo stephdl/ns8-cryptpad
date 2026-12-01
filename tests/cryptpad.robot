@@ -16,7 +16,7 @@ Check if cryptpad is installed correctly
 
 Check if cryptpad refuses an unknown user domain
     ${rc} =    Execute Command
-    ...    api-cli run module/${module_id}/configure-module --data '{"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"missing.ns8-ci.test","access_group":"","office":false}'
+    ...    api-cli run module/${module_id}/configure-module --data '{"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"missing.ns8-ci.test","access_group":"","office":false,"guest_creation":true,"guest_access":true}'
     ...    return_rc=True  return_stdout=False
     Should Not Be Equal As Integers    ${rc}  0
 

@@ -25,7 +25,9 @@
         "lets_encrypt",
         "user_domain",
         "access_group",
-        "office"
+        "office",
+        "guest_creation",
+        "guest_access"
     ],
     "properties": {
         "host": {
@@ -59,11 +61,11 @@
         },
         "guest_creation": {
             "type": "boolean",
-            "description": "People who are not signed in can create documents. Missing means true"
+            "description": "People who are not signed in can create documents"
         },
         "guest_access": {
             "type": "boolean",
-            "description": "People who are not signed in can open shared documents. Missing means true"
+            "description": "People who are not signed in can open shared documents"
         },
         "admin_keys": {
             "type": "array",
