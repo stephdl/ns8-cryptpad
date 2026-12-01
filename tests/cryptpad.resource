@@ -8,6 +8,9 @@ Resource    ldap_providers.resource
 # Traefik on 127.0.0.1, which serves a self-signed certificate.
 ${TEST_HOST}    cryptpad.ns8-ci.test
 ${SANDBOX_HOST}    cryptpad-sandbox.ns8-ci.test
+${SCENARIO}    install
+# The update scenario installs the release published in this forge
+${FORGE_URL}    https://forge.de-labrusse.fr/ns8/updates/
 ${CURL}    curl -s -k --max-time 20 --resolve ${TEST_HOST}:443:127.0.0.1 --resolve ${SANDBOX_HOST}:443:127.0.0.1
 
 *** Keywords ***
@@ -66,3 +69,25 @@ Volume path
     [Arguments]    ${volume}
     ${out} =    Execute Command    runagent -m ${module_id} podman volume inspect --format '{{.Mountpoint}}' ${volume}
     RETURN    ${out.strip()}
+
+Module environment
+    [Arguments]    ${name}
+    ${out} =    Execute Command    runagent -m ${module_id} printenv ${name}
+    RETURN    ${out.strip()}
+
+OIDC secret checksum
+    ${out} =    Execute Command    runagent -m ${module_id} sha256sum secrets/oidc.env
+    RETURN    ${out.split()}[0]
+
+Write marker
+    [Arguments]    ${volume}    ${text}
+    ${path} =    Volume path    ${volume}
+    ${rc} =    Execute Command    runagent -m ${module_id} podman unshare sh -c 'echo ${text} > ${path}/robot-marker'
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+
+Read marker
+    [Arguments]    ${volume}
+    ${path} =    Volume path    ${volume}
+    ${out} =    Execute Command    runagent -m ${module_id} podman unshare cat ${path}/robot-marker
+    RETURN    ${out}

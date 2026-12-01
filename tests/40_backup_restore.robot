@@ -3,15 +3,6 @@ Library    SSHLibrary
 Resource    cryptpad.resource
 
 *** Keywords ***
-Module environment
-    [Arguments]    ${name}
-    ${out} =    Execute Command    runagent -m ${module_id} printenv ${name}
-    RETURN    ${out.strip()}
-
-OIDC secret checksum
-    ${out} =    Execute Command    runagent -m ${module_id} sha256sum secrets/oidc.env
-    RETURN    ${out.split()}[0]
-
 The restore has run
     # Without it the checks below would pass against the old instance
     Should Be True    ${restored}    the restore did not complete
@@ -19,10 +10,10 @@ The restore has run
 *** Test Cases ***
 Record the instance before the backup
     Configure cryptpad    access_group=g1    guest_creation=false
-    ${datastore} =    Volume path    datastore
-    ${rc} =    Execute Command    runagent -m ${module_id} podman unshare sh -c 'echo robot > ${datastore}/robot-marker'
-    ...    return_rc=True  return_stdout=False
-    Should Be Equal As Integers    ${rc}  0
+    Write marker    datastore    robot
+    # The README says these two are left out of the backup
+    Write marker    dex-data    robot
+    Write marker    customize    robot
     ${secret} =    OIDC secret checksum
     ${uuid} =    Module environment    MODULE_UUID
     ${node} =    Module environment    NODE_ID
@@ -83,9 +74,15 @@ Check if the documents and the OIDC secret survive the restore
     [Setup]    The restore has run
     ${secret} =    OIDC secret checksum
     Should Be Equal    ${secret}    ${secret_sum}
-    ${datastore} =    Volume path    datastore
-    ${out} =    Execute Command    runagent -m ${module_id} podman unshare cat ${datastore}/robot-marker
+    ${out} =    Read marker    datastore
     Should Be Equal    ${out}    robot
+
+Check if Dex sessions and the rebuilt files are left out of the backup
+    [Setup]    The restore has run
+    ${out} =    Read marker    dex-data
+    Should Not Contain    ${out}    robot
+    ${out} =    Read marker    customize
+    Should Not Contain    ${out}    robot
 
 Check if the restored instance runs and signs in
     [Setup]    The restore has run
