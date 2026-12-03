@@ -40,5 +40,11 @@ mkdir -p "$dir"
 if ! grep -qs '^\["RESTRICT_REGISTRATION",\[true\]' "$file"; then
     printf '["RESTRICT_REGISTRATION",[true],"",%s]\n' "$(date +%s%3N)" >> "$file"
 fi
+# Forced 2FA asks SSO accounts for a CryptPad password they do not have,
+# so nobody gets in, administrators included. Decrees replay in order:
+# a later false cancels it.
+if grep -s '^\["ENFORCE_MFA",' "$file" | tail -n 1 | grep -q '^\["ENFORCE_MFA",\[true\]'; then
+    printf '["ENFORCE_MFA",[false],"",%s]\n' "$(date +%s%3N)" >> "$file"
+fi
 chown -R 4001:4001 "$dir"
 SH

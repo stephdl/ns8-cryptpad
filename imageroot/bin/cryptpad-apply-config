@@ -221,6 +221,14 @@ const factory = (AppConfig) => {{
         // Every app asks to sign in, even when opened from a shared link
         AppConfig.registeredOnlyTypes = AppConfig.availablePadTypes.slice();
     }}
+    // Forcing 2FA locks out the SSO accounts without a CryptPad password,
+    // administrators included: hide the switch. cryptpad-prepare-volumes
+    // cancels the decree at the next start if it was set anyway.
+    if (typeof(document) !== 'undefined' && document.head) {{
+        const style = document.createElement('style');
+        style.textContent = '.cp-sidebarlayout-element[data-item="forcemfa"] {{ display: none !important; }}';
+        document.head.appendChild(style);
+    }}
     return AppConfig;
 }};
 

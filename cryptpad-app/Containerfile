@@ -10,3 +10,10 @@ RUN git clone --depth 1 --branch "${SSO_VERSION}" https://github.com/cryptpad/ss
     && npm ci --omit=dev \
     && rm -rf .git \
     && npm cache clean --force
+
+# CryptPad 2FA asks for the CryptPad password, which SSO accounts do not
+# have unless cpPassword allows it: hide the block like CryptPad already
+# hides "change password". The grep fails the build if a new version moved
+# the code.
+RUN sed -i "/makeBlock('mfa', function (cb) {/a\\        if (privateData.isSSO \&\& ApiConfig.sso \&\& ApiConfig.sso.password === 0) { return void cb(false); }" www/settings/inner.js \
+    && grep -A1 "makeBlock('mfa'" www/settings/inner.js | grep -q "ApiConfig.sso.password === 0"
