@@ -35,6 +35,8 @@ Check the pages of the module and take screenshots
     Open the module page    settings    Settings
     # The settings are taller than the screen
     Take Screenshot    filename=${SCREENSHOTS}/2._Settings.png    fullPage=True
+    Open the module page    security    Security
+    Take Screenshot    filename=${SCREENSHOTS}/3._Security.png    fullPage=True
     Open the module page    about    About
-    Take Screenshot    filename=${SCREENSHOTS}/3._About.png
+    Take Screenshot    filename=${SCREENSHOTS}/4._About.png
     Close Browser

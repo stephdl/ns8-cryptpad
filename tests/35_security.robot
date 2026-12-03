@@ -27,6 +27,34 @@ Check if the one-time code of a user can be reset
     Should Be Equal    ${secrets}    {}
     Task should fail validation    module/${module_id}/reset-otp    {"user":"nobody"}    otp_user_not_found
 
+Check if a user signs in with the one-time code
+    # The first sign-in sets the code up, the second one only asks for it
+    Dex login with a code should succeed    u1
+    ${secret} =    Dex TOTP secret    u1
+    Should Not Be Empty    ${secret}
+    Dex login with a code should succeed    u1
+    ${again} =    Dex TOTP secret    u1
+    Should Be Equal    ${again}    ${secret}
+
+Check if the CryptPad image hides the two-factor block of SSO accounts
+    # A new CryptPad version can move the code the Containerfile patches
+    ${rc} =    Execute Command    runagent -m ${module_id} podman exec cryptpad-app grep -q "ApiConfig.sso.password === 0) { return void cb(false); }" www/settings/inner.js
+    ...    return_rc=True    return_stdout=False
+    Should Be Equal As Integers    ${rc}    0
+
+Check if Dex starts without a user domain while the one-time code is off
+    [Teardown]    Restore the module environment
+    # The kept Dex configuration must drop its mfa section with DEX_SESSIONS_ENABLED
+    Execute Command    runagent -m ${module_id} cp environment environment.robot
+    Execute Command    runagent -m ${module_id} sed -i -e 's/^USER_DOMAIN=.*/USER_DOMAIN=gone.test/' -e 's/^DEX_OTP=.*/DEX_OTP=no/' environment
+    ${rc} =    Execute Command    runagent -m ${module_id} cryptpad-apply-config
+    ...    return_rc=True    return_stdout=False
+    Should Be Equal As Integers    ${rc}    0
+    ${mfa} =    Execute Command    runagent -m ${module_id} grep -c '"mfa"' dex/config.yaml
+    Should Be Equal    ${mfa}    0
+    # Dex exits at once on a bad configuration, so a listening server means it read it
+    Wait Until Keyword Succeeds    60 seconds    5 seconds    Dex is listening
+
 Check if users can add a CryptPad password and invited accounts are allowed
     Configure cryptpad    cryptpad_password=true    local_accounts=true
     ${api} =    Served API config
