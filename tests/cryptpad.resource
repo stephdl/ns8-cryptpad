@@ -84,7 +84,8 @@ Served API config
 
 API config is served
     ${out} =    Execute Command    ${CURL} -f https://${TEST_HOST}/api/config
-    Should Contain    ${out}    enforceMFA
+    # enforceMFA shows only once a decree set it: wait on the registration decree instead
+    Should Contain    ${out}    "restrictRegistration": true
     RETURN    ${out}
 
 Restore the module environment
