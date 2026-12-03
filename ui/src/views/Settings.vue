@@ -221,95 +221,6 @@
       <cv-row>
         <cv-column>
           <cv-tile light>
-            <h4 class="mg-bottom-sm">{{ $t("settings.account_security") }}</h4>
-            <p class="section-description">
-              {{ $t("settings.account_security_description") }}
-            </p>
-            <NsToggle
-              value="otp"
-              :label="$t('settings.otp')"
-              v-model="isOtpEnabled"
-              :disabled="stillLoading"
-              class="mg-bottom"
-            >
-              <template #tooltip>
-                {{ $t("settings.otp_tooltip") }}
-              </template>
-              <template slot="text-left">{{
-                $t("settings.disabled")
-              }}</template>
-              <template slot="text-right">{{
-                $t("settings.enabled")
-              }}</template>
-            </NsToggle>
-            <NsToggle
-              value="cryptpad_password"
-              :label="$t('settings.cryptpad_password')"
-              v-model="isCryptpadPasswordEnabled"
-              :disabled="stillLoading"
-              class="mg-bottom"
-            >
-              <template #tooltip>
-                {{ $t("settings.cryptpad_password_tooltip") }}
-              </template>
-              <template slot="text-left">{{
-                $t("settings.disabled")
-              }}</template>
-              <template slot="text-right">{{
-                $t("settings.enabled")
-              }}</template>
-            </NsToggle>
-            <NsInlineNotification
-              v-if="isCryptpadPasswordEnabled"
-              kind="warning"
-              :title="$t('settings.cryptpad_password_warning_title')"
-              :description="
-                $t('settings.cryptpad_password_warning_description')
-              "
-              :showCloseButton="false"
-              class="maxwidth"
-            />
-            <!-- once set, a CryptPad password cannot be removed: say it before turning the option off -->
-            <NsInlineNotification
-              v-if="
-                isCryptpadPasswordCurrentlyEnabled && !isCryptpadPasswordEnabled
-              "
-              kind="info"
-              :title="$t('settings.cryptpad_password_off_title')"
-              :description="$t('settings.cryptpad_password_off_description')"
-              :showCloseButton="false"
-              class="maxwidth"
-            />
-            <NsToggle
-              value="local_accounts"
-              :label="$t('settings.local_accounts')"
-              v-model="isLocalAccountsEnabled"
-              :disabled="stillLoading"
-            >
-              <template #tooltip>
-                {{ $t("settings.local_accounts_tooltip") }}
-              </template>
-              <template slot="text-left">{{
-                $t("settings.disabled")
-              }}</template>
-              <template slot="text-right">{{
-                $t("settings.enabled")
-              }}</template>
-            </NsToggle>
-            <NsInlineNotification
-              v-if="isLocalAccountsEnabled"
-              kind="warning"
-              :title="$t('settings.local_accounts_warning_title')"
-              :description="$t('settings.local_accounts_warning_description')"
-              :showCloseButton="false"
-              class="maxwidth"
-            />
-          </cv-tile>
-        </cv-column>
-      </cv-row>
-      <cv-row>
-        <cv-column>
-          <cv-tile light>
             <h4 class="mg-bottom-sm">{{ $t("settings.administrators") }}</h4>
             <p class="section-description">
               {{ $t("settings.admin_keys_description") }}
@@ -401,42 +312,6 @@
         </cv-column>
       </cv-row>
     </cv-form>
-    <!-- separate form: resetting a code must not save the settings -->
-    <cv-row v-if="isOtpCurrentlyEnabled">
-      <cv-column>
-        <cv-tile light>
-          <h4 class="mg-bottom-sm">{{ $t("settings.reset_otp") }}</h4>
-          <p class="section-description">
-            {{ $t("settings.reset_otp_description") }}
-          </p>
-          <cv-form @submit.prevent="resetOtp">
-            <NsTextInput
-              :label="$t('settings.reset_otp_user')"
-              v-model.trim="resetOtpUser"
-              class="mg-bottom maxwidth"
-              :invalid-message="$t(error.user)"
-              :disabled="loading.resetOtp"
-              ref="user"
-            />
-            <NsInlineNotification
-              v-if="error.resetOtp"
-              kind="error"
-              :title="$t('action.reset-otp')"
-              :description="error.resetOtp"
-              :showCloseButton="false"
-              class="maxwidth"
-            />
-            <NsButton
-              kind="secondary"
-              :icon="Reset20"
-              :loading="loading.resetOtp"
-              :disabled="loading.resetOtp"
-              >{{ $t("settings.reset_otp_button") }}</NsButton
-            >
-          </cv-form>
-        </cv-tile>
-      </cv-column>
-    </cv-row>
   </cv-grid>
 </template>
 
@@ -486,19 +361,14 @@ export default {
       isOfficeEnabled: false,
       isGuestCreationEnabled: true,
       isGuestAccessEnabled: true,
-      isOtpEnabled: false,
-      isOtpCurrentlyEnabled: false,
-      isCryptpadPasswordEnabled: false,
-      isCryptpadPasswordCurrentlyEnabled: false,
-      isLocalAccountsEnabled: false,
-      resetOtpUser: "",
+      // set on the Security page, sent back unchanged so a save here keeps them
+      security: { otp: false, cryptpad_password: false, local_accounts: false },
       adminKeys: "",
       loading: {
         getConfiguration: false,
         configureModule: false,
         getStatus: false,
         listDomainGroups: false,
-        resetOtp: false,
       },
       error: {
         getConfiguration: "",
@@ -514,8 +384,6 @@ export default {
         guest_creation: "",
         guest_access: "",
         admin_keys: "",
-        resetOtp: "",
-        user: "",
       },
     };
   },
@@ -694,11 +562,11 @@ export default {
       this.isOfficeEnabled = config.office;
       this.isGuestCreationEnabled = config.guest_creation;
       this.isGuestAccessEnabled = config.guest_access;
-      this.isOtpEnabled = config.otp;
-      this.isOtpCurrentlyEnabled = config.otp;
-      this.isCryptpadPasswordEnabled = config.cryptpad_password;
-      this.isCryptpadPasswordCurrentlyEnabled = config.cryptpad_password;
-      this.isLocalAccountsEnabled = config.local_accounts;
+      this.security = {
+        otp: config.otp,
+        cryptpad_password: config.cryptpad_password,
+        local_accounts: config.local_accounts,
+      };
       this.adminKeys = config.admin_keys.join("\n");
       // NsComboBox does not refresh its selection when options change
       this.userDomainComboKey++;
@@ -834,9 +702,7 @@ export default {
             office: this.isOfficeEnabled,
             guest_creation: this.isGuestCreationEnabled,
             guest_access: this.isGuestAccessEnabled,
-            otp: this.isOtpEnabled,
-            cryptpad_password: this.isCryptpadPasswordEnabled,
-            local_accounts: this.isLocalAccountsEnabled,
+            ...this.security,
             admin_keys: this.adminKeys
               .split("\n")
               .map((key) => key.trim())
@@ -867,62 +733,6 @@ export default {
     configureModuleCompleted() {
       this.loading.configureModule = false;
       this.getConfiguration();
-    },
-    async resetOtp() {
-      this.error.resetOtp = "";
-      this.error.user = "";
-      if (!this.resetOtpUser) {
-        this.error.user = "common.required";
-        this.focusElement("user");
-        return;
-      }
-      this.loading.resetOtp = true;
-      const taskAction = "reset-otp";
-      const eventId = this.getUuid();
-      this.core.$root.$once(
-        `${taskAction}-aborted-${eventId}`,
-        this.resetOtpAborted
-      );
-      this.core.$root.$once(
-        `${taskAction}-validation-failed-${eventId}`,
-        this.resetOtpValidationFailed
-      );
-      this.core.$root.$once(
-        `${taskAction}-completed-${eventId}`,
-        this.resetOtpCompleted
-      );
-      const res = await to(
-        this.createModuleTaskForApp(this.instanceName, {
-          action: taskAction,
-          data: { user: this.resetOtpUser },
-          extra: {
-            title: this.$t("settings.reset_otp_task", {
-              user: this.resetOtpUser,
-            }),
-            eventId,
-          },
-        })
-      );
-      const err = res[0];
-      if (err) {
-        console.error(`error creating task ${taskAction}`, err);
-        this.error.resetOtp = this.getErrorMessage(err);
-        this.loading.resetOtp = false;
-      }
-    },
-    resetOtpAborted(taskResult, taskContext) {
-      console.error(`${taskContext.action} aborted`, taskResult);
-      this.error.resetOtp = this.$t("error.generic_error");
-      this.loading.resetOtp = false;
-    },
-    resetOtpValidationFailed(validationErrors) {
-      this.loading.resetOtp = false;
-      this.error.user = "settings." + validationErrors[0].error;
-      this.focusElement("user");
-    },
-    resetOtpCompleted() {
-      this.loading.resetOtp = false;
-      this.resetOtpUser = "";
     },
   },
 };
