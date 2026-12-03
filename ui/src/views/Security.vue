@@ -38,7 +38,7 @@
           <p class="section-description">
             {{ $t("security.otp_description") }}
           </p>
-          <cv-form @submit.prevent="configureModule">
+          <cv-form @submit.prevent="configureModule('otp')">
             <NsToggle
               value="otp"
               :label="$t('security.otp')"
@@ -53,10 +53,18 @@
                 $t("settings.enabled")
               }}</template>
             </NsToggle>
+            <NsInlineNotification
+              v-if="error.configureModule && savingBlock === 'otp'"
+              kind="error"
+              :title="$t('action.configure-module')"
+              :description="error.configureModule"
+              :showCloseButton="false"
+              class="maxwidth"
+            />
             <NsButton
               kind="primary"
               :icon="Save20"
-              :loading="loading.configureModule"
+              :loading="loading.configureModule && savingBlock === 'otp'"
               :disabled="isFormDisabled"
               >{{ $t("settings.save") }}</NsButton
             >
@@ -107,7 +115,7 @@
           <p class="section-description">
             {{ $t("security.accounts_description") }}
           </p>
-          <cv-form @submit.prevent="configureModule">
+          <cv-form @submit.prevent="configureModule('accounts')">
             <NsToggle
               value="cryptpad_password"
               :label="$t('security.cryptpad_password')"
@@ -170,7 +178,7 @@
               class="maxwidth"
             />
             <NsInlineNotification
-              v-if="error.configureModule"
+              v-if="error.configureModule && savingBlock === 'accounts'"
               kind="error"
               :title="$t('action.configure-module')"
               :description="error.configureModule"
@@ -180,7 +188,7 @@
             <NsButton
               kind="primary"
               :icon="Save20"
-              :loading="loading.configureModule"
+              :loading="loading.configureModule && savingBlock === 'accounts'"
               :disabled="isFormDisabled"
               >{{ $t("settings.save") }}</NsButton
             >
@@ -226,6 +234,7 @@ export default {
       isCryptpadPasswordEnabled: false,
       isLocalAccountsEnabled: false,
       resetOtpUser: "",
+      savingBlock: "",
       loading: {
         getConfiguration: false,
         configureModule: false,
@@ -308,7 +317,8 @@ export default {
       this.isLocalAccountsEnabled = this.config.local_accounts;
       this.loading.getConfiguration = false;
     },
-    async configureModule() {
+    async configureModule(block) {
+      this.savingBlock = block;
       this.error.configureModule = "";
       this.loading.configureModule = true;
       const taskAction = "configure-module";
@@ -339,9 +349,15 @@ export default {
             guest_creation: c.guest_creation,
             guest_access: c.guest_access,
             admin_keys: c.admin_keys,
-            otp: this.isOtpEnabled,
-            cryptpad_password: this.isCryptpadPasswordEnabled,
-            local_accounts: this.isLocalAccountsEnabled,
+            otp: block === "otp" ? this.isOtpEnabled : c.otp,
+            cryptpad_password:
+              block === "accounts"
+                ? this.isCryptpadPasswordEnabled
+                : c.cryptpad_password,
+            local_accounts:
+              block === "accounts"
+                ? this.isLocalAccountsEnabled
+                : c.local_accounts,
           },
           extra: {
             title: this.$t("settings.instance_configuration", {
@@ -424,7 +440,9 @@ export default {
     },
     resetOtpValidationFailed(validationErrors) {
       this.loading.resetOtp = false;
-      this.error.user = "security." + validationErrors[0].error;
+      const key = "security." + validationErrors[0].error;
+      // schema errors such as an empty name have no message of their own
+      this.error.user = this.$te(key) ? key : "error.generic_error";
       this.focusElement("user");
     },
     resetOtpCompleted() {
