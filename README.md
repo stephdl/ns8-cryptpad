@@ -67,7 +67,7 @@ together. In `configure-module` they are the optional booleans `otp`, `cryptpad_
 | Option | What it does | If the password or phone is lost |
 | --- | --- | --- |
 | One-time code | Dex asks for a code from an authenticator app after the directory password. The QR code shows at the next sign-in. | Reset the code on the **Security** page. Documents are kept. |
-| CryptPad password | Users of the user domain may add a CryptPad password in CryptPad **Settings**, **Security & Privacy**, with "Current password" left empty. The server can then no longer read their documents. | A lost CryptPad password loses the documents. Nobody can reset it. |
+| CryptPad password | Users of the user domain may add a CryptPad password: new users are offered it at their first sign-in, existing users set it in CryptPad **Settings**, **Security & Privacy**, with "Current password" left empty. The server can then no longer read their documents. | A lost CryptPad password loses the documents. Nobody can reset it. |
 | Invited accounts | A CryptPad administrator creates single-use invitation links in **Administration**, **User directory**, for people outside the user domain. Open registration stays closed. | A lost password loses the documents. |
 
 There are two kinds of two-factor authentication, with two codes in the authenticator app:
@@ -78,7 +78,7 @@ There are two kinds of two-factor authentication, with two codes in the authenti
 - **CryptPad two-factor**: turned on by each user in CryptPad **Settings**, **Security &
   Privacy**. It asks for the CryptPad password, so it suits invited accounts. With **CryptPad
   password** off, it is hidden for accounts of the user domain. With it on, they see it, but
-  must set their CryptPad password first, or it answers "wrong username or password".
+  must set their CryptPad password first, or it answers "Invalid username or password".
 
 A user of the user domain who has a CryptPad password can turn on both: they then enter the
 Dex code at the sign-in page and the CryptPad code after their CryptPad password. The Dex code

@@ -142,10 +142,15 @@ the codes already set up.
 
 ### CryptPad password
 
-With **CryptPad password** on, each user of the user domain can add a CryptPad password in
-CryptPad **Settings**, **Security & Privacy**, **Change your password**. They leave "Current
-password" empty. From then on, CryptPad asks for it after Dex, and the server can no longer
-rebuild the keys of the account.
+With **CryptPad password** on, each user of the user domain can add a CryptPad password:
+
+- At their first sign-in, CryptPad offers it right after Dex: "Add a CryptPad password for
+  extra security or leave empty and continue". Leaving it empty keeps the account as before.
+- Users who already have an account, or left it empty, set it later in CryptPad **Settings**,
+  **Security & Privacy**, **Change your password**, with "Current password" left empty.
+
+From then on, CryptPad asks for it after Dex, and the server can no longer rebuild the keys of
+the account.
 
 - A lost CryptPad password loses the documents. Nobody can reset it, and a directory password
   reset does not help.
@@ -176,7 +181,7 @@ from `https://<host>/login/#standard-login`.
 CryptPad has its own two-factor authentication, which asks for the CryptPad password. While
 **CryptPad password** is off, accounts of the user domain have none, so the block is hidden for
 them. While it is on, CryptPad shows the block to every account: users of the user domain must
-set their CryptPad password before they turn on two-factor, or it answers "wrong username or
+set their CryptPad password before they turn on two-factor, or it answers "Invalid username or
 password".
 
 A user of the user domain with a CryptPad password can turn on both the one-time code of Dex
@@ -271,7 +276,7 @@ nobody in. A removed user domain also blocks every sign-in: pick a new one in Se
 **Let's Encrypt fails with `NXDOMAIN` although the record exists.** Public resolvers still
 cache the old answer. Wait 30 minutes after the last failed save, then save once.
 
-**A user gets "wrong username or password" when turning on two-factor authentication in
+**A user gets "Invalid username or password" when turning on two-factor authentication in
 CryptPad.** That block asks for the CryptPad password. Accounts of the user domain have none
 unless **CryptPad password** is on and they set one. Use the one-time code instead, or let
 them set a CryptPad password first. The block is hidden for them while **CryptPad password**

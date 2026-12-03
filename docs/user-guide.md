@@ -30,9 +30,10 @@ Your administrator can let you add a CryptPad password. Without it, the server k
 of your account, so the server operator could technically read your documents. With it, only
 you can.
 
-To add it, open **Settings**, **Security & Privacy**, **Change your password**. Leave "Current
-password" empty and type the new password twice. From then on, CryptPad asks for it after the
-sign-in page of your company.
+At your first sign-in, CryptPad offers it right away: type it twice, or leave it empty and
+continue. To add it later, open **Settings**, **Security & Privacy**, **Change your password**.
+Leave "Current password" empty and type the new password twice. From then on, CryptPad asks for
+it after the sign-in page of your company.
 
 Keep it safe. Nobody can reset it. If you lose it, you lose your documents. You can then also
 turn on the CryptPad two-factor authentication on the same page. If your administrator also
