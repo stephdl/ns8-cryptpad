@@ -38,6 +38,8 @@ json.dump({
     "guest_creation": os.getenv("CRYPTPAD_GUEST_CREATION") == "yes",
     "guest_access": os.getenv("CRYPTPAD_GUEST_ACCESS") == "yes",
     "otp": os.getenv("DEX_OTP") == "yes",
+    "cryptpad_password": os.getenv("CRYPTPAD_PASSWORD") == "yes",
+    "local_accounts": os.getenv("CRYPTPAD_LOCAL_ACCOUNTS") == "yes",
     "admin_keys": os.getenv("ADMIN_KEYS", "").split(),
     # A clone keeps the host names of its source but has no route yet
     "has_route": bool(main_route),

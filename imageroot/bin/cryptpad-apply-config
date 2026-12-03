@@ -247,10 +247,13 @@ OID.custom.setHttpOptionsDefaults({{
 
 module.exports = {{
     enabled: true,
-    // SSO only: the server keeps the key seed of each account, so a
-    // password reset in the user domain keeps the documents
-    enforced: true,
-    cpPassword: false,
+    // The server keeps the key seed of each SSO account, so a password reset
+    // in the user domain keeps the documents. When enforced is false, the
+    // password form is shown for accounts made from invitation links.
+    enforced: {enforced},
+    // An SSO account may add a CryptPad password: the server then cannot
+    // rebuild its keys. Once set, it stays even if this goes back to false.
+    cpPassword: {cp_password},
     forceCpPassword: false,
     list: [{{
         name: {name},
@@ -323,6 +326,8 @@ def main():
         no_access="true" if env.get("CRYPTPAD_GUEST_ACCESS", "yes") == "no" else "false"))
     cp_changed |= write_file("cryptpad/sso.js", SSO_CONFIG.format(
         verify="true" if env.get("TRAEFIK_LETS_ENCRYPT") == "True" else "false",
+        enforced="false" if env.get("CRYPTPAD_LOCAL_ACCOUNTS") == "yes" else "true",
+        cp_password="true" if env.get("CRYPTPAD_PASSWORD") == "yes" else "false",
         name=json.dumps(domain_name), issuer=json.dumps(f"https://{host}/dex")))
 
     # try-restart: configure-module starts the services itself afterwards
