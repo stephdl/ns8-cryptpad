@@ -16,8 +16,9 @@ ${CURL}    curl -s -k --max-time 20 --resolve ${TEST_HOST}:443:127.0.0.1 --resol
 *** Keywords ***
 Configure cryptpad
     [Arguments]    ${access_group}=    ${guest_creation}=true    ${guest_access}=true
+    ...    ${otp}=false    ${cryptpad_password}=false    ${local_accounts}=false
     Run task    module/${module_id}/configure-module
-    ...    {"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"${user_domain}","access_group":"${access_group}","office":false,"guest_creation":${guest_creation},"guest_access":${guest_access}}
+    ...    {"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"${user_domain}","access_group":"${access_group}","office":false,"guest_creation":${guest_creation},"guest_access":${guest_access},"otp":${otp},"cryptpad_password":${cryptpad_password},"local_accounts":${local_accounts}}
 
 Get configuration
     ${config} =    Run task    module/${module_id}/get-configuration    {}
@@ -54,6 +55,55 @@ Dex login should fail
     [Arguments]    ${user}    ${pass}=${password}
     ${out} =    Dex login    ${user}    ${pass}
     Should Not Contain    ${out}    /ssoauth?code=
+
+Dex login should ask for a code
+    [Arguments]    ${user}
+    ${out} =    Dex login    ${user}
+    Should Contain    ${out}    /dex/mfa/totp
+
+Dex login with a code should succeed
+    [Documentation]    Answer the one-time code page with the code computed from the user secret.
+    [Arguments]    ${user}
+    Put File    ${CURDIR}/dex-login.sh    /tmp/dex-login.sh    mode=0700
+    ${out} =    Execute Command    /tmp/dex-login.sh ${TEST_HOST} ${user} '${password}' ${module_id}
+    Should Start With    ${out}    https://${TEST_HOST}/ssoauth?code=
+
+Dex TOTP secret
+    [Documentation]    Return the TOTP secret URI of a user, empty when none is set up.
+    [Arguments]    ${user}
+    ${secrets} =    Dex MFA secrets    ${user}
+    ${data} =    Evaluate    json.loads($secrets or '{}')    modules=json
+    IF    'totp' not in $data    RETURN    ${EMPTY}
+    Should Be True    ${data}[totp][confirmed]    the one-time code of ${user} is not confirmed
+    RETURN    ${data}[totp][secret]
+
+Served API config
+    # configure-module restarts CryptPad, Traefik answers Bad Gateway meanwhile
+    ${out} =    Wait Until Keyword Succeeds    180 seconds    5 seconds    API config is served
+    RETURN    ${out}
+
+API config is served
+    ${out} =    Execute Command    ${CURL} -f https://${TEST_HOST}/api/config
+    # enforceMFA shows only once a decree set it: wait on the registration decree instead
+    Should Contain    ${out}    "restrictRegistration": true
+    RETURN    ${out}
+
+Restore the module environment
+    Execute Command    runagent -m ${module_id} mv environment.robot environment
+    Configure cryptpad
+
+Dex is listening
+    # Only the logs of the running container: an older start may have listened too
+    ${out} =    Execute Command    runagent -m ${module_id} sh -c 'podman logs dex-app 2>&1'
+    Should Contain    ${out}    listening on
+    Should Not Contain    ${out}    level=ERROR
+
+Dex MFA secrets
+    [Arguments]    ${user}
+    ${path} =    Volume path    dex-data
+    # Dex writes the column as a blob, the reset action as text
+    ${out} =    Execute Command    runagent -m ${module_id} podman unshare python3 -I -c 'import sqlite3,sys; v = sqlite3.connect(sys.argv[1] + "/dex.db").execute("select mfa_secrets from user_identity where user_id = ?", (sys.argv[2],)).fetchone()[0]; print(v.decode() if isinstance(v, bytes) else v)' ${path} ${user}
+    RETURN    ${out.strip()}
 
 App config is served
     ${out} =    Execute Command    ${CURL} -f https://${TEST_HOST}/customize/application_config.js

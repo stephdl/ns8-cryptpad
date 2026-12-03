@@ -1,0 +1,22 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Reset the one-time code of a user",
+    "$id": "http://nethserver.org/json-schema/task/input/cryptpad/reset-otp",
+    "description": "Forget the authenticator app of a user. Dex shows a new QR code at the next sign-in.",
+    "examples": [
+        {
+            "user": "alice"
+        }
+    ],
+    "type": "object",
+    "required": [
+        "user"
+    ],
+    "properties": {
+        "user": {
+            "type": "string",
+            "description": "Login name of the user in the user domain",
+            "minLength": 1
+        }
+    }
+}

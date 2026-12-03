@@ -82,6 +82,33 @@
     "admin_keys_helper": "Une clé par ligne",
     "invalid_admin_key": "Ce n'est pas une clé publique de signature CryptPad"
   },
+  "security": {
+    "title": "Sécurité",
+    "not_configured_title": "CryptPad n'est pas encore configuré",
+    "not_configured_description": "Renseignez d'abord les noms d'hôte et le domaine utilisateur dans les Paramètres.",
+    "go_to_settings": "Aller aux Paramètres",
+    "otp_title": "Code à usage unique",
+    "otp_description": "Après le mot de passe de l'annuaire, les utilisateurs du domaine saisissent un code à 6 chiffres d'une application d'authentification sur leur téléphone. À la prochaine connexion, ils scannent un QR code pour la configurer. Ce code est géré par la page de connexion, pas par CryptPad.",
+    "otp": "Demander un code à usage unique",
+    "reset_otp": "Réinitialiser un code à usage unique",
+    "reset_otp_description": "Quand un utilisateur perd son téléphone ou son application d'authentification, réinitialisez son code ici. Un nouveau QR code s'affiche à sa prochaine connexion. Cela ne touche pas l'authentification à deux facteurs de CryptPad des comptes invités.",
+    "reset_otp_user": "Identifiant de l'utilisateur",
+    "reset_otp_button": "Réinitialiser",
+    "reset_otp_task": "Réinitialiser le code à usage unique de {user}",
+    "otp_user_not_found": "Cet utilisateur ne s'est jamais connecté à CryptPad",
+    "accounts_title": "Comptes CryptPad",
+    "accounts_description": "Par défaut, le serveur garde les clés de chaque compte : une réinitialisation du mot de passe dans l'annuaire conserve les documents, mais l'opérateur du serveur pourrait techniquement les lire.",
+    "cryptpad_password": "Mot de passe CryptPad",
+    "cryptpad_password_tooltip": "Les utilisateurs du domaine peuvent ajouter un mot de passe CryptPad dans Settings, Security & Privacy. Sans lui, le serveur garde les clés de leur compte. Avec lui, seul l'utilisateur peut déchiffrer ses documents, et l'authentification à deux facteurs de CryptPad devient disponible. Les utilisateurs doivent définir le mot de passe avant d'activer la double authentification.",
+    "cryptpad_password_warning_title": "Un mot de passe CryptPad perdu fait perdre les documents",
+    "cryptpad_password_warning_description": "Personne ne peut réinitialiser un mot de passe CryptPad, pas même un administrateur. Réinitialiser le mot de passe de l'annuaire n'y change rien.",
+    "cryptpad_password_off_title": "Les mots de passe CryptPad existants restent",
+    "cryptpad_password_off_description": "Les utilisateurs qui ont déjà défini un mot de passe CryptPad le gardent et doivent toujours le saisir. Seuls les nouveaux utilisateurs sont concernés.",
+    "local_accounts": "Comptes invités",
+    "local_accounts_tooltip": "Les administrateurs CryptPad peuvent créer des comptes pour des personnes hors du domaine utilisateur. Dans CryptPad, allez dans Administration, User directory, et créez un lien d'invitation. Chaque lien crée un seul compte. CryptPad n'envoie pas d'e-mail : envoyez le lien vous-même.",
+    "local_accounts_warning_title": "Les comptes invités ont leur propre mot de passe",
+    "local_accounts_warning_description": "Si une personne invitée perd son mot de passe, ses documents sont perdus. Elle protège son compte avec l'authentification à deux facteurs de CryptPad, pas avec le code à usage unique du domaine utilisateur."
+  },
   "about": {
     "title": "À propos"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Lister les sauvegardes",
     "list-installed-modules": "Lister les modules installés",
     "list-domain-groups": "Lister les groupes du domaine",
-    "restart-module": "Redémarrer le module"
+    "restart-module": "Redémarrer le module",
+    "reset-otp": "Réinitialiser le code à usage unique"
   },
   "error": {
     "error": "Erreur",

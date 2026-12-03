@@ -29,6 +29,13 @@
         <span>{{ $t("settings.title") }}</span>
       </cv-side-nav-link>
       <cv-side-nav-link
+        @click="goToAppPage(instanceName, 'security')"
+        :class="{ 'current-page': isLinkActive('security') }"
+      >
+        <template v-slot:nav-icon><Locked20 /></template>
+        <span>{{ $t("security.title") }}</span>
+      </cv-side-nav-link>
+      <cv-side-nav-link
         @click="goToAppPage(instanceName, 'about')"
         :class="{ 'current-page': isLinkActive('about') }"
       >
@@ -41,6 +48,7 @@
 
 <script>
 import Settings20 from "@carbon/icons-vue/es/settings/20";
+import Locked20 from "@carbon/icons-vue/es/locked/20";
 import Information20 from "@carbon/icons-vue/es/information/20";
 import Activity20 from "@carbon/icons-vue/es/activity/20";
 import { mapState } from "vuex";
@@ -50,6 +58,7 @@ export default {
   name: "AppSideMenuContent",
   components: {
     Settings20,
+    Locked20,
     Information20,
     Activity20,
   },

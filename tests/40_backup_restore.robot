@@ -9,9 +9,15 @@ The restore has run
 
 *** Test Cases ***
 Record the instance before the backup
-    Configure cryptpad    access_group=g1    guest_creation=false
+    Configure cryptpad    access_group=g1    guest_creation=false    otp=true
+    # u1 sets up a one-time code: the restore must keep it, or anyone with the
+    # password could set up their own
+    Wait Until Keyword Succeeds    60 seconds    5 seconds    Dex login with a code should succeed    u1
+    ${totp} =    Dex TOTP secret    u1
+    Should Not Be Empty    ${totp}
+    Set Suite Variable    ${totp_secret}    ${totp}
     Write marker    datastore    robot
-    # The README says these two are left out of the backup
+    # dex-data holds the one-time code secrets and is backed up, customize is not
     Write marker    dex-data    robot
     Write marker    customize    robot
     ${secret} =    OIDC secret checksum
@@ -67,6 +73,7 @@ Check if the settings survive the restore
     Should Be Equal    ${config}[host]    ${TEST_HOST}
     Should Be Equal    ${config}[access_group]    g1
     Should Not Be True    ${config}[guest_creation]
+    Should Be True    ${config}[otp]
     Should Not Be True    ${config}[lets_encrypt]
     Should Be True    ${config}[has_route]
 
@@ -76,11 +83,13 @@ Check if the documents and the OIDC secret survive the restore
     Should Be Equal    ${secret}    ${secret_sum}
     ${out} =    Read marker    datastore
     Should Be Equal    ${out}    robot
+    ${totp} =    Dex TOTP secret    u1
+    Should Be Equal    ${totp}    ${totp_secret}
 
-Check if Dex sessions and the rebuilt files are left out of the backup
+Check if the one-time code secrets are kept and the rebuilt files are left out
     [Setup]    The restore has run
     ${out} =    Read marker    dex-data
-    Should Not Contain    ${out}    robot
+    Should Be Equal    ${out}    robot
     ${out} =    Read marker    customize
     Should Not Contain    ${out}    robot
 
@@ -88,7 +97,7 @@ Check if the restored instance runs and signs in
     [Setup]    The restore has run
     Wait Until Keyword Succeeds    120 seconds    5 seconds    Containers are running
     Wait Until Keyword Succeeds    180 seconds    5 seconds    CryptPad answers on both hosts
-    Dex login should succeed    u1
+    Dex login with a code should succeed    u1
     Dex login should fail    u2
 
 Remove the test backup

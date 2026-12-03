@@ -82,6 +82,33 @@
     "admin_keys_helper": "Uma chave por linha",
     "invalid_admin_key": "Esta não é uma chave pública de assinatura do CryptPad"
   },
+  "security": {
+    "title": "Segurança",
+    "not_configured_title": "O CryptPad ainda não está configurado",
+    "not_configured_description": "Preencha primeiro os nomes de anfitrião e o domínio de utilizadores nas Definições.",
+    "go_to_settings": "Ir para as Definições",
+    "otp_title": "Código de utilização única",
+    "otp_description": "Após a palavra-passe do diretório, os utilizadores do domínio introduzem um código de 6 dígitos de uma aplicação de autenticação no telemóvel. No próximo início de sessão leem um código QR para a configurar. Este código é gerido pela página de início de sessão, não pelo CryptPad.",
+    "otp": "Pedir um código de utilização única",
+    "reset_otp": "Repor um código de utilização única",
+    "reset_otp_description": "Quando um utilizador perde o telemóvel ou a aplicação de autenticação, reponha aqui o seu código. No próximo início de sessão é mostrado um novo código QR. Não afeta a autenticação de dois fatores do CryptPad das contas convidadas.",
+    "reset_otp_user": "Nome de início de sessão do utilizador",
+    "reset_otp_button": "Repor",
+    "reset_otp_task": "Repor o código de utilização única de {user}",
+    "otp_user_not_found": "Este utilizador nunca iniciou sessão no CryptPad",
+    "accounts_title": "Contas do CryptPad",
+    "accounts_description": "Por omissão o servidor guarda as chaves de cada conta: repor a palavra-passe no diretório mantém os documentos, mas o operador do servidor poderia tecnicamente lê-los.",
+    "cryptpad_password": "Palavra-passe do CryptPad",
+    "cryptpad_password_tooltip": "Os utilizadores do domínio podem adicionar uma palavra-passe do CryptPad em Settings, Security & Privacy. Sem ela, o servidor guarda as chaves da conta. Com ela, só o utilizador pode decifrar os seus documentos, e a autenticação de dois fatores do CryptPad fica disponível. Os utilizadores têm de definir a palavra-passe antes de ativar a autenticação de dois fatores.",
+    "cryptpad_password_warning_title": "Perder a palavra-passe do CryptPad faz perder os documentos",
+    "cryptpad_password_warning_description": "Ninguém pode repor uma palavra-passe do CryptPad, nem mesmo um administrador. Repor a palavra-passe do diretório não ajuda.",
+    "cryptpad_password_off_title": "As palavras-passe do CryptPad existentes mantêm-se",
+    "cryptpad_password_off_description": "Os utilizadores que já definiram uma palavra-passe do CryptPad mantêm-na e têm de continuar a introduzi-la. Só os novos utilizadores são afetados.",
+    "local_accounts": "Contas convidadas",
+    "local_accounts_tooltip": "Os administradores do CryptPad podem criar contas para pessoas fora do domínio de utilizadores. No CryptPad, vá a Administration, User directory, e crie uma ligação de convite. Cada ligação cria uma só conta. O CryptPad não envia emails: envie a ligação você mesmo.",
+    "local_accounts_warning_title": "As contas convidadas têm a sua própria palavra-passe",
+    "local_accounts_warning_description": "Se uma pessoa convidada perder a palavra-passe, os documentos perdem-se. Protege a conta com a autenticação de dois fatores do CryptPad, não com o código de utilização única do domínio de utilizadores."
+  },
   "about": {
     "title": "Acerca de"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Listar as cópias de segurança",
     "list-installed-modules": "Listar os módulos instalados",
     "list-domain-groups": "Listar os grupos do domínio",
-    "restart-module": "Reiniciar o módulo"
+    "restart-module": "Reiniciar o módulo",
+    "reset-otp": "Repor código de utilização única"
   },
   "error": {
     "error": "Erro",

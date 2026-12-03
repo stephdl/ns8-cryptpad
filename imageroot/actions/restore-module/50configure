@@ -30,6 +30,9 @@ configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='conf
     "office": renv.get("CRYPTPAD_OFFICE") == "yes",
     "guest_creation": renv.get("CRYPTPAD_GUEST_CREATION") == "yes",
     "guest_access": renv.get("CRYPTPAD_GUEST_ACCESS") == "yes",
+    "otp": renv.get("DEX_OTP") == "yes",
+    "cryptpad_password": renv.get("CRYPTPAD_PASSWORD") == "yes",
+    "local_accounts": renv.get("CRYPTPAD_LOCAL_ACCOUNTS") == "yes",
     "admin_keys": renv.get("ADMIN_KEYS", "").split(),
     "replace": bool(request.get("replace")),
 })

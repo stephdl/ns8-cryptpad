@@ -73,8 +73,8 @@ happens, wait, or pick a new host name that nobody has looked up yet.
 | Access group | Optional. Only members of this group can sign in. Empty lets every user of the domain in. |
 | Office editors | Download the Euro-Office editors. This accepts the Euro-Office and ONLYOFFICE licenses. |
 | Administrator public keys | CryptPad accounts that get the admin panel, one key per line. |
-| Advanced, Guest access | People who are not signed in can open shared documents. |
-| Advanced, Guests can create documents | People who are not signed in can create documents. |
+| Guest access | People who are not signed in can open shared documents. See [Guests](#guests). |
+| Guests can create documents | People who are not signed in can create documents. |
 
 Browsers need a trusted certificate on both names. CryptPad opens its websocket from a shared
 worker, and Chrome does not apply a certificate exception there: with a self-signed
@@ -96,7 +96,7 @@ By default, anyone who can reach the main host can create documents without sign
 CryptPad stores them on the server, encrypted, and keeps the key in the link and in the
 browser. A document that no account keeps is deleted after 90 days without activity.
 
-Two options in **Advanced** limit this:
+Two options under **Authentication** limit this:
 
 - **Guests can create documents** off: people who are not signed in cannot create documents
   or keep them in their browser drive. They can still open and edit documents shared with
@@ -110,6 +110,103 @@ change.
 
 The CryptPad admin panel does not have these options. The module writes them in
 `/cryptpad/customize/application_config.js`.
+
+## Account security
+
+The **Security** page of the module holds these options. Each block has its own **Save**
+button, and saving keeps the fields of the Settings page as they are.
+
+Users of the user domain sign in through Dex with their directory password. The email
+attribute is not needed: Dex builds an address from the display name and the domain.
+
+By default, the server keeps a key seed for each account. A password reset in the directory
+keeps the documents, but the operator of the server can technically read them. The options
+below change this.
+
+### One-time code
+
+With **Ask for a one-time code** on, Dex asks for a code from an authenticator app (Aegis, FreeOTP,
+Google Authenticator...) after the directory password. At the next sign-in, each user scans a
+QR code and enters a first code. The app shows the entry as `CryptPad <host>`.
+
+When a user loses the app, enter their login name in **Reset a one-time code** on the Security page,
+or run the command below. This only resets the one-time code of Dex. It does not touch the
+CryptPad two-factor authentication of invited accounts:
+
+```sh
+api-cli run module/cryptpad1/reset-otp --data '{"user": "alice"}'
+```
+
+The user scans a new QR code at the next sign-in. Turning the option off and on again keeps
+the codes already set up.
+
+### CryptPad password
+
+With **CryptPad password** on, each user of the user domain can add a CryptPad password:
+
+- At their first sign-in, CryptPad offers it right after Dex: "Add a CryptPad password for
+  extra security or leave empty and continue". Leaving it empty keeps the account as before.
+- Users who already have an account, or left it empty, set it later in CryptPad **Settings**,
+  **Security & Privacy**, **Change your password**, with "Current password" left empty.
+
+From then on, CryptPad asks for it after Dex, and the server can no longer rebuild the keys of
+the account.
+
+- A lost CryptPad password loses the documents. Nobody can reset it, and a directory password
+  reset does not help.
+- The password is optional and per user. Accounts that do not set one keep working as before.
+- Turning the option off does not remove the passwords already set. Those users keep entering
+  it, and can no longer change it.
+- Users with a CryptPad password can also turn on the CryptPad two-factor authentication.
+
+### Invited accounts
+
+With **Invited accounts** on, the CryptPad sign-in page shows the user name and password form
+next to the user domain button. Registration stays closed: only invitation links create
+accounts.
+
+1. A CryptPad administrator opens **Administration**, **User directory**.
+2. They fill a name and click **Create invitation link**.
+3. They send the link through any channel. CryptPad does not send emails.
+
+Each link creates one account. The invited person picks a user name and a password. A lost
+password loses the documents. They protect their account with the CryptPad two-factor
+authentication in **Settings**, **Security & Privacy**.
+
+Turning the option off hides the form. Invited accounts keep their data and can still sign in
+from `https://<host>/login/#standard-login`.
+
+### CryptPad two-factor authentication
+
+CryptPad has its own two-factor authentication, which asks for the CryptPad password. While
+**CryptPad password** is off, accounts of the user domain have none, so the block is hidden for
+them. While it is on, CryptPad shows the block to every account: users of the user domain must
+set their CryptPad password before they turn on two-factor, or it answers "Invalid username or
+password".
+
+A user of the user domain with a CryptPad password can turn on both the one-time code of Dex
+and the CryptPad two-factor. They then enter two codes: the Dex one at the sign-in page, the
+CryptPad one after their CryptPad password. Their app shows two entries.
+
+When a user loses their app, CryptPad turns two-factor off in two ways, tested on CryptPad
+2026.10:
+
+1. With the recovery code CryptPad showed once at setup: the user opens
+   `https://<host>/recovery/`, enters their user name and password, pastes the recovery code
+   and clicks **Disable 2FA**. They land on their drive.
+2. Without it: on the same page, the user clicks **Forgot recovery code**. CryptPad shows a
+   signed text that starts with `"intent": "Disable TOTP"`. The user sends it to a CryptPad
+   administrator, who opens **Administration**, **Database**, pastes it in **2FA Recovery** and
+   clicks **Disable 2FA for this account**. The report must say "Signature verification
+   success: true". Then click **Disable**, and **Are you sure?** within 3 seconds, or the
+   button comes back and nothing happens. CryptPad shows **Success**.
+
+`reset-otp` does not touch any of this: it only clears the one-time code of Dex.
+
+The CryptPad admin panel can force it on every account. That would lock out the accounts of
+the user domain without a CryptPad password, administrators included. The module hides this
+switch. If it was set anyway, the module cancels it at the next start of CryptPad: restart
+the module from the Status page.
 
 ## CryptPad administrators
 
@@ -178,3 +275,30 @@ nobody in. A removed user domain also blocks every sign-in: pick a new one in Se
 
 **Let's Encrypt fails with `NXDOMAIN` although the record exists.** Public resolvers still
 cache the old answer. Wait 30 minutes after the last failed save, then save once.
+
+**A user gets "Invalid username or password" when turning on two-factor authentication in
+CryptPad.** That block asks for the CryptPad password. Accounts of the user domain have none
+unless **CryptPad password** is on and they set one. Use the one-time code instead, or let
+them set a CryptPad password first. The block is hidden for them while **CryptPad password**
+is off, and shown while it is on.
+
+**A user lost their authenticator app.** For the one-time code of the user domain, use
+**Reset a one-time code** on the Security page. For the CryptPad two-factor authentication, see
+[CryptPad two-factor authentication](#cryptpad-two-factor-authentication): the user goes to
+`/recovery/`, with their recovery code or with the text an administrator pastes in
+**Administration**, **Database**, **2FA Recovery**.
+
+**The Disable button of 2FA Recovery does nothing.** It asks **Are you sure?** for 3 seconds
+only. Click it again within that time.
+
+**Everyone is asked to set up two-factor authentication and nobody can go further.** Two-factor
+was forced for every account from the CryptPad admin panel. Restart the module from the Status
+page: the module cancels it at start.
+
+**`reset-otp` answers "This user never signed in to CryptPad".** Dex knows the user only after
+a first sign-in, and the name must be the login name (`uid` or `sAMAccountName`), with the
+same case. There is nothing to reset.
+
+**A user forgot their CryptPad password, or an invited person forgot theirs.** Nobody can
+recover the documents. Documents they shared with others stay available to those people, who
+can share them again with a new account.

@@ -16,6 +16,9 @@
             "office": false,
             "guest_creation": true,
             "guest_access": true,
+            "otp": false,
+            "cryptpad_password": false,
+            "local_accounts": false,
             "has_route": true,
             "admin_keys": []
         }
@@ -31,6 +34,9 @@
         "office",
         "guest_creation",
         "guest_access",
+        "otp",
+        "cryptpad_password",
+        "local_accounts",
         "has_route",
         "admin_keys"
     ],
@@ -63,6 +69,15 @@
             "type": "boolean"
         },
         "guest_access": {
+            "type": "boolean"
+        },
+        "otp": {
+            "type": "boolean"
+        },
+        "cryptpad_password": {
+            "type": "boolean"
+        },
+        "local_accounts": {
             "type": "boolean"
         },
         "has_route": {

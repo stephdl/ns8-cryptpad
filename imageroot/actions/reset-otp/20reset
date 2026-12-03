@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+import sys
+import json
+import subprocess
+import agent
+
+data = json.load(sys.stdin)
+user = data["user"]
+
+# Same connector id as cryptpad-apply-config
+CONNECTOR_ID = "ldap"
+
+# The Dex image has no API client, and its gRPC API is off: clear the
+# secrets in its database. Dex reads them at each sign-in.
+RESET = """
+import sqlite3, sys
+db = sqlite3.connect(sys.argv[1] + "/dex.db", timeout=10)
+cur = db.execute("UPDATE user_identity SET mfa_secrets = '{}' WHERE user_id = ? AND connector_id = ?",
+    (sys.argv[2], sys.argv[3]))
+db.commit()
+print(cur.rowcount)
+"""
+
+def volume_inspect(fmt):
+    return subprocess.run(["podman", "volume", "inspect", "--format", fmt, "dex-data"],
+        capture_output=True, text=True, check=True).stdout.strip()
+
+# A volume on an additional disk keeps its data at the device path
+path = volume_inspect('{{index .Options "device"}}') or volume_inspect("{{.Mountpoint}}")
+
+# dex.db belongs to the container user
+proc = subprocess.run(["podman", "unshare", "python3", "-I", "-c", RESET, path, user, CONNECTOR_ID],
+    capture_output=True, text=True)
+agent.assert_exp(proc.returncode == 0, f"Cannot update the Dex database: {proc.stderr.strip()}")
+
+if proc.stdout.strip() == "0":
+    # Never signed in with Dex: there is nothing to reset
+    agent.set_status('validation-failed')
+    json.dump([{'field': 'user', 'parameter': 'user', 'value': user, 'error': 'otp_user_not_found'}], fp=sys.stdout)
+    sys.exit(3)
+
+print(f"One-time code of {user} reset", file=sys.stderr)

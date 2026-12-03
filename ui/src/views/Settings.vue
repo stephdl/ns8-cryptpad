@@ -361,6 +361,8 @@ export default {
       isOfficeEnabled: false,
       isGuestCreationEnabled: true,
       isGuestAccessEnabled: true,
+      // set on the Security page, sent back unchanged so a save here keeps them
+      security: { otp: false, cryptpad_password: false, local_accounts: false },
       adminKeys: "",
       loading: {
         getConfiguration: false,
@@ -560,6 +562,11 @@ export default {
       this.isOfficeEnabled = config.office;
       this.isGuestCreationEnabled = config.guest_creation;
       this.isGuestAccessEnabled = config.guest_access;
+      this.security = {
+        otp: config.otp,
+        cryptpad_password: config.cryptpad_password,
+        local_accounts: config.local_accounts,
+      };
       this.adminKeys = config.admin_keys.join("\n");
       // NsComboBox does not refresh its selection when options change
       this.userDomainComboKey++;
@@ -695,6 +702,7 @@ export default {
             office: this.isOfficeEnabled,
             guest_creation: this.isGuestCreationEnabled,
             guest_access: this.isGuestAccessEnabled,
+            ...this.security,
             admin_keys: this.adminKeys
               .split("\n")
               .map((key) => key.trim())

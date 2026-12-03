@@ -82,6 +82,33 @@
     "admin_keys_helper": "Una chiave per riga",
     "invalid_admin_key": "Questa non è una chiave pubblica di firma CryptPad"
   },
+  "security": {
+    "title": "Sicurezza",
+    "not_configured_title": "CryptPad non è ancora configurato",
+    "not_configured_description": "Compila prima i nomi host e il dominio utenti nelle Impostazioni.",
+    "go_to_settings": "Vai alle Impostazioni",
+    "otp_title": "Codice monouso",
+    "otp_description": "Dopo la password della directory, gli utenti del dominio inseriscono un codice di 6 cifre da un'app di autenticazione sul telefono. Al prossimo accesso scansionano un codice QR per configurarla. Questo codice è gestito dalla pagina di accesso, non da CryptPad.",
+    "otp": "Richiedi un codice monouso",
+    "reset_otp": "Reimposta un codice monouso",
+    "reset_otp_description": "Quando un utente perde il telefono o l'app di autenticazione, reimposta qui il suo codice. Al prossimo accesso viene mostrato un nuovo codice QR. Non riguarda l'autenticazione a due fattori di CryptPad degli account invitati.",
+    "reset_otp_user": "Nome di accesso dell'utente",
+    "reset_otp_button": "Reimposta",
+    "reset_otp_task": "Reimposta il codice monouso di {user}",
+    "otp_user_not_found": "Questo utente non ha mai effettuato l'accesso a CryptPad",
+    "accounts_title": "Account CryptPad",
+    "accounts_description": "Per impostazione predefinita il server conserva le chiavi di ogni account: il reset della password nella directory mantiene i documenti, ma il gestore del server potrebbe tecnicamente leggerli.",
+    "cryptpad_password": "Password CryptPad",
+    "cryptpad_password_tooltip": "Gli utenti del dominio possono aggiungere una password CryptPad in Settings, Security & Privacy. Senza, il server conserva le chiavi del loro account. Con essa, solo l'utente può decifrare i propri documenti e diventa disponibile l'autenticazione a due fattori di CryptPad. Gli utenti devono impostare la password prima di attivare l'autenticazione a due fattori.",
+    "cryptpad_password_warning_title": "Una password CryptPad persa fa perdere i documenti",
+    "cryptpad_password_warning_description": "Nessuno può reimpostare una password CryptPad, nemmeno un amministratore. Reimpostare la password della directory non aiuta.",
+    "cryptpad_password_off_title": "Le password CryptPad esistenti restano",
+    "cryptpad_password_off_description": "Gli utenti che hanno già impostato una password CryptPad la mantengono e devono continuare a inserirla. Riguarda solo i nuovi utenti.",
+    "local_accounts": "Account invitati",
+    "local_accounts_tooltip": "Gli amministratori di CryptPad possono creare account per persone esterne al dominio utenti. In CryptPad, vai in Administration, User directory, e crea un link di invito. Ogni link crea un solo account. CryptPad non invia email: invia tu il link.",
+    "local_accounts_warning_title": "Gli account invitati hanno una propria password",
+    "local_accounts_warning_description": "Se una persona invitata perde la password, i documenti sono persi. Protegge il proprio account con l'autenticazione a due fattori di CryptPad, non con il codice monouso del dominio utenti."
+  },
   "about": {
     "title": "Informazioni"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Elenca i backup",
     "list-installed-modules": "Elenca i moduli installati",
     "list-domain-groups": "Elenca i gruppi del dominio",
-    "restart-module": "Riavvia il modulo"
+    "restart-module": "Riavvia il modulo",
+    "reset-otp": "Reimposta codice monouso"
   },
   "error": {
     "error": "Errore",

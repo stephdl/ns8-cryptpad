@@ -13,6 +13,9 @@
             "office": false,
             "guest_creation": true,
             "guest_access": true,
+            "otp": false,
+            "cryptpad_password": false,
+            "local_accounts": false,
             "admin_keys": [
                 "[alice@cryptpad.example.org/Qe1b6c5WRQJ5L6vJr0mzHZ7l8TXw6UoQb1Gm2X1k2Zg=]"
             ]
@@ -66,6 +69,18 @@
         "guest_access": {
             "type": "boolean",
             "description": "People who are not signed in can open shared documents"
+        },
+        "otp": {
+            "type": "boolean",
+            "description": "Users of the user domain must enter a one-time code from an authenticator app after their password"
+        },
+        "cryptpad_password": {
+            "type": "boolean",
+            "description": "Users of the user domain can add a CryptPad password. The server can no longer decrypt their account, and a lost password loses the documents"
+        },
+        "local_accounts": {
+            "type": "boolean",
+            "description": "CryptPad administrators can create accounts outside the user domain with invitation links"
         },
         "admin_keys": {
             "type": "array",

@@ -82,6 +82,33 @@
     "admin_keys_helper": "One key per line",
     "invalid_admin_key": "This is not a CryptPad public signing key"
   },
+  "security": {
+    "title": "Security",
+    "not_configured_title": "CryptPad is not configured yet",
+    "not_configured_description": "Fill in the host names and the user domain in Settings first.",
+    "go_to_settings": "Go to Settings",
+    "otp_title": "One-time code",
+    "otp_description": "After their directory password, users of the user domain enter a 6-digit code from an authenticator app on their phone. At their next sign-in they scan a QR code to set it up. This code is handled by the sign-in page, not by CryptPad.",
+    "otp": "Ask for a one-time code",
+    "reset_otp": "Reset a one-time code",
+    "reset_otp_description": "When a user loses their phone or authenticator app, reset their code here. A new QR code is shown at their next sign-in. This does not affect the CryptPad two-factor authentication of invited accounts.",
+    "reset_otp_user": "User login name",
+    "reset_otp_button": "Reset",
+    "reset_otp_task": "Reset the one-time code of {user}",
+    "otp_user_not_found": "This user never signed in to CryptPad",
+    "accounts_title": "CryptPad accounts",
+    "accounts_description": "By default the server keeps the keys of every account, so a password reset in the directory keeps the documents, but the server operator could technically read them.",
+    "cryptpad_password": "CryptPad password",
+    "cryptpad_password_tooltip": "Users of the user domain can add a CryptPad password in Settings, Security & Privacy. Without it, the server keeps the keys of their account. With it, only the user can decrypt their documents, and the CryptPad two-factor authentication becomes available. Users must set the password before they turn on two-factor.",
+    "cryptpad_password_warning_title": "A lost CryptPad password loses the documents",
+    "cryptpad_password_warning_description": "Nobody can reset a CryptPad password, not even an administrator. Resetting the directory password does not help.",
+    "cryptpad_password_off_title": "Existing CryptPad passwords stay",
+    "cryptpad_password_off_description": "Users who already set a CryptPad password keep it and must still enter it. Only new users are affected.",
+    "local_accounts": "Invited accounts",
+    "local_accounts_tooltip": "CryptPad administrators can create accounts for people outside the user domain. In CryptPad, go to Administration, User directory, and create an invitation link. Each link creates one account. CryptPad does not send emails: send the link yourself.",
+    "local_accounts_warning_title": "Invited accounts have their own password",
+    "local_accounts_warning_description": "If an invited person loses the password, the documents are lost. They protect their account with the CryptPad two-factor authentication, not the one-time code of the user domain."
+  },
   "about": {
     "title": "About"
   },
@@ -98,7 +125,8 @@
     "list-backups": "List backups",
     "list-installed-modules": "List installed modules",
     "list-domain-groups": "List domain groups",
-    "restart-module": "Restart module"
+    "restart-module": "Restart module",
+    "reset-otp": "Reset one-time code"
   },
   "error": {
     "error": "Error",

@@ -37,10 +37,27 @@ One rootless pod runs two containers, plus the pod infra container:
 
 ## Sign-in
 
-CryptPad is set to SSO only (`enforced: true`, `cpPassword: false`). On the first sign-in the
-server creates a random key seed for the account and keeps it in the `data` volume. The browser
-derives the account keys from that seed, not from the password. A password change in the user
-domain does not change the keys.
+CryptPad is set to SSO only by default (`enforced: true`, `cpPassword: false`). On the first
+sign-in the server creates a random key seed for the account and keeps it in the `data` volume.
+The browser derives the account keys from that seed and the CryptPad password, empty by
+default. A password change in the user domain does not change the keys.
+
+`CRYPTPAD_PASSWORD=yes` sets `cpPassword: true` with `forceCpPassword: false`: an SSO account
+may add a CryptPad password from its settings. The server then records `password: true` for
+the account and asks for it after Dex. This cannot be undone from the module.
+
+`CRYPTPAD_LOCAL_ACCOUNTS=yes` sets `enforced: false`. The password form shows again, and
+CryptPad accepts invitation links. Registration stays closed by the decree below.
+
+`DEX_OTP=yes` adds a TOTP authenticator and `sessions` to the Dex configuration, and
+`DEX_SESSIONS_ENABLED=true` to its environment: Dex refuses an `mfa` section without it. Dex
+keeps the secrets in `user_identity.mfa_secrets` in `dex.db`. The `reset-otp` action clears
+that column, because the Dex image has no API client and its gRPC API is off.
+
+The image patches `www/settings/inner.js` to hide the CryptPad 2FA block for SSO accounts when
+`cpPassword` is off. The block asks for the CryptPad password, which these accounts do not
+have. `application_config.js` hides the "force 2FA" switch of the admin panel, and
+`cryptpad-prepare-volumes` appends `ENFORCE_MFA false` when the last such decree is true.
 
 CryptPad keys an SSO account on the `sub` claim of Dex. The claim holds the connector id, which
 is fixed to `ldap`. Changing it would orphan every account.
@@ -88,8 +105,12 @@ Restore, clone and move set `TRAEFIK_LETS_ENCRYPT` to `False` before anything el
 The `org.nethserver.volumes` label lists `blob`, `data` and `datastore`, so the core can place
 them on an additional disk at install.
 
-Not backed up: `dex-data` (Dex sessions and signing keys, recreated at start), `customize`
-(rebuilt at each start), `office-dist` and `office-conf` (downloaded again).
+`dex-data` is backed up: its `dex.db` holds the one-time code secrets. Without it, a restore
+would let the first person with a user password enrol a new authenticator. It also holds
+sessions and signing keys, which only means users sign in again after a restore.
+
+Not backed up: `customize` (rebuilt at each start), `office-dist` and `office-conf`
+(downloaded again).
 
 `restore-module/06copyenv` copies the settings from the backup environment.
 `restore-module/50configure` runs `configure-module` when the user domain exists on the target
