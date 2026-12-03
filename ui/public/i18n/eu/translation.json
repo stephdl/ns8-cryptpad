@@ -82,6 +82,33 @@
     "admin_keys_helper": "Gako bat lerro bakoitzeko",
     "invalid_admin_key": "Hau ez da CryptPad sinadura-gako publiko bat"
   },
+  "security": {
+    "title": "Segurtasuna",
+    "not_configured_title": "CryptPad ez dago oraindik konfiguratuta",
+    "not_configured_description": "Bete lehenik ostalari-izenak eta erabiltzaile-domeinua Ezarpenetan.",
+    "go_to_settings": "Joan Ezarpenetara",
+    "otp_title": "Behin erabiltzeko kodea",
+    "otp_description": "Direktorioko pasahitzaren ondoren, domeinuko erabiltzaileek telefonoko autentifikazio-aplikazio bateko 6 digituko kodea sartzen dute. Hurrengo saio-hasieran QR kode bat eskaneatzen dute hura konfiguratzeko. Kode hau saio-hasierako orriak kudeatzen du, ez CryptPad-ek.",
+    "otp": "Eskatu behin erabiltzeko kodea",
+    "reset_otp": "Berrezarri behin erabiltzeko kode bat",
+    "reset_otp_description": "Erabiltzaile batek telefonoa edo autentifikazio-aplikazioa galtzen duenean, berrezarri haren kodea hemen. Hurrengo saio-hasieran QR kode berri bat erakusten da. Ez du eraginik gonbidatutako kontuen CryptPad-en bi faktoreko autentifikazioan.",
+    "reset_otp_user": "Erabiltzailearen saio-izena",
+    "reset_otp_button": "Berrezarri",
+    "reset_otp_task": "Berrezarri {user} erabiltzailearen behin erabiltzeko kodea",
+    "otp_user_not_found": "Erabiltzaile honek ez du inoiz CryptPad-en saioa hasi",
+    "accounts_title": "CryptPad kontuak",
+    "accounts_description": "Lehenespenez zerbitzariak kontu bakoitzaren gakoak gordetzen ditu: direktorioan pasahitza berrezarriz gero dokumentuak mantentzen dira, baina zerbitzariaren operadoreak teknikoki irakur litzake.",
+    "cryptpad_password": "CryptPad pasahitza",
+    "cryptpad_password_tooltip": "Domeinuko erabiltzaileek CryptPad pasahitz bat gehi dezakete Settings, Security & Privacy atalean. Hura gabe, zerbitzariak haien kontuaren gakoak gordetzen ditu. Harekin, erabiltzaileak bakarrik deszifra ditzake bere dokumentuak, eta CryptPad-en bi faktoreko autentifikazioa erabilgarri dago.",
+    "cryptpad_password_warning_title": "CryptPad pasahitza galtzeak dokumentuak galtzea dakar",
+    "cryptpad_password_warning_description": "Inork ezin du CryptPad pasahitz bat berrezarri, ezta administratzaile batek ere. Direktorioko pasahitza berrezartzeak ez du laguntzen.",
+    "cryptpad_password_off_title": "Lehendik dauden CryptPad pasahitzak mantentzen dira",
+    "cryptpad_password_off_description": "CryptPad pasahitza ezarrita duten erabiltzaileek mantentzen dute eta sartzen jarraitu behar dute. Erabiltzaile berriei bakarrik eragiten die.",
+    "local_accounts": "Gonbidatutako kontuak",
+    "local_accounts_tooltip": "CryptPad-en administratzaileek erabiltzaile-domeinutik kanpoko pertsonentzako kontuak sor ditzakete. CryptPad-en, joan Administration, User directory atalera, eta sortu gonbidapen-esteka bat. Esteka bakoitzak kontu bakarra sortzen du. CryptPad-ek ez du posta elektronikorik bidaltzen: bidali esteka zuk zeuk.",
+    "local_accounts_warning_title": "Gonbidatutako kontuek beren pasahitza dute",
+    "local_accounts_warning_description": "Gonbidatutako pertsona batek pasahitza galtzen badu, dokumentuak galtzen dira. Bere kontua CryptPad-en bi faktoreko autentifikazioarekin babesten du, ez erabiltzaile-domeinuaren behin erabiltzeko kodearekin."
+  },
   "about": {
     "title": "Honi buruz"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Zerrendatu babeskopiak",
     "list-installed-modules": "Zerrendatu instalatutako moduluak",
     "list-domain-groups": "Zerrendatu domeinuko taldeak",
-    "restart-module": "Berrabiarazi modulua"
+    "restart-module": "Berrabiarazi modulua",
+    "reset-otp": "Berrezarri behin erabiltzeko kodea"
   },
   "error": {
     "error": "Errorea",

@@ -82,6 +82,33 @@
     "admin_keys_helper": "Uma chave por linha",
     "invalid_admin_key": "Esta não é uma chave pública de assinatura do CryptPad"
   },
+  "security": {
+    "title": "Segurança",
+    "not_configured_title": "O CryptPad ainda não está configurado",
+    "not_configured_description": "Preencha primeiro os nomes de host e o domínio de usuários nas Configurações.",
+    "go_to_settings": "Ir para as Configurações",
+    "otp_title": "Código de uso único",
+    "otp_description": "Depois da senha do diretório, os usuários do domínio digitam um código de 6 dígitos de um aplicativo autenticador no celular. No próximo login eles leem um QR code para configurá-lo. Esse código é gerenciado pela página de login, não pelo CryptPad.",
+    "otp": "Pedir um código de uso único",
+    "reset_otp": "Redefinir um código de uso único",
+    "reset_otp_description": "Quando um usuário perde o celular ou o aplicativo autenticador, redefina o código dele aqui. Um novo QR code é exibido no próximo login. Isso não afeta a autenticação de dois fatores do CryptPad das contas convidadas.",
+    "reset_otp_user": "Nome de login do usuário",
+    "reset_otp_button": "Redefinir",
+    "reset_otp_task": "Redefinir o código de uso único de {user}",
+    "otp_user_not_found": "Este usuário nunca fez login no CryptPad",
+    "accounts_title": "Contas do CryptPad",
+    "accounts_description": "Por padrão o servidor guarda as chaves de cada conta: redefinir a senha no diretório mantém os documentos, mas o operador do servidor poderia tecnicamente lê-los.",
+    "cryptpad_password": "Senha do CryptPad",
+    "cryptpad_password_tooltip": "Os usuários do domínio podem adicionar uma senha do CryptPad em Settings, Security & Privacy. Sem ela, o servidor guarda as chaves da conta. Com ela, só o usuário pode descriptografar seus documentos, e a autenticação de dois fatores do CryptPad fica disponível.",
+    "cryptpad_password_warning_title": "Perder a senha do CryptPad faz perder os documentos",
+    "cryptpad_password_warning_description": "Ninguém pode redefinir uma senha do CryptPad, nem mesmo um administrador. Redefinir a senha do diretório não ajuda.",
+    "cryptpad_password_off_title": "As senhas do CryptPad existentes permanecem",
+    "cryptpad_password_off_description": "Os usuários que já definiram uma senha do CryptPad continuam com ela e precisam continuar digitando-a. Só os novos usuários são afetados.",
+    "local_accounts": "Contas convidadas",
+    "local_accounts_tooltip": "Os administradores do CryptPad podem criar contas para pessoas fora do domínio de usuários. No CryptPad, vá em Administration, User directory, e crie um link de convite. Cada link cria uma única conta. O CryptPad não envia e-mails: envie o link você mesmo.",
+    "local_accounts_warning_title": "As contas convidadas têm sua própria senha",
+    "local_accounts_warning_description": "Se uma pessoa convidada perder a senha, os documentos são perdidos. Ela protege a conta com a autenticação de dois fatores do CryptPad, não com o código de uso único do domínio de usuários."
+  },
   "about": {
     "title": "Sobre"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Listar os backups",
     "list-installed-modules": "Listar os módulos instalados",
     "list-domain-groups": "Listar os grupos do domínio",
-    "restart-module": "Reiniciar o módulo"
+    "restart-module": "Reiniciar o módulo",
+    "reset-otp": "Redefinir código de uso único"
   },
   "error": {
     "error": "Erro",

@@ -82,6 +82,33 @@
     "admin_keys_helper": "Una clave por línea",
     "invalid_admin_key": "Esta no es una clave pública de firma de CryptPad"
   },
+  "security": {
+    "title": "Seguridad",
+    "not_configured_title": "CryptPad aún no está configurado",
+    "not_configured_description": "Rellene primero los nombres de host y el dominio de usuarios en la Configuración.",
+    "go_to_settings": "Ir a la Configuración",
+    "otp_title": "Código de un solo uso",
+    "otp_description": "Después de la contraseña del directorio, los usuarios del dominio introducen un código de 6 dígitos de una aplicación de autenticación en su teléfono. En el siguiente inicio de sesión escanean un código QR para configurarla. Este código lo gestiona la página de inicio de sesión, no CryptPad.",
+    "otp": "Pedir un código de un solo uso",
+    "reset_otp": "Restablecer un código de un solo uso",
+    "reset_otp_description": "Cuando un usuario pierde su teléfono o su aplicación de autenticación, restablezca su código aquí. En su siguiente inicio de sesión se muestra un nuevo código QR. No afecta a la autenticación de dos factores de CryptPad de las cuentas invitadas.",
+    "reset_otp_user": "Nombre de inicio de sesión del usuario",
+    "reset_otp_button": "Restablecer",
+    "reset_otp_task": "Restablecer el código de un solo uso de {user}",
+    "otp_user_not_found": "Este usuario nunca ha iniciado sesión en CryptPad",
+    "accounts_title": "Cuentas de CryptPad",
+    "accounts_description": "De forma predeterminada el servidor guarda las claves de cada cuenta: restablecer la contraseña en el directorio conserva los documentos, pero el operador del servidor podría técnicamente leerlos.",
+    "cryptpad_password": "Contraseña de CryptPad",
+    "cryptpad_password_tooltip": "Los usuarios del dominio pueden añadir una contraseña de CryptPad en Settings, Security & Privacy. Sin ella, el servidor guarda las claves de su cuenta. Con ella, solo el usuario puede descifrar sus documentos y se habilita la autenticación de dos factores de CryptPad.",
+    "cryptpad_password_warning_title": "Perder la contraseña de CryptPad hace perder los documentos",
+    "cryptpad_password_warning_description": "Nadie puede restablecer una contraseña de CryptPad, ni siquiera un administrador. Restablecer la contraseña del directorio no ayuda.",
+    "cryptpad_password_off_title": "Las contraseñas de CryptPad existentes se mantienen",
+    "cryptpad_password_off_description": "Los usuarios que ya definieron una contraseña de CryptPad la conservan y deben seguir introduciéndola. Solo afecta a los usuarios nuevos.",
+    "local_accounts": "Cuentas invitadas",
+    "local_accounts_tooltip": "Los administradores de CryptPad pueden crear cuentas para personas fuera del dominio de usuarios. En CryptPad, vaya a Administration, User directory, y cree un enlace de invitación. Cada enlace crea una sola cuenta. CryptPad no envía correos: envíe usted el enlace.",
+    "local_accounts_warning_title": "Las cuentas invitadas tienen su propia contraseña",
+    "local_accounts_warning_description": "Si una persona invitada pierde la contraseña, se pierden los documentos. Protege su cuenta con la autenticación de dos factores de CryptPad, no con el código de un solo uso del dominio de usuarios."
+  },
   "about": {
     "title": "Acerca de"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Listar las copias de seguridad",
     "list-installed-modules": "Listar los módulos instalados",
     "list-domain-groups": "Listar los grupos del dominio",
-    "restart-module": "Reiniciar el módulo"
+    "restart-module": "Reiniciar el módulo",
+    "reset-otp": "Restablecer código de un solo uso"
   },
   "error": {
     "error": "Error",

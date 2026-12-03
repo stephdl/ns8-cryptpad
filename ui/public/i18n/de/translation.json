@@ -82,6 +82,33 @@
     "admin_keys_helper": "Ein Schlüssel pro Zeile",
     "invalid_admin_key": "Dies ist kein öffentlicher CryptPad-Signaturschlüssel"
   },
+  "security": {
+    "title": "Sicherheit",
+    "not_configured_title": "CryptPad ist noch nicht konfiguriert",
+    "not_configured_description": "Geben Sie zuerst die Hostnamen und die Benutzerdomäne in den Einstellungen ein.",
+    "go_to_settings": "Zu den Einstellungen",
+    "otp_title": "Einmalcode",
+    "otp_description": "Nach dem Verzeichniskennwort geben Benutzer der Domäne einen 6-stelligen Code aus einer Authenticator-App auf ihrem Telefon ein. Bei der nächsten Anmeldung scannen sie einen QR-Code, um sie einzurichten. Dieser Code wird von der Anmeldeseite verwaltet, nicht von CryptPad.",
+    "otp": "Einmalcode verlangen",
+    "reset_otp": "Einmalcode zurücksetzen",
+    "reset_otp_description": "Wenn ein Benutzer sein Telefon oder seine Authenticator-App verliert, setzen Sie seinen Code hier zurück. Bei der nächsten Anmeldung wird ein neuer QR-Code angezeigt. Die Zwei-Faktor-Authentifizierung von CryptPad für eingeladene Konten ist davon nicht betroffen.",
+    "reset_otp_user": "Anmeldename des Benutzers",
+    "reset_otp_button": "Zurücksetzen",
+    "reset_otp_task": "Einmalcode von {user} zurücksetzen",
+    "otp_user_not_found": "Dieser Benutzer hat sich nie bei CryptPad angemeldet",
+    "accounts_title": "CryptPad-Konten",
+    "accounts_description": "Standardmäßig speichert der Server die Schlüssel jedes Kontos. Ein Zurücksetzen des Kennworts im Verzeichnis behält die Dokumente, aber der Serverbetreiber könnte sie technisch lesen.",
+    "cryptpad_password": "CryptPad-Kennwort",
+    "cryptpad_password_tooltip": "Benutzer der Domäne können in Settings, Security & Privacy ein CryptPad-Kennwort hinzufügen. Ohne es speichert der Server die Schlüssel ihres Kontos. Mit ihm kann nur der Benutzer seine Dokumente entschlüsseln, und die Zwei-Faktor-Authentifizierung von CryptPad wird verfügbar.",
+    "cryptpad_password_warning_title": "Ein verlorenes CryptPad-Kennwort bedeutet verlorene Dokumente",
+    "cryptpad_password_warning_description": "Niemand kann ein CryptPad-Kennwort zurücksetzen, auch kein Administrator. Das Zurücksetzen des Verzeichniskennworts hilft nicht.",
+    "cryptpad_password_off_title": "Bestehende CryptPad-Kennwörter bleiben",
+    "cryptpad_password_off_description": "Benutzer, die bereits ein CryptPad-Kennwort gesetzt haben, behalten es und müssen es weiterhin eingeben. Nur neue Benutzer sind betroffen.",
+    "local_accounts": "Eingeladene Konten",
+    "local_accounts_tooltip": "CryptPad-Administratoren können Konten für Personen außerhalb der Benutzerdomäne erstellen. Gehen Sie in CryptPad zu Administration, User directory, und erstellen Sie einen Einladungslink. Jeder Link erstellt ein Konto. CryptPad versendet keine E-Mails: Senden Sie den Link selbst.",
+    "local_accounts_warning_title": "Eingeladene Konten haben ein eigenes Kennwort",
+    "local_accounts_warning_description": "Verliert eine eingeladene Person ihr Kennwort, sind die Dokumente verloren. Sie schützt ihr Konto mit der Zwei-Faktor-Authentifizierung von CryptPad, nicht mit dem Einmalcode der Benutzerdomäne."
+  },
   "about": {
     "title": "Über"
   },
@@ -98,7 +125,8 @@
     "list-backups": "Backups auflisten",
     "list-installed-modules": "Installierte Module auflisten",
     "list-domain-groups": "Domaingruppen auflisten",
-    "restart-module": "Modul neu starten"
+    "restart-module": "Modul neu starten",
+    "reset-otp": "Einmalcode zurücksetzen"
   },
   "error": {
     "error": "Fehler",
