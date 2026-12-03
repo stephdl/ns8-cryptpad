@@ -11,7 +11,7 @@ The restore has run
 Record the instance before the backup
     Configure cryptpad    access_group=g1    guest_creation=false
     Write marker    datastore    robot
-    # The README says these two are left out of the backup
+    # dex-data holds the one-time code secrets and is backed up, customize is not
     Write marker    dex-data    robot
     Write marker    customize    robot
     ${secret} =    OIDC secret checksum
@@ -77,10 +77,10 @@ Check if the documents and the OIDC secret survive the restore
     ${out} =    Read marker    datastore
     Should Be Equal    ${out}    robot
 
-Check if Dex sessions and the rebuilt files are left out of the backup
+Check if the one-time code secrets are kept and the rebuilt files are left out
     [Setup]    The restore has run
     ${out} =    Read marker    dex-data
-    Should Not Contain    ${out}    robot
+    Should Be Equal    ${out}    robot
     ${out} =    Read marker    customize
     Should Not Contain    ${out}    robot
 

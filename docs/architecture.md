@@ -105,8 +105,12 @@ Restore, clone and move set `TRAEFIK_LETS_ENCRYPT` to `False` before anything el
 The `org.nethserver.volumes` label lists `blob`, `data` and `datastore`, so the core can place
 them on an additional disk at install.
 
-Not backed up: `dex-data` (Dex sessions and signing keys, recreated at start), `customize`
-(rebuilt at each start), `office-dist` and `office-conf` (downloaded again).
+`dex-data` is backed up: its `dex.db` holds the one-time code secrets. Without it, a restore
+would let the first person with a user password enrol a new authenticator. It also holds
+sessions and signing keys, which only means users sign in again after a restore.
+
+Not backed up: `customize` (rebuilt at each start), `office-dist` and `office-conf`
+(downloaded again).
 
 `restore-module/06copyenv` copies the settings from the backup environment.
 `restore-module/50configure` runs `configure-module` when the user domain exists on the target
