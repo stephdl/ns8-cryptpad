@@ -38,10 +38,16 @@ Check if users can add a CryptPad password and invited accounts are allowed
 
 Check if forced two-factor authentication is cancelled at start
     ${path} =    Volume path    data
-    Execute Command    runagent -m ${module_id} podman unshare sh -c 'echo "[\\"ENFORCE_MFA\\",[true],\\"\\",1]" >> ${path}/decrees/decree.ndjson'
+    ${rc} =    Execute Command    runagent -m ${module_id} podman unshare sh -c 'echo "[\\"ENFORCE_MFA\\",[true],\\"\\",1]" >> ${path}/decrees/decree.ndjson'
+    ...    return_rc=True    return_stdout=False
+    Should Be Equal As Integers    ${rc}    0
+    ${last} =    Execute Command    runagent -m ${module_id} podman unshare tail -n 1 ${path}/decrees/decree.ndjson
+    Should Start With    ${last}    ["ENFORCE_MFA",[true]
     Execute Command    runagent -m ${module_id} systemctl --user restart cryptpad-app
     ${api} =    Served API config
     Should Contain    ${api}    "enforceMFA": false
+    ${last} =    Execute Command    runagent -m ${module_id} podman unshare tail -n 1 ${path}/decrees/decree.ndjson
+    Should Start With    ${last}    ["ENFORCE_MFA",[false]
 
 Turn the security options off again
     Configure cryptpad
