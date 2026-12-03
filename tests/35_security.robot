@@ -42,6 +42,21 @@ Check if the CryptPad image hides the two-factor block of SSO accounts
     ...    return_rc=True    return_stdout=False
     Should Be Equal As Integers    ${rc}    0
 
+Check if the admin panel still matches the CSS that hides forced two-factor
+    # application_config.js hides .cp-sidebarlayout-element[data-item="forcemfa"]:
+    # if a new CryptPad renames the key or the class, the switch shows up again
+    ${rc} =    Execute Command    runagent -m ${module_id} podman exec cryptpad-app grep -q "key: 'forcemfa'" www/admin/inner.js
+    ...    return_rc=True    return_stdout=False
+    Should Be Equal As Integers    ${rc}    0    the forcemfa key moved in www/admin/inner.js
+    ${rc} =    Execute Command    runagent -m ${module_id} podman exec cryptpad-app grep -q "div.cp-sidebarlayout-element" www/common/inner/sidebar-layout.js
+    ...    return_rc=True    return_stdout=False
+    Should Be Equal As Integers    ${rc}    0    the sidebar item class moved
+    ${rc} =    Execute Command    runagent -m ${module_id} podman exec cryptpad-app grep -q "'data-item': key" www/common/inner/sidebar-layout.js
+    ...    return_rc=True    return_stdout=False
+    Should Be Equal As Integers    ${rc}    0    the sidebar item no longer carries data-item
+    ${js} =    Served app config
+    Should Contain    ${js}    data-item="forcemfa"
+
 Check if Dex starts without a user domain while the one-time code is off
     [Teardown]    Restore the module environment
     # The kept Dex configuration must drop its mfa section with DEX_SESSIONS_ENABLED
