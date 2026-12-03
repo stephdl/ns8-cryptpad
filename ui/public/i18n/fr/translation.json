@@ -99,7 +99,7 @@
     "accounts_title": "Comptes CryptPad",
     "accounts_description": "Par défaut, le serveur garde les clés de chaque compte : une réinitialisation du mot de passe dans l'annuaire conserve les documents, mais l'opérateur du serveur pourrait techniquement les lire.",
     "cryptpad_password": "Mot de passe CryptPad",
-    "cryptpad_password_tooltip": "Les utilisateurs du domaine peuvent ajouter un mot de passe CryptPad dans Settings, Security & Privacy. Sans lui, le serveur garde les clés de leur compte. Avec lui, seul l'utilisateur peut déchiffrer ses documents, et l'authentification à deux facteurs de CryptPad devient disponible.",
+    "cryptpad_password_tooltip": "Les utilisateurs du domaine peuvent ajouter un mot de passe CryptPad dans Settings, Security & Privacy. Sans lui, le serveur garde les clés de leur compte. Avec lui, seul l'utilisateur peut déchiffrer ses documents, et l'authentification à deux facteurs de CryptPad devient disponible. Les utilisateurs doivent définir le mot de passe avant d'activer la double authentification.",
     "cryptpad_password_warning_title": "Un mot de passe CryptPad perdu fait perdre les documents",
     "cryptpad_password_warning_description": "Personne ne peut réinitialiser un mot de passe CryptPad, pas même un administrateur. Réinitialiser le mot de passe de l'annuaire n'y change rien.",
     "cryptpad_password_off_title": "Les mots de passe CryptPad existants restent",

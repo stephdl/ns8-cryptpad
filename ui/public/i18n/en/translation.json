@@ -99,7 +99,7 @@
     "accounts_title": "CryptPad accounts",
     "accounts_description": "By default the server keeps the keys of every account, so a password reset in the directory keeps the documents, but the server operator could technically read them.",
     "cryptpad_password": "CryptPad password",
-    "cryptpad_password_tooltip": "Users of the user domain can add a CryptPad password in Settings, Security & Privacy. Without it, the server keeps the keys of their account. With it, only the user can decrypt their documents, and the CryptPad two-factor authentication becomes available.",
+    "cryptpad_password_tooltip": "Users of the user domain can add a CryptPad password in Settings, Security & Privacy. Without it, the server keeps the keys of their account. With it, only the user can decrypt their documents, and the CryptPad two-factor authentication becomes available. Users must set the password before they turn on two-factor.",
     "cryptpad_password_warning_title": "A lost CryptPad password loses the documents",
     "cryptpad_password_warning_description": "Nobody can reset a CryptPad password, not even an administrator. Resetting the directory password does not help.",
     "cryptpad_password_off_title": "Existing CryptPad passwords stay",

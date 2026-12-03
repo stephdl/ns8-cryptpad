@@ -99,7 +99,7 @@
     "accounts_title": "CryptPad-Konten",
     "accounts_description": "Standardmäßig speichert der Server die Schlüssel jedes Kontos. Ein Zurücksetzen des Kennworts im Verzeichnis behält die Dokumente, aber der Serverbetreiber könnte sie technisch lesen.",
     "cryptpad_password": "CryptPad-Kennwort",
-    "cryptpad_password_tooltip": "Benutzer der Domäne können in Settings, Security & Privacy ein CryptPad-Kennwort hinzufügen. Ohne es speichert der Server die Schlüssel ihres Kontos. Mit ihm kann nur der Benutzer seine Dokumente entschlüsseln, und die Zwei-Faktor-Authentifizierung von CryptPad wird verfügbar.",
+    "cryptpad_password_tooltip": "Benutzer der Domäne können in Settings, Security & Privacy ein CryptPad-Kennwort hinzufügen. Ohne es speichert der Server die Schlüssel ihres Kontos. Mit ihm kann nur der Benutzer seine Dokumente entschlüsseln, und die Zwei-Faktor-Authentifizierung von CryptPad wird verfügbar. Benutzer müssen das Kennwort setzen, bevor sie die Zwei-Faktor-Authentifizierung aktivieren.",
     "cryptpad_password_warning_title": "Ein verlorenes CryptPad-Kennwort bedeutet verlorene Dokumente",
     "cryptpad_password_warning_description": "Niemand kann ein CryptPad-Kennwort zurücksetzen, auch kein Administrator. Das Zurücksetzen des Verzeichniskennworts hilft nicht.",
     "cryptpad_password_off_title": "Bestehende CryptPad-Kennwörter bleiben",

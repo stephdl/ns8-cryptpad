@@ -99,7 +99,7 @@
     "accounts_title": "Account CryptPad",
     "accounts_description": "Per impostazione predefinita il server conserva le chiavi di ogni account: il reset della password nella directory mantiene i documenti, ma il gestore del server potrebbe tecnicamente leggerli.",
     "cryptpad_password": "Password CryptPad",
-    "cryptpad_password_tooltip": "Gli utenti del dominio possono aggiungere una password CryptPad in Settings, Security & Privacy. Senza, il server conserva le chiavi del loro account. Con essa, solo l'utente può decifrare i propri documenti e diventa disponibile l'autenticazione a due fattori di CryptPad.",
+    "cryptpad_password_tooltip": "Gli utenti del dominio possono aggiungere una password CryptPad in Settings, Security & Privacy. Senza, il server conserva le chiavi del loro account. Con essa, solo l'utente può decifrare i propri documenti e diventa disponibile l'autenticazione a due fattori di CryptPad. Gli utenti devono impostare la password prima di attivare l'autenticazione a due fattori.",
     "cryptpad_password_warning_title": "Una password CryptPad persa fa perdere i documenti",
     "cryptpad_password_warning_description": "Nessuno può reimpostare una password CryptPad, nemmeno un amministratore. Reimpostare la password della directory non aiuta.",
     "cryptpad_password_off_title": "Le password CryptPad esistenti restano",

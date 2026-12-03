@@ -99,7 +99,7 @@
     "accounts_title": "Contas do CryptPad",
     "accounts_description": "Por omissão o servidor guarda as chaves de cada conta: repor a palavra-passe no diretório mantém os documentos, mas o operador do servidor poderia tecnicamente lê-los.",
     "cryptpad_password": "Palavra-passe do CryptPad",
-    "cryptpad_password_tooltip": "Os utilizadores do domínio podem adicionar uma palavra-passe do CryptPad em Settings, Security & Privacy. Sem ela, o servidor guarda as chaves da conta. Com ela, só o utilizador pode decifrar os seus documentos, e a autenticação de dois fatores do CryptPad fica disponível.",
+    "cryptpad_password_tooltip": "Os utilizadores do domínio podem adicionar uma palavra-passe do CryptPad em Settings, Security & Privacy. Sem ela, o servidor guarda as chaves da conta. Com ela, só o utilizador pode decifrar os seus documentos, e a autenticação de dois fatores do CryptPad fica disponível. Os utilizadores têm de definir a palavra-passe antes de ativar a autenticação de dois fatores.",
     "cryptpad_password_warning_title": "Perder a palavra-passe do CryptPad faz perder os documentos",
     "cryptpad_password_warning_description": "Ninguém pode repor uma palavra-passe do CryptPad, nem mesmo um administrador. Repor a palavra-passe do diretório não ajuda.",
     "cryptpad_password_off_title": "As palavras-passe do CryptPad existentes mantêm-se",

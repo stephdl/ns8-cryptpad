@@ -99,7 +99,7 @@
     "accounts_title": "CryptPad kontuak",
     "accounts_description": "Lehenespenez zerbitzariak kontu bakoitzaren gakoak gordetzen ditu: direktorioan pasahitza berrezarriz gero dokumentuak mantentzen dira, baina zerbitzariaren operadoreak teknikoki irakur litzake.",
     "cryptpad_password": "CryptPad pasahitza",
-    "cryptpad_password_tooltip": "Domeinuko erabiltzaileek CryptPad pasahitz bat gehi dezakete Settings, Security & Privacy atalean. Hura gabe, zerbitzariak haien kontuaren gakoak gordetzen ditu. Harekin, erabiltzaileak bakarrik deszifra ditzake bere dokumentuak, eta CryptPad-en bi faktoreko autentifikazioa erabilgarri dago.",
+    "cryptpad_password_tooltip": "Domeinuko erabiltzaileek CryptPad pasahitz bat gehi dezakete Settings, Security & Privacy atalean. Hura gabe, zerbitzariak haien kontuaren gakoak gordetzen ditu. Harekin, erabiltzaileak bakarrik deszifra ditzake bere dokumentuak, eta CryptPad-en bi faktoreko autentifikazioa erabilgarri dago. Erabiltzaileek pasahitza ezarri behar dute bi faktoreko autentifikazioa aktibatu aurretik.",
     "cryptpad_password_warning_title": "CryptPad pasahitza galtzeak dokumentuak galtzea dakar",
     "cryptpad_password_warning_description": "Inork ezin du CryptPad pasahitz bat berrezarri, ezta administratzaile batek ere. Direktorioko pasahitza berrezartzeak ez du laguntzen.",
     "cryptpad_password_off_title": "Lehendik dauden CryptPad pasahitzak mantentzen dira",

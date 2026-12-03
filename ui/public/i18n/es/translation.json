@@ -99,7 +99,7 @@
     "accounts_title": "Cuentas de CryptPad",
     "accounts_description": "De forma predeterminada el servidor guarda las claves de cada cuenta: restablecer la contraseña en el directorio conserva los documentos, pero el operador del servidor podría técnicamente leerlos.",
     "cryptpad_password": "Contraseña de CryptPad",
-    "cryptpad_password_tooltip": "Los usuarios del dominio pueden añadir una contraseña de CryptPad en Settings, Security & Privacy. Sin ella, el servidor guarda las claves de su cuenta. Con ella, solo el usuario puede descifrar sus documentos y se habilita la autenticación de dos factores de CryptPad.",
+    "cryptpad_password_tooltip": "Los usuarios del dominio pueden añadir una contraseña de CryptPad en Settings, Security & Privacy. Sin ella, el servidor guarda las claves de su cuenta. Con ella, solo el usuario puede descifrar sus documentos y se habilita la autenticación de dos factores de CryptPad. Los usuarios deben definir la contraseña antes de activar la autenticación de dos factores.",
     "cryptpad_password_warning_title": "Perder la contraseña de CryptPad hace perder los documentos",
     "cryptpad_password_warning_description": "Nadie puede restablecer una contraseña de CryptPad, ni siquiera un administrador. Restablecer la contraseña del directorio no ayuda.",
     "cryptpad_password_off_title": "Las contraseñas de CryptPad existentes se mantienen",

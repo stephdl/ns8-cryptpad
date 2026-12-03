@@ -173,8 +173,11 @@ from `https://<host>/login/#standard-login`.
 
 ### CryptPad two-factor authentication
 
-CryptPad has its own two-factor authentication, which asks for the CryptPad password. It is
-hidden for accounts of the user domain without a CryptPad password, because they have none.
+CryptPad has its own two-factor authentication, which asks for the CryptPad password. While
+**CryptPad password** is off, accounts of the user domain have none, so the block is hidden for
+them. While it is on, CryptPad shows the block to every account: users of the user domain must
+set their CryptPad password before they turn on two-factor, or it answers "wrong username or
+password".
 
 The CryptPad admin panel can force it on every account. That would lock out the accounts of
 the user domain without a CryptPad password, administrators included. The module hides this
@@ -252,8 +255,8 @@ cache the old answer. Wait 30 minutes after the last failed save, then save once
 **A user gets "wrong username or password" when turning on two-factor authentication in
 CryptPad.** That block asks for the CryptPad password. Accounts of the user domain have none
 unless **CryptPad password** is on and they set one. Use the one-time code instead, or let
-them set a CryptPad password first. With this version, the block is hidden for accounts
-without one.
+them set a CryptPad password first. The block is hidden for them while **CryptPad password**
+is off, and shown while it is on.
 
 **A user lost their authenticator app.** For the one-time code of the user domain, use
 **Reset a one-time code** on the Security page. For the CryptPad two-factor authentication, the user

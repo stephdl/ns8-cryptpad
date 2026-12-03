@@ -75,8 +75,9 @@ There are two kinds of two-factor authentication:
 - **One-time code of Dex**: for accounts of the user domain. The reset on the **Security** page, or
   `api-cli run module/cryptpad1/reset-otp --data '{"user": "alice"}'`, only clears this one.
 - **CryptPad two-factor**: in CryptPad **Settings**, **Security & Privacy**. It asks for the
-  CryptPad password, so it is only shown to invited accounts and to users who added a CryptPad
-  password. To remove it, the user enters their recovery code, or a CryptPad administrator
+  CryptPad password. With **CryptPad password** off, it is hidden for accounts of the user
+  domain. With it on, every account sees it, but users of the user domain must set their
+  CryptPad password first, or it answers "wrong username or password". To remove it, the user enters their recovery code, or a CryptPad administrator
   opens **Administration**, **Database**, **Account information** and clicks **Disable**.
 
 The CryptPad admin switch that forces two-factor for everyone is hidden: it would lock out the
