@@ -16,8 +16,9 @@ ${CURL}    curl -s -k --max-time 20 --resolve ${TEST_HOST}:443:127.0.0.1 --resol
 *** Keywords ***
 Configure cryptpad
     [Arguments]    ${access_group}=    ${guest_creation}=true    ${guest_access}=true
+    ...    ${otp}=false    ${cryptpad_password}=false    ${local_accounts}=false
     Run task    module/${module_id}/configure-module
-    ...    {"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"${user_domain}","access_group":"${access_group}","office":false,"guest_creation":${guest_creation},"guest_access":${guest_access}}
+    ...    {"host":"${TEST_HOST}","sandbox_host":"${SANDBOX_HOST}","lets_encrypt":false,"user_domain":"${user_domain}","access_group":"${access_group}","office":false,"guest_creation":${guest_creation},"guest_access":${guest_access},"otp":${otp},"cryptpad_password":${cryptpad_password},"local_accounts":${local_accounts}}
 
 Get configuration
     ${config} =    Run task    module/${module_id}/get-configuration    {}
@@ -54,6 +55,27 @@ Dex login should fail
     [Arguments]    ${user}    ${pass}=${password}
     ${out} =    Dex login    ${user}    ${pass}
     Should Not Contain    ${out}    /ssoauth?code=
+
+Dex login should ask for a code
+    [Arguments]    ${user}
+    ${out} =    Dex login    ${user}
+    Should Contain    ${out}    /dex/mfa/totp
+
+Served API config
+    # configure-module restarts CryptPad, Traefik answers Bad Gateway meanwhile
+    ${out} =    Wait Until Keyword Succeeds    180 seconds    5 seconds    API config is served
+    RETURN    ${out}
+
+API config is served
+    ${out} =    Execute Command    ${CURL} -f https://${TEST_HOST}/api/config
+    Should Contain    ${out}    enforceMFA
+    RETURN    ${out}
+
+Dex MFA secrets
+    [Arguments]    ${user}
+    ${path} =    Volume path    dex-data
+    ${out} =    Execute Command    runagent -m ${module_id} podman unshare python3 -I -c 'import sqlite3,sys; print(sqlite3.connect(sys.argv[1] + "/dex.db").execute("select mfa_secrets from user_identity where user_id = ?", (sys.argv[2],)).fetchone()[0])' ${path} ${user}
+    RETURN    ${out.strip()}
 
 App config is served
     ${out} =    Execute Command    ${CURL} -f https://${TEST_HOST}/customize/application_config.js

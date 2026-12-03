@@ -1,8 +1,8 @@
 #!/bin/bash
 #
 # Play the Dex LDAP form like a browser. Print the URL Dex redirects to after
-# the password, which is the CryptPad callback on success. Print nothing when
-# Dex shows the form again.
+# the password: the CryptPad callback on success, or the one-time code page
+# when the module asks for one. Print nothing when Dex shows the form again.
 #
 set -e
 host=$1 user=$2 pass=$3
@@ -16,7 +16,11 @@ action=$(curl_ -L "$auth" | grep -o 'action="[^"]*"' | head -1 | sed -e 's/^acti
 
 next=$(curl_ -o /dev/null -w '%{redirect_url}' --data-urlencode "login=$user" --data-urlencode "password=$pass" "https://$host$action")
 # The approval step is skipped, but Dex still redirects through it
-while [ -n "$next" ] && [[ "$next" != *"/ssoauth?"* ]]; do
+while [ -n "$next" ] && [[ "$next" != *"/ssoauth?"* ]] && [[ "$next" != *"/dex/mfa/"* ]]; do
     next=$(curl_ -o /dev/null -w '%{redirect_url}' "$next")
 done
+# Dex creates the pending secret when it shows the QR code
+if [[ "$next" == *"/dex/mfa/"* ]]; then
+    curl_ -o /dev/null "$next"
+fi
 echo "$next"
