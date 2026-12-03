@@ -35,7 +35,22 @@ password" empty and type the new password twice. From then on, CryptPad asks for
 sign-in page of your company.
 
 Keep it safe. Nobody can reset it. If you lose it, you lose your documents. You can then also
-turn on the CryptPad two-factor authentication on the same page.
+turn on the CryptPad two-factor authentication on the same page. If your administrator also
+asks for a one-time code at the sign-in page, you then have two entries in your app and enter
+two codes: one at the sign-in page, one after your CryptPad password.
+
+### CryptPad two-factor authentication
+
+In **Settings**, **Security & Privacy**, enter your CryptPad password and click **Begin 2FA
+setup**. CryptPad shows a recovery code **once**: save it somewhere safe, away from your phone.
+Then scan the QR code and enter a code to confirm.
+
+If you lose your phone:
+
+1. Open `/recovery/` on the CryptPad address, enter your user name and password.
+2. Paste your recovery code and click **Disable 2FA**. You are back in, without two-factor.
+3. Without the recovery code, click **Forgot recovery code**, copy the text CryptPad shows and
+   send it to your administrator. They turn two-factor off for you.
 
 ### Invited accounts
 

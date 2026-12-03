@@ -179,6 +179,25 @@ them. While it is on, CryptPad shows the block to every account: users of the us
 set their CryptPad password before they turn on two-factor, or it answers "wrong username or
 password".
 
+A user of the user domain with a CryptPad password can turn on both the one-time code of Dex
+and the CryptPad two-factor. They then enter two codes: the Dex one at the sign-in page, the
+CryptPad one after their CryptPad password. Their app shows two entries.
+
+When a user loses their app, CryptPad turns two-factor off in two ways, tested on CryptPad
+2026.10:
+
+1. With the recovery code CryptPad showed once at setup: the user opens
+   `https://<host>/recovery/`, enters their user name and password, pastes the recovery code
+   and clicks **Disable 2FA**. They land on their drive.
+2. Without it: on the same page, the user clicks **Forgot recovery code**. CryptPad shows a
+   signed text that starts with `"intent": "Disable TOTP"`. The user sends it to a CryptPad
+   administrator, who opens **Administration**, **Database**, pastes it in **2FA Recovery** and
+   clicks **Disable 2FA for this account**. The report must say "Signature verification
+   success: true". Then click **Disable**, and **Are you sure?** within 3 seconds, or the
+   button comes back and nothing happens. CryptPad shows **Success**.
+
+`reset-otp` does not touch any of this: it only clears the one-time code of Dex.
+
 The CryptPad admin panel can force it on every account. That would lock out the accounts of
 the user domain without a CryptPad password, administrators included. The module hides this
 switch. If it was set anyway, the module cancels it at the next start of CryptPad: restart
@@ -259,10 +278,13 @@ them set a CryptPad password first. The block is hidden for them while **CryptPa
 is off, and shown while it is on.
 
 **A user lost their authenticator app.** For the one-time code of the user domain, use
-**Reset a one-time code** on the Security page. For the CryptPad two-factor authentication, the user
-enters the recovery code they saved, or a CryptPad administrator opens **Administration**,
-**Database**, **Account information**, enters the public key of the account, and clicks
-**Disable** next to the two-factor status.
+**Reset a one-time code** on the Security page. For the CryptPad two-factor authentication, see
+[CryptPad two-factor authentication](#cryptpad-two-factor-authentication): the user goes to
+`/recovery/`, with their recovery code or with the text an administrator pastes in
+**Administration**, **Database**, **2FA Recovery**.
+
+**The Disable button of 2FA Recovery does nothing.** It asks **Are you sure?** for 3 seconds
+only. Click it again within that time.
 
 **Everyone is asked to set up two-factor authentication and nobody can go further.** Two-factor
 was forced for every account from the CryptPad admin panel. Restart the module from the Status

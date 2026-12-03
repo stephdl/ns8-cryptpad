@@ -70,15 +70,29 @@ together. In `configure-module` they are the optional booleans `otp`, `cryptpad_
 | CryptPad password | Users of the user domain may add a CryptPad password in CryptPad **Settings**, **Security & Privacy**, with "Current password" left empty. The server can then no longer read their documents. | A lost CryptPad password loses the documents. Nobody can reset it. |
 | Invited accounts | A CryptPad administrator creates single-use invitation links in **Administration**, **User directory**, for people outside the user domain. Open registration stays closed. | A lost password loses the documents. |
 
-There are two kinds of two-factor authentication:
+There are two kinds of two-factor authentication, with two codes in the authenticator app:
 
-- **One-time code of Dex**: for accounts of the user domain. The reset on the **Security** page, or
+- **One-time code of Dex**: asked by the sign-in page, for accounts of the user domain. The
+  reset on the **Security** page, or
   `api-cli run module/cryptpad1/reset-otp --data '{"user": "alice"}'`, only clears this one.
-- **CryptPad two-factor**: in CryptPad **Settings**, **Security & Privacy**. It asks for the
-  CryptPad password. With **CryptPad password** off, it is hidden for accounts of the user
-  domain. With it on, every account sees it, but users of the user domain must set their
-  CryptPad password first, or it answers "wrong username or password". To remove it, the user enters their recovery code, or a CryptPad administrator
-  opens **Administration**, **Database**, **Account information** and clicks **Disable**.
+- **CryptPad two-factor**: turned on by each user in CryptPad **Settings**, **Security &
+  Privacy**. It asks for the CryptPad password, so it suits invited accounts. With **CryptPad
+  password** off, it is hidden for accounts of the user domain. With it on, they see it, but
+  must set their CryptPad password first, or it answers "wrong username or password".
+
+A user of the user domain who has a CryptPad password can turn on both: they then enter the
+Dex code at the sign-in page and the CryptPad code after their CryptPad password. The Dex code
+alone is usually enough.
+
+To remove the CryptPad two-factor of a user who lost their app:
+
+1. The user opens `https://<host>/recovery/`, enters their user name and password, then the
+   recovery code CryptPad showed once when they turned two-factor on.
+2. Without the recovery code, they click **Forgot recovery code** on the same page and send
+   the text it shows to a CryptPad administrator.
+3. The administrator opens **Administration**, **Database**, pastes that text in **2FA
+   Recovery**, clicks **Disable 2FA for this account**, then **Disable** and **Are you sure?**
+   within 3 seconds.
 
 The CryptPad admin switch that forces two-factor for everyone is hidden: it would lock out the
 accounts without a CryptPad password, administrators included. If it was set anyway, restart
