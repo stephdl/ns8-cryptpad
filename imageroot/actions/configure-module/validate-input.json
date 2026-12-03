@@ -13,6 +13,7 @@
             "office": false,
             "guest_creation": true,
             "guest_access": true,
+            "otp": false,
             "admin_keys": [
                 "[alice@cryptpad.example.org/Qe1b6c5WRQJ5L6vJr0mzHZ7l8TXw6UoQb1Gm2X1k2Zg=]"
             ]
@@ -66,6 +67,10 @@
         "guest_access": {
             "type": "boolean",
             "description": "People who are not signed in can open shared documents"
+        },
+        "otp": {
+            "type": "boolean",
+            "description": "Users of the user domain must enter a one-time code from an authenticator app after their password"
         },
         "admin_keys": {
             "type": "array",

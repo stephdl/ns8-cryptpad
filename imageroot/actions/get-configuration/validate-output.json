@@ -16,6 +16,7 @@
             "office": false,
             "guest_creation": true,
             "guest_access": true,
+            "otp": false,
             "has_route": true,
             "admin_keys": []
         }
@@ -31,6 +32,7 @@
         "office",
         "guest_creation",
         "guest_access",
+        "otp",
         "has_route",
         "admin_keys"
     ],
@@ -63,6 +65,9 @@
             "type": "boolean"
         },
         "guest_access": {
+            "type": "boolean"
+        },
+        "otp": {
             "type": "boolean"
         },
         "has_route": {
