@@ -5,7 +5,9 @@ CryptPad is an encrypted collaborative office suite: documents, sheets, presenta
 forms, whiteboard. Optional Euro-Office editors open Word, Excel and PowerPoint files.
 
 People sign in with their NS8 user domain account. When an administrator resets a password in
-the user domain, the user keeps all their documents. Local CryptPad accounts are refused.
+the user domain, the user keeps all their documents. Options add a one-time code, a CryptPad
+password, or accounts by invitation for people outside the user domain: see
+[Account security](#account-security).
 
 ```mermaid
 flowchart LR
@@ -25,8 +27,8 @@ key material. The sandbox one serves the editors in isolated frames.
 
 ## Documentation
 
-- [Admin guide](docs/admin-guide.md): install, configure, guests, CryptPad administrators,
-  backup and restore, troubleshooting.
+- [Admin guide](docs/admin-guide.md): install, configure, guests, account security, CryptPad
+  administrators, backup and restore, troubleshooting.
 - [User guide](docs/user-guide.md): for the people who use CryptPad. Sign in, share, what
   happens without an account.
 - [Architecture](docs/architecture.md): sign-in flow, key seeds, containers, units, actions.
@@ -47,10 +49,6 @@ host names first, then fill in the Settings page, or:
 api-cli run module/cryptpad1/configure-module --data '{"host": "cryptpad.example.org", "sandbox_host": "cryptpad-sandbox.example.org", "lets_encrypt": true, "user_domain": "example.org", "access_group": "", "office": false, "guest_creation": true, "guest_access": true}'
 ```
 
-Three optional booleans harden the accounts: `otp` (one-time code in Dex), `cryptpad_password`
-(users may add a CryptPad password) and `local_accounts` (invitation links). They are off by
-default. See [Account security](docs/admin-guide.md#account-security).
-
 Create the DNS records before the first save with Let's Encrypt. A failed request is cached
 as `NXDOMAIN` by public resolvers for up to 30 minutes. Let's Encrypt also blocks a host
 name for an hour after 5 failed requests.
@@ -58,7 +56,41 @@ name for an hour after 5 failed requests.
 The server keeps a key seed for every account, so a password reset keeps the documents. The
 other side: the operator of the server can technically read the documents. The data is
 encrypted at rest, but it is not end-to-end encrypted against the server operator. Tell your
-users, or turn on `cryptpad_password` so they can add a CryptPad password.
+users, or turn on **CryptPad password** so they can add one.
+
+## Account security
+
+Three options on the **Security** page of the module. They are off by default and work
+together. In `configure-module` they are the optional booleans `otp`, `cryptpad_password` and
+`local_accounts`.
+
+| Option | What it does | If the password or phone is lost |
+| --- | --- | --- |
+| One-time code | Dex asks for a code from an authenticator app after the directory password. The QR code shows at the next sign-in. | Reset the code on the **Security** page. Documents are kept. |
+| CryptPad password | Users of the user domain may add a CryptPad password in CryptPad **Settings**, **Security & Privacy**, with "Current password" left empty. The server can then no longer read their documents. | A lost CryptPad password loses the documents. Nobody can reset it. |
+| Invited accounts | A CryptPad administrator creates single-use invitation links in **Administration**, **User directory**, for people outside the user domain. Open registration stays closed. | A lost password loses the documents. |
+
+There are two kinds of two-factor authentication:
+
+- **One-time code of Dex**: for accounts of the user domain. The reset on the **Security** page, or
+  `api-cli run module/cryptpad1/reset-otp --data '{"user": "alice"}'`, only clears this one.
+- **CryptPad two-factor**: in CryptPad **Settings**, **Security & Privacy**. It asks for the
+  CryptPad password, so it is only shown to invited accounts and to users who added a CryptPad
+  password. To remove it, the user enters their recovery code, or a CryptPad administrator
+  opens **Administration**, **Database**, **Account information** and clicks **Disable**.
+
+The CryptPad admin switch that forces two-factor for everyone is hidden: it would lock out the
+accounts without a CryptPad password, administrators included. If it was set anyway, restart
+the module from the Status page and it is cancelled.
+
+Turning **CryptPad password** off does not remove the passwords already set. Turning
+**Invited accounts** off hides the form, but invited people can still sign in from
+`https://<host>/login/#standard-login`.
+
+The email field of the user domain is not needed. Dex builds an address from the display name
+and the domain. CryptPad does not use it.
+
+More details in the [Admin guide](docs/admin-guide.md#account-security).
 
 ## Known limits
 
@@ -67,15 +99,16 @@ users, or turn on `cryptpad_password` so they can add a CryptPad password.
 - Dex needs the `displayName` attribute. The built-in `Administrator` account of a Samba
   domain has none and cannot sign in. Use a regular account.
 - The guest options act in the browser only. A modified client can still store data on the
-  server.
+  server. The same goes for the hidden two-factor switches of CryptPad.
+- `reset-otp` needs the exact login name, with the same case, of a user who signed in once.
 - Euro-Office downloads several hundred MB on the first start after it is turned on.
 
 ## Testing
 
 The Robot Framework tests in [tests/](tests/) run in CI on a fresh NS8 node. They install the
-module, check that an unknown user domain is refused, read the configuration back, then remove
-the module. Sign-in, documents and Let's Encrypt are not covered: they need a public DNS name
-and a user domain. Test them by hand on a node.
+module, check that an unknown user domain is refused, read the configuration back, check the
+account security options and `reset-otp`, then remove the module. Documents and Let's Encrypt
+are not covered: they need a public DNS name. Test them by hand on a node.
 
 Run the suite against your own node with:
 
