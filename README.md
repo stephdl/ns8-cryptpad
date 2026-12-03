@@ -47,6 +47,10 @@ host names first, then fill in the Settings page, or:
 api-cli run module/cryptpad1/configure-module --data '{"host": "cryptpad.example.org", "sandbox_host": "cryptpad-sandbox.example.org", "lets_encrypt": true, "user_domain": "example.org", "access_group": "", "office": false, "guest_creation": true, "guest_access": true}'
 ```
 
+Three optional booleans harden the accounts: `otp` (one-time code in Dex), `cryptpad_password`
+(users may add a CryptPad password) and `local_accounts` (invitation links). They are off by
+default. See [Account security](docs/admin-guide.md#account-security).
+
 Create the DNS records before the first save with Let's Encrypt. A failed request is cached
 as `NXDOMAIN` by public resolvers for up to 30 minutes. Let's Encrypt also blocks a host
 name for an hour after 5 failed requests.
@@ -54,7 +58,7 @@ name for an hour after 5 failed requests.
 The server keeps a key seed for every account, so a password reset keeps the documents. The
 other side: the operator of the server can technically read the documents. The data is
 encrypted at rest, but it is not end-to-end encrypted against the server operator. Tell your
-users.
+users, or turn on `cryptpad_password` so they can add a CryptPad password.
 
 ## Known limits
 

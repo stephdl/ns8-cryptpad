@@ -75,6 +75,9 @@ happens, wait, or pick a new host name that nobody has looked up yet.
 | Administrator public keys | CryptPad accounts that get the admin panel, one key per line. |
 | Advanced, Guest access | People who are not signed in can open shared documents. |
 | Advanced, Guests can create documents | People who are not signed in can create documents. |
+| One-time code | Users of the user domain enter a code from an authenticator app after their password. |
+| CryptPad password | Users of the user domain can add a CryptPad password. See below. |
+| Invited accounts | CryptPad administrators can create accounts outside the user domain. |
 
 Browsers need a trusted certificate on both names. CryptPad opens its websocket from a shared
 worker, and Chrome does not apply a certificate exception there: with a self-signed
@@ -110,6 +113,72 @@ change.
 
 The CryptPad admin panel does not have these options. The module writes them in
 `/cryptpad/customize/application_config.js`.
+
+## Account security
+
+Users of the user domain sign in through Dex with their directory password. The email
+attribute is not needed: Dex gets an address built from the user name.
+
+By default, the server keeps a key seed for each account. A password reset in the directory
+keeps the documents, but the operator of the server can technically read them. The options
+below change this.
+
+### One-time code
+
+With **One-time code** on, Dex asks for a code from an authenticator app (Aegis, FreeOTP,
+Google Authenticator...) after the directory password. At the next sign-in, each user scans a
+QR code and enters a first code. The app shows the entry as `CryptPad <host>`.
+
+When a user loses the app, enter their login name in **Reset a one-time code** in Settings,
+or run:
+
+```sh
+api-cli run module/cryptpad1/reset-otp --data '{"user": "alice"}'
+```
+
+The user scans a new QR code at the next sign-in. Turning the option off and on again keeps
+the codes already set up.
+
+### CryptPad password
+
+With **CryptPad password** on, each user of the user domain can add a CryptPad password in
+CryptPad **Settings**, **Security & Privacy**, **Change your password**. They leave "Current
+password" empty. From then on, CryptPad asks for it after Dex, and the server can no longer
+rebuild the keys of the account.
+
+- A lost CryptPad password loses the documents. Nobody can reset it, and a directory password
+  reset does not help.
+- The password is optional and per user. Accounts that do not set one keep working as before.
+- Turning the option off does not remove the passwords already set. Those users keep entering
+  it, and can no longer change it.
+- Users with a CryptPad password can also turn on the CryptPad two-factor authentication.
+
+### Invited accounts
+
+With **Invited accounts** on, the CryptPad sign-in page shows the user name and password form
+next to the user domain button. Registration stays closed: only invitation links create
+accounts.
+
+1. A CryptPad administrator opens **Administration**, **User directory**.
+2. They fill a name and click **Create invitation link**.
+3. They send the link through any channel. CryptPad does not send emails.
+
+Each link creates one account. The invited person picks a user name and a password. A lost
+password loses the documents. They protect their account with the CryptPad two-factor
+authentication in **Settings**, **Security & Privacy**.
+
+Turning the option off hides the form. Invited accounts keep their data and can still sign in
+from `https://<host>/login/#standard-login`.
+
+### CryptPad two-factor authentication
+
+CryptPad has its own two-factor authentication, which asks for the CryptPad password. It is
+hidden for accounts of the user domain without a CryptPad password, because they have none.
+
+The CryptPad admin panel can force it on every account. That would lock out the accounts of
+the user domain without a CryptPad password, administrators included. The module hides this
+switch. If it was set anyway, the module cancels it at the next start of CryptPad: restart
+the module from the Status page.
 
 ## CryptPad administrators
 

@@ -16,6 +16,33 @@ your documents stay where they are.
 If you get "Login error" after the password, your account may not be allowed. Ask your
 administrator.
 
+### One-time code
+
+Your administrator can ask for a one-time code after your password. The first time, the page
+shows a QR code. Scan it with an authenticator app on your phone (Aegis, FreeOTP, Google
+Authenticator...) and enter the 6-digit code it shows. Then enter a new code at each sign-in.
+
+If you lose your phone, ask your administrator to reset your code. You will scan a new QR code.
+
+### CryptPad password
+
+Your administrator can let you add a CryptPad password. Without it, the server keeps the keys
+of your account, so the server operator could technically read your documents. With it, only
+you can.
+
+To add it, open **Settings**, **Security & Privacy**, **Change your password**. Leave "Current
+password" empty and type the new password twice. From then on, CryptPad asks for it after the
+sign-in page of your company.
+
+Keep it safe. Nobody can reset it. If you lose it, you lose your documents. You can then also
+turn on the CryptPad two-factor authentication on the same page.
+
+### Invited accounts
+
+If you are not part of the company, an administrator may send you an invitation link. Open it,
+pick a user name and a password, and sign in later with the form on the **Log in** page. The
+same rules apply: a lost password loses your documents.
+
 ## Your drive
 
 Once signed in, **CryptDrive** holds your documents and files. Create a document with
