@@ -45,6 +45,8 @@ for route in routes:
         'lets_encrypt': lets_encrypt,
         'lets_encrypt_check': True,
         'lets_encrypt_cleanup': True,
+        # No includeSubDomains: other hosts of the user's domain may still be HTTP only
+        'headers': {'response': {'Strict-Transport-Security': 'max-age=63072000'}},
     })
     agent.set_route(route)
 
