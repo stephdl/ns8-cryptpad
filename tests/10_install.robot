@@ -100,6 +100,8 @@ Check if CryptPad and Dex answer on their routes
     Wait Until Keyword Succeeds    180 seconds    5 seconds    CryptPad answers on both hosts
 
 Check if the routes send the HSTS header
+    # An update keeps the old routes until the admin saves the settings again
+    Skip If    '${SCENARIO}' == 'update'    the routes come from the published release
     FOR    ${url}    IN    https://${TEST_HOST}/    https://${SANDBOX_HOST}/    https://${TEST_HOST}/dex/.well-known/openid-configuration
         ${out} =    Execute Command    ${CURL} -o /dev/null -D - ${url}
         Should Match Regexp    ${out}    (?im)^strict-transport-security: max-age=63072000\\s*$
