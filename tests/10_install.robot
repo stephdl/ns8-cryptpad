@@ -99,6 +99,12 @@ Check if the containers are running
 Check if CryptPad and Dex answer on their routes
     Wait Until Keyword Succeeds    180 seconds    5 seconds    CryptPad answers on both hosts
 
+Check if the routes send the HSTS header
+    FOR    ${url}    IN    https://${TEST_HOST}/    https://${SANDBOX_HOST}/    https://${TEST_HOST}/dex/.well-known/openid-configuration
+        ${out} =    Execute Command    ${CURL} -o /dev/null -D - ${url}
+        Should Match Regexp    ${out}    (?im)^strict-transport-security: max-age=63072000\\s*$
+    END
+
 Check if local registration is closed
     # SSO enforcement only hides the form: the decree makes the server refuse local accounts
     ${data} =    Volume path    data
