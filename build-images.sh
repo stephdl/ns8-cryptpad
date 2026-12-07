@@ -15,7 +15,7 @@ repobase="${REPOBASE:-ghcr.io/stephdl}"
 # Configure the image name
 reponame="cryptpad"
 dex_image="ghcr.io/dexidp/dex:v2.46.1"
-cryptpad_image="docker.io/cryptpad/cryptpad:version-2026.10.1"
+cryptpad_image="docker.io/cryptpad/cryptpad:version-2026.10.2"
 # The plugin and CryptPad move together: see renovate.json
 # renovate: datasource=github-tags packageName=cryptpad/sso
 sso_version=1.0.0
