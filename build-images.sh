@@ -21,7 +21,7 @@ cryptpad_image="docker.io/cryptpad/cryptpad:version-2026.10.2"
 sso_version=1.0.0
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 
 # Show the CryptPad version in the About page: the module version does not tell it
 cryptpad_version="${cryptpad_image##*:version-}"
