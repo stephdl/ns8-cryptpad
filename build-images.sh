@@ -70,7 +70,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.authorizations=traefik@node:routeadm cluster:accountconsumer" \
     --label="org.nethserver.tcp-ports-demand=3" \
     --label="org.nethserver.rootfull=0" \
-    --label="org.nethserver.min-core=3.20.1" \
+    --label="org.nethserver.min-core=3.24.0" \
     --label="org.nethserver.images=${repobase}/cryptpad-app:${IMAGETAG:-latest} ${dex_image}" \
     --label="org.nethserver.volumes=blob data datastore" \
     "${container}"
