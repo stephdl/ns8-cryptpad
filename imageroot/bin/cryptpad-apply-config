@@ -132,8 +132,7 @@ def dex_config(env, domain_name, domain, access_clause):
             "id": CONNECTOR_ID,
             "name": domain_name,
             "config": {
-                "host": f"accountprovider:{domain['port']}",
-                # ldapproxy listens on the node loopback only
+                "host": f"cluster-localnode:{domain['port']}",
                 "insecureNoSSL": True,
                 "bindDN": domain["bind_dn"],
                 "bindPW": "$DEX_LDAP_BINDPW",
