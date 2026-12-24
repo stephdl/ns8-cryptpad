@@ -130,3 +130,9 @@ Run the suite against your own node with:
 ```sh
 ./test-module.sh <NODE_ADDR> ghcr.io/stephdl/cryptpad:latest
 ```
+
+The unit tests in [tests/unit/](tests/unit/) check who may sign in, on OpenLDAP and Active Directory. They need only podman and run on Python 3.11 and 3.13, like the NS8 core:
+
+```sh
+tests/unit/run.sh
+```
