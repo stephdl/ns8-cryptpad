@@ -354,4 +354,5 @@ def main():
         agent.run_helper("systemctl", "--user", "try-restart", "cryptpad-app.service").check_returncode()
 
 
-main()
+if __name__ == "__main__":
+    main()
