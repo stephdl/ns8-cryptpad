@@ -5,7 +5,6 @@
 
 """The content of the files that the script writes: Dex, and the CryptPad JavaScript."""
 
-import copy
 
 import pytest
 
@@ -205,6 +204,8 @@ def test_set_otp_twice_does_not_grow(ca):
 
 # a removed user domain
 
+NOBODY = f"(&(objectClass=posixAccount){DENY_ALL})"
+
 
 def configure(apply, make_directory, schema, env):
     """A first run with the domain, with an access group."""
@@ -219,10 +220,18 @@ def test_removed_domain_matches_nobody_and_keeps_the_rest(apply, make_directory,
     configure(apply, make_directory, schema, {})
     before = apply.dex()
     apply({"ACCESS_GROUP": "team"})
-    expected = copy.deepcopy(before)
-    expected["connectors"][0]["config"]["userSearch"]["filter"] = DENY_ALL
-    assert apply.dex() == expected
-    assert search(apply)["filter"] != before["connectors"][0]["config"]["userSearch"]["filter"]
+    after = apply.dex()
+    assert search(apply)["filter"] == NOBODY
+    # Dex puts the connector id in the subject claim: another one loses the documents
+    assert after["connectors"][0]["id"] == before["connectors"][0]["id"]
+    del before["connectors"], after["connectors"]
+    assert after == before
+
+
+def test_removed_domain_follows_a_new_host(apply, make_directory):
+    configure(apply, make_directory, "rfc2307", {})
+    apply({"TRAEFIK_HOST": "new.example.org"})
+    assert apply.dex()["issuer"] == "https://new.example.org/dex"
 
 
 def test_removed_domain_keeps_the_secrets(apply, make_directory):
@@ -245,7 +254,7 @@ def test_removed_domain_with_otp_turned_on(apply, make_directory, schema):
     apply({"ACCESS_GROUP": "team", "DEX_OTP": "yes"})
     assert otp_state(apply) == (True, True, True)
     assert apply.dex()["mfa"] == MFA
-    assert search(apply)["filter"] == DENY_ALL
+    assert search(apply)["filter"] == NOBODY
 
 
 def test_removed_domain_with_otp_turned_off(apply, make_directory, schema):
@@ -253,13 +262,14 @@ def test_removed_domain_with_otp_turned_off(apply, make_directory, schema):
     assert otp_state(apply) == (True, True, True)
     apply({"ACCESS_GROUP": "team", "DEX_OTP": "no"})
     assert otp_state(apply) == (False, False, False)
-    assert search(apply)["filter"] == DENY_ALL
+    assert search(apply)["filter"] == NOBODY
 
 
-def test_removed_domain_without_a_dex_file_writes_none(apply):
+def test_removed_domain_without_a_dex_file_lets_nobody_in(apply):
+    # A restore: Dex does not start without its file
     apply.removed = True
     apply()
-    assert "dex/config.yaml" not in apply.files()
+    assert search(apply)["filter"] == NOBODY
 
 
 def test_removed_domain_without_a_dex_file_still_writes_the_secrets(apply):

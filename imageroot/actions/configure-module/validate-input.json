@@ -88,10 +88,6 @@
             "items": {
                 "type": "string"
             }
-        },
-        "replace": {
-            "type": "boolean",
-            "description": "Set by restore and move: the host names belong to the instance being replaced"
         }
     }
 }

@@ -7,6 +7,13 @@ The restore has run
     # Without it the checks below would pass against the old instance
     Should Be True    ${restored}    the restore did not complete
 
+Remove the clone
+    # Two instances on the same host names would disturb the next suites
+    ${clone_id} =    Get Variable Value    ${clone_id}    ${EMPTY}
+    IF    '${clone_id}' != ''
+        Execute Command    remove-module --no-preserve ${clone_id}
+    END
+
 *** Test Cases ***
 Record the instance before the backup
     Configure cryptpad    access_group=g1    guest_creation=false    otp=true
@@ -34,7 +41,7 @@ Use the node local backup repository
     ${ip} =    Execute Command    redis-cli hget node/${module_node}/vpn ip_address
     ${url} =    Set Variable    webdav:http://${ip.strip()}:4694
     ${repos} =    Run task    cluster/list-backup-repositories    {}
-    ${found} =    Evaluate    [r['id'] for r in $repos['repositories'] if r['url'] == $url]
+    ${found} =    Evaluate    [r['id'] for r in $repos['repositories'] if r['url'] == '${url}']
     IF    ${found}
         Set Suite Variable    ${repository}    ${found}[0]
         Set Suite Variable    ${repository_created}    ${FALSE}
@@ -99,6 +106,20 @@ Check if the restored instance runs and signs in
     Wait Until Keyword Succeeds    180 seconds    5 seconds    CryptPad answers on both hosts
     Dex login with a code should succeed    u1
     Dex login should fail    u2
+
+Clone cryptpad next to its source
+    [Setup]    The restore has run
+    # The source may have a certificate: the clone must not ask for one
+    ${out} =    Run task    cluster/clone-module    {"module":"${module_id}","node":${module_node},"replace":false}
+    Set Suite Variable    ${clone_id}    ${out}[module_id]
+    ${source} =    Get configuration
+    ${clone} =    Run task    module/${clone_id}/get-configuration    {}
+    Should Be Equal    ${clone}    ${source}
+    Should Not Be True    ${clone}[lets_encrypt]
+    ${out} =    Execute Command    runagent -m ${clone_id} podman ps --format '{{.Names}} {{.Status}}'
+    Should Match Regexp    ${out}    (?m)^cryptpad-app Up
+    Should Match Regexp    ${out}    (?m)^dex-app Up
+    [Teardown]    Remove the clone
 
 Remove the test backup
     Run task    cluster/remove-backup    {"id":${backup_id}}

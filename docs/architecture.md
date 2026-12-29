@@ -94,7 +94,7 @@ never regenerated: Dex and CryptPad must agree on it.
 routes have `lets_encrypt` set on the configured host. The module has `routeadm` on Traefik,
 not `certadm`, so it cannot call `get-certificate`.
 
-Restore, clone and move set `TRAEFIK_LETS_ENCRYPT` to `False` before anything else, and call
+Restore, clone and move set `TRAEFIK_LETS_ENCRYPT` to `False` first, and call
 `configure-module` with `lets_encrypt: false`.
 
 ## Backup and restore
@@ -113,8 +113,17 @@ Not backed up: `customize` (rebuilt at each start), `office-dist` and `office-co
 (downloaded again).
 
 `restore-module/06copyenv` copies the settings from the backup environment.
-`restore-module/50configure` runs `configure-module` when the user domain exists on the target
-cluster, and stops with a warning otherwise.
+`restore-module/50configure` and `clone-module/50configure` share `pypkg/cryptpad_copy.py`. It
+runs `configure-module` with every setting of the source and `lets_encrypt: false`. A source
+that was never configured gives a copy that is not configured.
+
+`configure-module` accepts the saved host names even when another instance uses them, and the
+saved user domain even when it is not in the cluster. A new value is still checked.
+
+Without the domain, `cryptpad-apply-config` writes a Dex configuration that matches nobody, so
+the services start. The core refuses to bind a missing domain: `cryptpad-domain-changed` binds
+it when it comes back, then applies the settings. It runs on `service-ldap-changed` (an internal
+domain comes back) and on `user-domain-changed` (an external one).
 
 ## Actions
 
@@ -123,7 +132,7 @@ cluster, and stops with a warning otherwise.
 | `configure-module` | Validate, write the environment, set the routes, bind the user domain, write the files, start the services. |
 | `get-configuration` | Read the settings back, with the real Let's Encrypt state. |
 | `create-module` | Generate the OIDC client secret. |
-| `clone-module`, `restore-module` | Copy the settings, turn Let's Encrypt off, configure when the user domain exists. |
+| `clone-module`, `restore-module` | Copy the settings, turn Let's Encrypt off, configure. |
 | `destroy-module` | Release the user domain binding. |
 
 The Settings page lists the groups of a user domain with the cluster action

@@ -234,17 +234,21 @@ OIDC secret. Without the `data` volume, nobody can open their documents again.
 Let's Encrypt is turned off on restore: the DNS may not point to the new node yet. Turn it on
 again in Settings once both names resolve to the node.
 
-If the user domain of the backup does not exist on the target cluster, the module is restored
-but not configured. Pick a user domain in Settings. The guest options and the administrator
-keys of the backup are kept.
+A restore next to a running source gives two instances with the same host names, see below.
 
 ### Clone and move
 
-A clone keeps the host names of its source and has no web route. Set new host names in
-Settings.
+A clone or a move is an identical copy: same host names, same settings, same documents, and it
+starts. Only Let's Encrypt is turned off. Turn it on again in Settings once both names resolve
+to the node.
 
-A move keeps the host names. Let's Encrypt is turned off, because the certificate does not
-exist on the target node yet. Turn it on again in Settings.
+While a clone and its source run on the same node with the same host names, Traefik has two
+routes for each name. Give one of them new host names in Settings, or remove it.
+
+### User domain not in the cluster
+
+A copy keeps a user domain that is not in the cluster, and starts. Nobody can sign in until the
+domain comes back. The module then binds it again and sign-in works, with nothing to save.
 
 ## Uninstall
 
@@ -271,7 +275,8 @@ name. Set one in the user domain, or use another account. `Invalid credentials` 
 password.
 
 **Nobody can sign in.** Check the access group in Settings. A group that does not exist lets
-nobody in. A removed user domain also blocks every sign-in: pick a new one in Settings.
+nobody in. A removed user domain also blocks every sign-in: bring
+it back, or pick a new one in Settings.
 
 **Let's Encrypt fails with `NXDOMAIN` although the record exists.** Public resolvers still
 cache the old answer. Wait 30 minutes after the last failed save, then save once.

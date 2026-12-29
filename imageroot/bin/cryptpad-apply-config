@@ -27,6 +27,9 @@ DENY_ALL = "(&(uid=*)(!(uid=*)))"
 # keys its SSO accounts on that claim
 CONNECTOR_ID = "ldap"
 
+# Stands for a user domain that is not in the cluster. Nothing listens on port 1.
+MISSING_DOMAIN = {"schema": "rfc2307", "base_dn": "dc=invalid", "bind_dn": "", "port": 1}
+
 
 def read_envfile(path):
     try:
@@ -98,7 +101,7 @@ def dex_config(env, domain_name, domain, access_clause):
     host = env["TRAEFIK_HOST"]
     rfc2307 = domain["schema"] == "rfc2307"
     user_class = "(objectClass=posixAccount)" if rfc2307 else "(&(objectClass=user)(objectCategory=person))"
-    hidden = Ldapproxy().get_ldap_users_search_filter_clause(domain_name)
+    hidden = "" if domain is MISSING_DOMAIN else Ldapproxy().get_ldap_users_search_filter_clause(domain_name)
     login_attr = "uid" if rfc2307 else "sAMAccountName"
     user_search = {
         "baseDN": domain["base_dn"],
@@ -312,18 +315,10 @@ def main():
         dex_changed = write_file(dex_path, json.dumps(dex_config(env, domain_name, domain, access_clause), indent=2) + "\n")
         bindpw = domain["bind_password"]
     else:
-        # The domain was removed: nobody can sign in, data stays untouched
+        # Nobody can sign in until the domain comes back. The file is written even so:
+        # a restored instance has none, and Dex does not start without it.
         print(agent.SD_WARNING + f"User domain {domain_name} not found, sign-in is disabled", file=sys.stderr)
-        try:
-            with open(dex_path) as fp:
-                cfg = json.load(fp)
-            search = cfg["connectors"][0]["config"]["userSearch"]
-            search["filter"] = DENY_ALL
-            # dex.env below follows DEX_OTP: the kept config must too, or Dex refuses to start
-            set_otp(cfg, env)
-            dex_changed = write_file(dex_path, json.dumps(cfg, indent=2) + "\n")
-        except (FileNotFoundError, KeyError, IndexError, ValueError):
-            pass
+        dex_changed = write_file(dex_path, json.dumps(dex_config(env, domain_name, MISSING_DOMAIN, DENY_ALL), indent=2) + "\n")
         bindpw = read_envfile("secrets/dex.env").get("DEX_LDAP_BINDPW", "")
 
     dex_env = f"DEX_CLIENT_SECRET={client_secret}\nDEX_LDAP_BINDPW={bindpw}\n"
