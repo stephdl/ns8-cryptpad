@@ -25,14 +25,15 @@ def fail(field, value, error):
 if data["host"] == data["sandbox_host"]:
     fail("sandbox_host", data["sandbox_host"], "sandbox_host_must_differ")
 
-# A host already routed to this instance is not a conflict. A clone keeps
-# the source host names but has no route, so the check applies to it.
-# On restore and move with replace, the old instance still holds the routes
-# until the core removes it after this action.
-for field, instance in (("host", module_id), ("sandbox_host", module_id + "-sandbox")):
+# The saved host names are accepted without a check: a clone, a moved or a restored
+# instance has no route yet, while its source keeps one on the same host
+for field, instance, saved in (
+        ("host", module_id, "TRAEFIK_HOST"),
+        ("sandbox_host", module_id + "-sandbox", "SANDBOX_HOST")):
     host = data[field]
-    if (not data.get("replace") and agent.get_route(instance).get('host') != host
-            and agent.http_route_in_use(domain=host)):
+    if (host != os.environ.get(saved)
+            and agent.http_route_in_use(domain=host)
+            and agent.get_route(instance).get('host') != host):
         fail(field, host, "domain_already_used_in_traefik")
 
 # A key is valid alone or inside the [user@host/key] form CryptPad shows
@@ -40,5 +41,7 @@ for key in data.get("admin_keys", []):
     if not re.search(r"[A-Za-z0-9+/-]{43}=\]?$", key.strip()):
         fail("admin_keys", key, "invalid_admin_key")
 
-if data["user_domain"] not in Ldapproxy().get_domains_list():
-    fail("user_domain", data["user_domain"], "user_domain_not_found")
+# The saved domain is accepted even when it is not in the cluster: it may come back
+user_domain = data["user_domain"]
+if user_domain != os.environ.get("USER_DOMAIN") and user_domain not in Ldapproxy().get_domains_list():
+    fail("user_domain", user_domain, "user_domain_not_found")
