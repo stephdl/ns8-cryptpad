@@ -1,5 +1,7 @@
 # User guide
 
+**English** · [Français](fr/user-guide.md) · [Español](es/user-guide.md) · [Italiano](it/user-guide.md) · [Deutsch](de/user-guide.md)
+
 This guide is for the people who use CryptPad. Your administrator gives you its address.
 
 CryptPad is an office suite in the browser: documents, sheets, presentations, kanban, forms,

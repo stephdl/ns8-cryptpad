@@ -1,5 +1,7 @@
 # ns8-cryptpad
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
+
 [CryptPad](https://cryptpad.org) for [NethServer 8](https://github.com/NethServer/ns8-core).
 CryptPad is an encrypted collaborative office suite: documents, sheets, presentations, kanban,
 forms, whiteboard. Optional Euro-Office editors open Word, Excel and PowerPoint files.
@@ -136,3 +138,10 @@ The unit tests in [tests/unit/](tests/unit/) check who may sign in, on OpenLDAP 
 ```sh
 tests/unit/run.sh
 ```
+
+## Translations
+
+The UI is translated into English, French, Italian, German, Spanish, Portuguese, Brazilian
+Portuguese and Basque, in `ui/public/i18n/<lang>/translation.json`. This README and the pages
+of `docs/` are translated into French, Spanish, Italian and German, in `README.<lang>.md` and
+`docs/<lang>/`.
